@@ -90,7 +90,7 @@ function dashboard() {
   const m=metrics();
   const nextDue = STUDY_BANK.map(q=>profile.cards[q.id]?.due).filter(t=>t>Date.now()).sort((a,b)=>a-b)[0];
   return '<div class="dashboard-heading"><div><div class="eyebrow">YOUR STUDY SPACE</div><h1 tabindex="-1">Future driver dashboard</h1></div><span class="streak-pill">'+icon('flame',17)+' '+m.streak+' day streak</span></div>'+
-    '<section class="hero"><div class="hero-art"><img src="./teen-driver.jpg" alt="Teen driver practicing at the steering wheel"><a class="photo-credit" href="https://www.pexels.com/photo/boy-in-gray-sweater-driving-car-9518016/" target="_blank" rel="noreferrer">Photo · Ron Lach / Pexels ↗</a></div><div class="hero-content"><span class="hero-tag">'+icon('wheel',15)+' LEVEL '+String(m.level).padStart(2,'0')+' · '+levelName(m.level).toUpperCase()+'</span>'+
+    '<section class="hero"><div class="hero-art"><img src="./hero-driver.jpg" alt="Young woman in a black leather jacket sitting behind the wheel"><a class="photo-credit" href="https://www.pexels.com/photo/woman-in-a-black-leather-jacket-driving-a-car-6954249/" target="_blank" rel="noreferrer">Photo · cottonbro studio / Pexels ↗</a></div><div class="hero-content"><span class="hero-tag">'+icon('wheel',15)+' LEVEL '+String(m.level).padStart(2,'0')+' · '+levelName(m.level).toUpperCase()+'</span>'+
     '<h2>Ready for the road?</h2><p>Train for your NC permit, one quick round at a time.</p>'+
     '<div class="hero-actions"><button class="primary" data-action="flashcards">Sign flashcards '+icon('arrow',19)+'</button>'+
     '<button class="hero-secondary" data-action="daily">Daily drive</button></div></div></section>'+

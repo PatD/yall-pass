@@ -51,7 +51,7 @@ svg{flex-shrink:0;vertical-align:middle}
 .streak-pill{display:inline-flex;align-items:center;gap:6px;color:#a34619;background:#fff0db;border:1px solid #ffdfb6;border-radius:30px;font-weight:750;font-size:13px;padding:8px 12px;white-space:nowrap}
 .hero{position:relative;isolation:isolate;overflow:hidden;min-height:255px;background:linear-gradient(115deg,#23214c,#34316b);border-radius:23px;color:white;box-shadow:0 10px 23px #30256820}
 .hero-art{position:absolute;z-index:0;right:0;top:0;bottom:0;width:50%;overflow:hidden;background:#34316b}
-.hero-art img{display:block;width:100%;height:100%;object-fit:cover;object-position:66% center}
+.hero-art img{display:block;width:100%;height:100%;object-fit:cover;object-position:76% 20%}
 .hero-art:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#2c295a 0%,#2c295aaa 5%,transparent 22%);pointer-events:none}
 .photo-credit{position:absolute;z-index:1;right:9px;bottom:8px;background:#202032b8;color:white!important;text-decoration:none;font-size:10px;border-radius:6px;padding:4px 7px}
 .hero-content{position:relative;z-index:1;padding:27px 30px 28px;max-width:53%}
@@ -206,7 +206,7 @@ button.flash-card-face:hover{border-color:var(--purple)}
  .hero-content{order:1;max-width:none;padding:20px 18px}
  .hero-art{position:relative;order:2;top:auto;right:auto;bottom:auto;width:100%;height:170px;opacity:1}
  .hero-art:after{display:none}
- .hero-art img{object-position:66% 43%}
+ .hero-art img{object-position:76% 12%}
  .hero h2{max-width:none}
  .hero p{max-width:none}
  .hero-actions{margin-top:14px}
