@@ -21,6 +21,7 @@ Read this file and the [README](../README.md) when resuming. The current source 
 - Sign flashcards show the sign first, reveal its name and meaning, and ask for Again, Hard, Good or Easy. All signs, due reviews and missed signs are available. Ratings save immediately and share sign name schedules with quizzes. Keys 1 through 4 rate a revealed card.
 - Quizzes show explanations and source links after answers, then a clear Next question button. Review timing is optional and defaults to Good. Progress includes streaks, XP, badges and topic mastery. Quiz accuracy excludes self rated flashcards.
 - Review scheduling in src/core.ts uses a one minute retry after a miss, a ten minute first Good step, then day based intervals. Correct early practice preserves the due date. A seven day interval counts as mastered.
+- The app is an installable PWA. public/manifest.webmanifest and public/icons/ handle install. public/sw.js is a template that scripts/build.mjs fills with every dist file and a content hash, so everything, including sign images, works offline and each deploy refreshes the cache. netlify.toml sets no-cache on sw.js and the manifest.
 - Local progress uses localStorage key carolina-drive-lab-v1. Settings supports JSON export, import and confirmed reset. Existing IDs and this key preserve learners' schedules. Storage is specific to browser and site origin.
 - The dashboard photo, public/hero-driver.jpg, is a local copy of [cottonbro studio's Pexels photo](https://www.pexels.com/photo/woman-in-a-black-leather-jacket-driving-a-car-6954249/) under the [Pexels license](https://www.pexels.com/license/). A credit link appears on the photo. CSS places it alongside the hero on desktop and below the text on mobile.
 
@@ -51,4 +52,4 @@ Read this file and the [README](../README.md) when resuming. The current source 
 3. Run the appropriate build and checks when requested. Use the local browser for visual changes when useful.
 4. If deploying, confirm the target and build settings. The live site is on Netlify (project yallpass).
 
-The last recorded checks, on December 20, 2026, passed 19 tests and strict TypeScript checking.
+The last recorded checks, on December 20, 2026, passed 21 tests and strict TypeScript checking.

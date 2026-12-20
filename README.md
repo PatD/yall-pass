@@ -55,6 +55,12 @@ After answering, select **Next question** to continue. Review timing is optional
 
 The scheduler uses learning steps followed by adaptive, ease-based intervals. A missed answer is due again after one minute. A first good answer is due after ten minutes, and subsequent successful reviews graduate to day-based intervals. Hard and easy ratings adjust the interval. A question counts as mastered when its scheduled interval reaches seven days. Daily drives select due questions first. Review dates use elapsed time, and streaks use the browser’s local calendar.
 
+### Install and offline use
+
+The site is an installable web app. On Android, Chrome offers **Install app**. On iPhone, open the site in Safari and choose **Share › Add to Home Screen**. After the first visit, a service worker keeps every page, script, photo and sign image on the device, so the app works with no connection. Links to NCDMV and state law pages still need a connection.
+
+The build generates `dist/sw.js` from `public/sw.js`, listing every file in `dist/` and naming the cache after a hash of their contents. Each deploy therefore installs a fresh cache, and installed copies pick up the new version on the next launch after the update downloads. Service workers only run on HTTPS or localhost. The app icons in `public/icons/` were rendered from `public/favicon.svg`.
+
 ### Local data
 
 Progress is stored in browser localStorage under `carolina-drive-lab-v1`, the original app’s key, so existing learners keep their progress. Settings provides JSON export, import, and a confirmed reset. Data belongs to the current browser and site origin. Clearing browser data, private browsing, or switching devices can remove or separate progress. Export a backup before moving devices. If storage is unavailable, the app displays a warning and keeps progress in memory for the current session.
