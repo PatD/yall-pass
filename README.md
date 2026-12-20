@@ -57,6 +57,12 @@ After answering, select **Next question** to continue. Review timing is optional
 
 The scheduler uses learning steps followed by adaptive, ease-based intervals. A missed answer is due again after one minute. A first good answer is due after ten minutes, and subsequent successful reviews graduate to day-based intervals. Hard and easy ratings adjust the interval. A question counts as mastered when its scheduled interval reaches seven days. Daily drives select due questions first. Review dates use elapsed time, and streaks use the browser’s local calendar.
 
+### Search and link previews
+
+The build adds search engine content from `scripts/seo.mjs`. It fills in the home page's title, description, canonical URL, link preview tags (`public/og-image.jpg`) and structured data, and puts readable text inside `#app` that the app replaces when it loads. It also writes static study pages from the question bank (`/nc-road-signs/`, `/nc-permit-test-faq/` and `/topics/<topic>/`), plus `robots.txt` and `sitemap.xml`.
+
+Canonical URLs and the sitemap use `SITE_URL` if set, then Netlify's `URL` (the site's main address, including a custom domain), then `https://yallpass.netlify.app`. After deploying, submit `/sitemap.xml` in Google Search Console and Bing Webmaster Tools.
+
 ### Install and offline use
 
 The site is an installable web app. On Android, Chrome offers **Install app**. On iPhone, open the site in Safari and choose **Share › Add to Home Screen**. After the first visit, a service worker keeps every page, script, photo and sign image on the device, so the app works with no connection. Links to NCDMV and state law pages still need a connection.

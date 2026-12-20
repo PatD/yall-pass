@@ -67,7 +67,7 @@ function shell(content:string) {
     '<div class="workspace"><header class="topbar"><div class="crumb"><span class="mobile-mark">'+icon('wheel',24)+'</span><span class="mobile-app-name">Y&#39;all Pass</span><span class="crumb-parent">Study garage</span><span class="crumb-slash">/</span><strong>'+label+'</strong></div>'+
     '<div class="saved">'+icon('save',15)+'<span>'+(storageAvailable?'Saved on this device':'Storage unavailable')+'</span></div></header>'+
     '<main id="main" class="main">'+(notice?'<div class="notice" role="status">'+notice+' <button data-action="dismiss" aria-label="Dismiss notice">×</button></div>':'')+content+'</main>'+
-    '<footer class="site-footer"><p>Y&#39;all Pass is an independent study tool. It is not affiliated with, endorsed by, or associated with the North Carolina Division of Motor Vehicles (NCDMV) or NCDOT.</p></footer></div>'+
+    '<footer class="site-footer"><p class="footer-links">Study guides: <a href="/nc-road-signs/">NC road signs</a> · <a href="/nc-permit-test-faq/">Permit test FAQ</a></p><p>Y&#39;all Pass is an independent study tool. It is not affiliated with, endorsed by, or associated with the North Carolina Division of Motor Vehicles (NCDMV) or NCDOT.</p></footer></div>'+
     '<nav class="bottom-nav" aria-label="Mobile navigation">'+navMarkup()+'</nav></div>';
 }
 function heading(kicker:string, title:string, desc:string) {
