@@ -90,7 +90,7 @@ const rows: Record<Exclude<Category, 'signs'>, Row[]> = {
     [91,'Why do large trucks need extra room when turning?','Their rear wheels do not follow the front wheels’ path','Their brakes steer the trailer','Their mirrors show every blind spot','They cannot use turn signals','Large trucks need additional turning room. Watch their signals and give them space.'],
     [92,'What are truck “No-Zones”?','Large blind spots around the truck','Areas reserved for passing','Mandatory rest stops','Marked bicycle lanes','Truck drivers have significant blind spots along the sides, front, and rear.'],
     [91,'Why should you avoid lingering beside a large truck?','You may be in a blind spot and wind can affect steering','The truck can always see you','Trucks stop faster than cars','It makes the truck easier to turn','Give large vehicles room and avoid remaining in their blind spots.'],
-    [93,'Why can motorcycles be hard to judge in traffic?','Their smaller size makes speed and distance harder to judge','They always travel at the speed limit','They cannot use a full lane','They have no turn signals','A motorcycle’s small profile can make it harder to see and judge its speed.'],
+    [92,'Why should you look carefully for motorcycles before turning or changing lanes?','They are small and can be hidden in your blind spots','They always travel at the speed limit','They cannot use a full lane','They have no turn signals','Motorcycles and mopeds are difficult to see and can be entirely hidden by your blind spots. Look for them before you turn, change lanes or pull out.'],
     [47,'A school bus stops with flashing red lights on a two-lane road. Who must stop?','Traffic in both directions','Only traffic behind the bus','Only traffic approaching the bus','Nobody if children are still seated','On a two-lane road, traffic in both directions must stop for the stopped school bus.'],
     [48,'A stopped school bus is on the opposite side of a divided highway with a median and four lanes. Who must stop?','Traffic following the bus','Traffic in both directions','Only traffic across the median','No traffic','On a divided highway with four or more lanes and a median separation, only traffic following the bus must stop.'],
     [48,'A school bus stops on a four-lane road with no median or center turn lane. Who must stop?','Traffic in both directions','Only vehicles behind the bus','Only vehicles in the right lane','Only traffic approaching from the front','With no divider or center turn lane, traffic in both directions must stop.'],
@@ -151,7 +151,7 @@ const signs: SignRow[] = [
   ['school',87,'School area or school crossing','The five-sided sign warns of a school zone or crossing. Watch for children.'],
   ['rail-ahead',84,'Railroad crossing ahead','The round yellow sign with a black X and RR warns of a crossing ahead.'],
   ['school-crossing',87,'A school crossing is ahead','Watch for children at the school crossing.'],
-  ['divided-ends',87,'The divided highway ends ahead','Expect opposing traffic to be separated by less space as the divided highway ends.'],
+  ['divided-ends',87,'The divided highway ends ahead','The median ends ahead. Expect two-way traffic with no divider, and keep right.'],
   ['keep-right',86,'Keep to the right of the obstruction','Pass to the right of the obstruction shown.'],
   ['no-stop-tracks',86,'Do not stop on railroad tracks','Keep the tracks clear and cross only when there is room on the other side.']
 ];
