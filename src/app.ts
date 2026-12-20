@@ -59,7 +59,7 @@ function navMarkup() {
 function shell(content:string) {
   const m=metrics();
   const label = nav.find(n => n.page===page)?.label ?? (page==='flashcards'?'Sign flashcards':page==='quiz'?'Study session':'Session results');
-  return '<div class="layout"><aside class="sidebar"><div class="brand"><div class="brand-mark">'+icon('wheel',30)+'</div><div><strong>Y&#39;all Pass</strong><span>NC PERMIT PREP</span></div></div>'+
+  return '<div class="layout"><aside class="sidebar"><div class="brand"><div class="brand-mark">'+icon('wheel',30)+'</div><div><strong>Y&#39;all Pass</strong><span>NC Learners Permit Test Practice</span></div></div>'+
     '<div class="nav-label">STUDY GARAGE</div><nav class="side-nav" aria-label="Main navigation">'+navMarkup()+'</nav>'+
     '<div class="side-bottom"><div class="goal-card"><div class="goal-head"><span class="goal-icon">'+icon('target',20)+'</span><strong>Daily goal</strong></div>'+
     '<div class="goal-count"><b>'+Math.min(m.today,10)+'</b> / 10 answers</div><div class="track"><i style="width:'+Math.min(100,m.today*10)+'%"></i></div><p>'+(m.today>=10?'Goal complete. Nice work!':'Build a daily study habit.')+'</p></div>'+
