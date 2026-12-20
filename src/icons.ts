@@ -22,6 +22,8 @@ const paths: Record<string,string> = {
   back:'<path d="M20 12H5m6-6-6 6 6 6"/>',
   refresh:'<path d="M20 8a8 8 0 1 0 1 7m-1-12v5h-5"/>',
   download:'<path d="M12 3v12m-5-5 5 5 5-5M4 17v4h16v-4"/>',
+  cards:'<rect x="3" y="6" width="13" height="16" rx="2.5"/><path d="M8 3.5 18.5 2a2.5 2.5 0 0 1 2.8 2.1l1.6 11.4a2.5 2.5 0 0 1-2 2.8L19 18.5"/><path d="M7 14h5"/>',
+  cross:'<path d="M6 6l12 12M18 6 6 18"/>',
   upload:'<path d="M12 16V4m-5 5 5-5 5 5M4 17v4h16v-4"/>'
 };
 export function icon(name: string, size = 22): string {
