@@ -36,3 +36,10 @@ test('permit documentation and sign feedback include current guidance', () => {
     assert.ok(STUDY_BANK.some(q => q.id === 'sign-name-' + sign));
   }
 });
+
+test('sign image sizes are up to date', async () => {
+  const { SIGN_SIZES } = await import('../dist/sign-sizes.js');
+  const { readSignSizes } = await import('../scripts/sign-sizes.mjs');
+  assert.deepEqual(SIGN_SIZES, await readSignSizes(), 'run: node scripts/sign-sizes.mjs');
+  for (const q of BANK.filter(q => q.sign)) assert.ok(SIGN_SIZES[q.sign], 'no image size for sign ' + q.sign);
+});

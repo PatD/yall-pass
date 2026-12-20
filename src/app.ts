@@ -1,5 +1,6 @@
 import { BANK, STUDY_BANK, CATEGORIES, HANDBOOK, SIGN_DESCRIPTIONS } from './bank.js';
 import { icon } from './icons.js';
+import { SIGN_SIZES } from './sign-sizes.js';
 import { confetti, confettiFrom, floatText, countUp, toast, carSvg } from './fx.js';
 import { extraReferences } from './references.js';
 import { signFlashDeck, gradeSignFlash } from './flashcards.js';
@@ -52,6 +53,24 @@ let run: Run | null = null;
 let flash: FlashRun | null = null;
 let notice = '';
 const root = document.querySelector<HTMLDivElement>('#app')!;
+// Sign images carry their real width and height so the layout doesn't shift
+// while they load. CSS still sets the displayed height.
+function signImage(sign: string, className = '') {
+  const [width, height] = SIGN_SIZES[sign] ?? [180, 180];
+  return (
+    '<img' +
+    (className ? ' class="' + className + '"' : '') +
+    ' src="./signs/' +
+    sign +
+    '.png" width="' +
+    width +
+    '" height="' +
+    height +
+    '" alt="' +
+    (SIGN_DESCRIPTIONS[sign] || 'Traffic sign illustration') +
+    '">'
+  );
+}
 function sourceLinks(q: Question) {
   return (
     '<a href="' +
@@ -166,7 +185,7 @@ function shell(content: string, enter = false) {
     '<div class="layout"><aside class="sidebar"><div class="brand"><div class="brand-mark">' +
     icon('wheel', 30) +
     '</div><div><strong>Y&#39;all Pass</strong><span>NC Learners Permit Test Practice</span></div></div>' +
-    '<div class="nav-label">STUDY GARAGE</div><nav class="side-nav" aria-label="Main navigation">' +
+    '<nav class="side-nav" aria-label="Main navigation">' +
     navMarkup() +
     '</nav>' +
     '<div class="side-bottom"><div class="goal-card"><div class="goal-head"><span class="goal-icon">' +
@@ -178,11 +197,10 @@ function shell(content: string, enter = false) {
     Math.min(100, m.today * 10) +
     '%"></i></div><p>' +
     (m.today >= 10 ? 'Goal complete. Nice work!' : 'Build a daily study habit.') +
-    '</p></div>' +
-    '<div class="side-caption">NC LEARNER PERMIT</div></div></aside>' +
+    '</p></div></div></aside>' +
     '<div class="workspace"><header class="topbar"><div class="crumb"><span class="mobile-mark">' +
     icon('wheel', 24) +
-    '</span><span class="mobile-app-name">Y&#39;all Pass</span><span class="crumb-parent">Study garage</span><span class="crumb-slash">/</span><strong>' +
+    '</span><span class="mobile-app-name">Y&#39;all Pass</span><strong class="crumb-current">' +
     label +
     '</strong></div>' +
     '<div class="saved">' +
@@ -206,16 +224,8 @@ function shell(content: string, enter = false) {
     '</nav></div>'
   );
 }
-function heading(kicker: string, title: string, desc: string) {
-  return (
-    '<div class="page-heading"><div class="eyebrow">' +
-    kicker +
-    '</div><h1 tabindex="-1">' +
-    title +
-    '</h1><p>' +
-    desc +
-    '</p></div>'
-  );
+function heading(title: string, desc: string) {
+  return '<div class="page-heading"><h1 tabindex="-1">' + title + '</h1><p>' + desc + '</p></div>';
 }
 function categoryCards(includeFlashcards = false) {
   const signs = STUDY_BANK.filter(q => q.signSkill === 'name');
@@ -335,10 +345,10 @@ function dashboard() {
     roadScene() +
     '<div class="hero-content"><span class="hero-tag">' +
     icon('wheel', 15) +
-    ' LEVEL ' +
-    String(m.level).padStart(2, '0') +
-    ' · ' +
-    levelName(m.level).toUpperCase() +
+    ' Level ' +
+    m.level +
+    ': ' +
+    levelName(m.level) +
     '</span>' +
     '<h2>Ready for the road?</h2><p>Train for your NC permit, one quick round at a time.</p>' +
     '<div class="level-meter"><div class="track"><i style="width:' +
@@ -381,7 +391,7 @@ function dashboard() {
     '%"></i></div><b>' +
     Math.min(10, m.today) +
     '/10</b></div>' +
-    '<div class="section-heading"><div><div class="eyebrow">EXPLORE THE MAP</div><h2>Study topics</h2></div><button class="text-button" data-page="play">All modes ' +
+    '<div class="section-heading"><div><h2>Study topics</h2></div><button class="text-button" data-page="play">All modes ' +
     icon('arrow', 16) +
     '</button></div>' +
     categoryCards(true) +
@@ -444,7 +454,7 @@ function playPage() {
     ['details', 'target', 'yellow', 'Sign details', 'Optional practice identifying sign colors and shapes.']
   ];
   return (
-    heading('ARCADE MODES', 'Quick play', 'Choose a session and put your knowledge to work.') +
+    heading('Quick play', 'Choose a session and put your knowledge to work.') +
     '<div class="mode-grid">' +
     modes
       .map(
@@ -465,7 +475,7 @@ function playPage() {
       )
       .join('') +
     '</div>' +
-    '<div class="section-heading"><div><div class="eyebrow">FOCUSED PRACTICE</div><h2>Choose a topic</h2></div></div>' +
+    '<div class="section-heading"><div><h2>Choose a topic</h2></div></div>' +
     categoryCards()
   );
 }
@@ -505,7 +515,7 @@ function progressPage() {
   const counts = days.map(d => profile.history.filter(a => dayKey(a.at) === dayKey(d.getTime())).length);
   const max = Math.max(10, ...counts);
   return (
-    heading('YOUR DRIVER PROFILE', 'Progress', 'See how your study habit and long-term recall are developing.') +
+    heading('Progress', 'See how your study habit and long-term recall are developing.') +
     '<div class="stats-grid">' +
     [
       ['bolt', 'lavender', m.xp, 'Total XP'],
@@ -526,7 +536,7 @@ function progressPage() {
       )
       .join('') +
     '</div>' +
-    '<section class="panel"><div class="section-heading compact"><div><div class="eyebrow">LAST 7 DAYS</div><h2>Study activity</h2></div><span class="subtle">' +
+    '<section class="panel"><div class="section-heading compact"><div><div class="eyebrow">Last 7 days</div><h2>Study activity</h2></div><span class="subtle">' +
     m.total +
     ' total answers</span></div>' +
     '<div class="chart">' +
@@ -543,7 +553,7 @@ function progressPage() {
       )
       .join('') +
     '</div></section>' +
-    '<section class="panel"><div class="section-heading compact"><div><div class="eyebrow">RECALL TRACKING</div><h2>Topic progress</h2></div><span class="subtle">' +
+    '<section class="panel"><div class="section-heading compact"><div><h2>Topic progress</h2></div><span class="subtle">' +
     m.mastered +
     ' mastered</span></div>' +
     categories
@@ -564,7 +574,7 @@ function progressPage() {
       })
       .join('') +
     '<p class="subtle">Mastered means a review interval of at least seven days.</p></section>' +
-    '<div class="section-heading"><div><div class="eyebrow">GARAGE COLLECTION</div><h2>Badges</h2></div></div><div class="badge-grid">' +
+    '<div class="section-heading"><div><h2>Badges</h2></div></div><div class="badge-grid">' +
     badges()
       .map(
         ([ic, title, desc, earned]) =>
@@ -588,7 +598,7 @@ function progressPage() {
 }
 function settingsPage() {
   return (
-    heading('DEVICE SETTINGS', 'Settings', 'Manage your local study data and explore the sources.') +
+    heading('Settings', 'Manage your local study data and explore the sources.') +
     '<section class="panel settings-panel"><h2>Study data</h2><p>Progress stays in this browser on this device. Export a backup to move it to another browser.</p>' +
     '<div class="button-row"><button class="secondary" data-action="export">' +
     icon('download', 18) +
@@ -708,13 +718,7 @@ function quizPage() {
     '<h1 tabindex="-1" class="question-title">' +
     q.prompt +
     '</h1>' +
-    (q.sign
-      ? '<div class="sign-display"><img src="./signs/' +
-        q.sign +
-        '.png" alt="' +
-        (SIGN_DESCRIPTIONS[q.sign] || 'Traffic sign illustration') +
-        '"></div>'
-      : '') +
+    (q.sign ? '<div class="sign-display">' + signImage(q.sign) + '</div>' : '') +
     '<div class="answers">' +
     r.options
       .map((option, i) => {
@@ -790,11 +794,7 @@ function flashcardPage() {
       ['missed', 'Missed signs', 'Revisit signs you last marked or answered incorrectly.']
     ];
     return (
-      heading(
-        'SIGN PRACTICE',
-        'Sign flashcards',
-        'Name the sign and explain what it means before revealing the answer.'
-      ) +
+      heading('Sign flashcards', 'Name the sign and explain what it means before revealing the answer.') +
       '<div class="flash-scope-grid">' +
       scopes
         .map(([scope, title, desc]) => {
@@ -824,7 +824,7 @@ function flashcardPage() {
   const f = flash;
   if (f.index >= f.deck.length) {
     return (
-      heading('DECK COMPLETE', 'Flashcard recap', 'Your review ratings have been saved on this device.') +
+      heading('Flashcard recap', 'Your review ratings have been saved on this device.') +
       '<section class="result-panel celebrate"><span class="result-icon">' +
       icon('trophy', 34) +
       '</span>' +
@@ -846,8 +846,7 @@ function flashcardPage() {
   }
   const q = f.deck[f.index];
   const meaning = BANK.find(item => item.sign === q.sign && item.signSkill === 'meaning');
-  const image =
-    '<img src="./signs/' + q.sign + '.png" alt="' + (SIGN_DESCRIPTIONS[q.sign!] || 'Traffic sign illustration') + '">';
+  const image = signImage(q.sign!);
   const face =
     '<div class="flash-flip' +
     (f.revealed ? ' is-flipped' : '') +
@@ -866,7 +865,7 @@ function flashcardPage() {
     '><div class="flash-image">' +
     image +
     '</div>' +
-    '<div class="flash-answer" tabindex="-1"><span class="eyebrow">SIGN NAME</span><h2>' +
+    '<div class="flash-answer" tabindex="-1"><span class="eyebrow">Sign name</span><h2>' +
     q.answer +
     '</h2>' +
     '<p><strong>Meaning</strong> · ' +
@@ -939,7 +938,7 @@ function resultsPage() {
   const r = run!;
   const pct = Math.round((r.correct / r.questions.length) * 100);
   return (
-    heading('ROUND COMPLETE', 'Drive complete', 'Your answers have been added to your review schedule.') +
+    heading('Drive complete', 'Your answers have been added to your review schedule.') +
     '<section class="result-panel celebrate"><span class="result-icon">' +
     icon('trophy', 34) +
     '</span>' +
@@ -969,13 +968,7 @@ function resultsPage() {
           '">' +
           icon(correct ? 'check' : 'refresh', 17) +
           '</span><div class="review-content">' +
-          (q.sign
-            ? '<img class="review-sign" src="./signs/' +
-              q.sign +
-              '.png" alt="' +
-              (SIGN_DESCRIPTIONS[q.sign] || 'Traffic sign illustration') +
-              '">'
-            : '') +
+          (q.sign ? signImage(q.sign, 'review-sign') : '') +
           '<strong>' +
           q.prompt +
           '</strong>' +

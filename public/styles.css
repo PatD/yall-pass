@@ -1,12 +1,23 @@
 :root {
-  font-family:
-    ui-rounded, "SF Pro Rounded", "Nunito", "Varela Round", "Segoe UI Variable Display", "Segoe UI", system-ui,
-    sans-serif;
-  color: #1d1640;
-  background: #fff8f0;
-  font-synthesis: none;
-  --ink: #1d1640;
-  --muted: #6a6488;
+  /* Design tokens. Use these instead of raw values so contrast and the type
+     scale stay consistent. Text colors marked "text" pass WCAG AA (4.5:1) on
+     both --white and --bg; tests/tokens.test.mjs checks them. Bright accent
+     colors (--pink, --lime, --sun, --teal, --orange) are for shapes, fills and
+     large display text only. */
+  --text-xs: 12px; /* the smallest size anywhere */
+  --text-sm: 14px;
+  --text-base: 16px;
+  --text-md: 18px;
+  --text-lg: 21px;
+  --text-xl: 25px;
+  --text-2xl: 30px;
+  --text-3xl: 35px;
+  --text-4xl: 42px;
+  --ink: #1d1640; /* text */
+  --muted: #6a6488; /* text: secondary */
+  --muted-strong: #646b81; /* text: nav and labels */
+  --purple-text: #5426e0; /* text: links and accents */
+  --pink-text: #c2185b; /* text: playful labels */
   --line: #efe6f6;
   --purple: #6a3df5;
   --purple-dark: #5426e0;
@@ -18,6 +29,17 @@
   --sun: #ffd23f;
   --teal: #18c2a5;
   --night: #1f1550;
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+}
+:root {
+  font-family:
+    ui-rounded, "SF Pro Rounded", "Nunito", "Varela Round", "Segoe UI Variable Display", "Segoe UI", system-ui,
+    sans-serif;
+  color: #1d1640;
+  background: #fff8f0;
+  font-synthesis: none;
 }
 * {
   box-sizing: border-box;
@@ -70,7 +92,7 @@ html.welcome-open body {
 }
 .welcome-dialog p {
   color: #454b63;
-  font-size: 16px;
+  font-size: var(--text-base);
   line-height: 1.6;
 }
 .welcome-dialog .primary {
@@ -103,12 +125,12 @@ h1 {
   font-weight: 760;
 }
 h2 {
-  font-size: 25px;
+  font-size: var(--text-xl);
   letter-spacing: -0.045em;
   line-height: 1.2;
 }
 h3 {
-  font-size: 19px;
+  font-size: var(--text-md);
   letter-spacing: -0.025em;
 }
 p {
@@ -151,31 +173,22 @@ svg {
 }
 .brand strong {
   display: block;
-  font-size: 25px;
+  font-size: var(--text-xl);
   line-height: 1;
   letter-spacing: -0.065em;
   font-weight: 800;
 }
 .brand span {
   display: block;
-  font-size: 10px;
-  letter-spacing: 0.24em;
-  font-weight: 800;
-  color: var(--purple);
+  font-size: var(--text-xs);
+  font-weight: 750;
+  color: var(--purple-text);
   margin-top: 5px;
 }
-.nav-label,
-.eyebrow,
-.side-caption {
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: 0.16em;
+.eyebrow {
+  font-size: var(--text-sm);
+  font-weight: 750;
   line-height: 1.4;
-}
-.nav-label {
-  color: #85899b;
-  padding: 0 12px;
-  margin-bottom: 12px;
 }
 .side-nav {
   display: grid;
@@ -191,7 +204,7 @@ svg {
   border-radius: 12px;
   padding: 13px 13px;
   text-align: left;
-  font-size: 15px;
+  font-size: var(--text-base);
   font-weight: 650;
   min-height: 47px;
 }
@@ -217,7 +230,7 @@ svg {
   display: flex;
   align-items: center;
   gap: 9px;
-  font-size: 15px;
+  font-size: var(--text-base);
 }
 .goal-icon {
   color: var(--purple);
@@ -229,7 +242,7 @@ svg {
   background: #e8e2ff;
 }
 .goal-count {
-  font-size: 13px;
+  font-size: var(--text-sm);
   color: var(--muted);
   margin: 14px 0 8px;
 }
@@ -251,15 +264,9 @@ svg {
   transition: width 0.2s;
 }
 .goal-card p {
-  font-size: 12px;
+  font-size: var(--text-xs);
   color: var(--muted);
   margin-top: 10px;
-}
-.side-caption {
-  color: #9498a8;
-  text-align: center;
-  margin-top: 20px;
-  font-size: 9px;
 }
 .workspace {
   margin-left: 244px;
@@ -282,22 +289,19 @@ svg {
   gap: 10px;
 }
 .crumb {
-  font-size: 14px;
+  font-size: var(--text-sm);
   color: var(--muted);
 }
 .crumb strong {
   color: var(--ink);
   font-weight: 700;
 }
-.crumb-slash {
-  color: #a7aabd;
-}
 .mobile-mark {
   display: none;
 }
 .saved {
   color: #657186;
-  font-size: 12px;
+  font-size: var(--text-xs);
   font-weight: 650;
   background: #f2f5f4;
   border: 1px solid #e3eae6;
@@ -323,7 +327,7 @@ svg {
   border-top: 1px solid var(--line);
   padding-top: 18px;
   color: var(--muted);
-  font-size: 12px;
+  font-size: var(--text-xs);
   line-height: 1.5;
 }
 .dashboard-heading,
@@ -351,7 +355,7 @@ svg {
   border: 1px solid #ffdfb6;
   border-radius: 30px;
   font-weight: 750;
-  font-size: 13px;
+  font-size: var(--text-sm);
   padding: 8px 12px;
   white-space: nowrap;
 }
@@ -397,7 +401,7 @@ svg {
   background: #202032b8;
   color: white !important;
   text-decoration: none;
-  font-size: 10px;
+  font-size: var(--text-xs);
   border-radius: 6px;
   padding: 4px 7px;
 }
@@ -416,7 +420,7 @@ svg {
   color: #e4ddff;
   border-radius: 20px;
   padding: 5px 9px;
-  font-size: 9px;
+  font-size: var(--text-xs);
   font-weight: 800;
   letter-spacing: 0.12em;
 }
@@ -428,7 +432,7 @@ svg {
   font-weight: 790;
 }
 .hero p {
-  font-size: 15px;
+  font-size: var(--text-base);
   color: #e0ddf6;
   max-width: 340px;
 }
@@ -526,18 +530,18 @@ svg {
 }
 .stat-card strong {
   display: block;
-  font-size: 25px;
+  font-size: var(--text-xl);
   letter-spacing: -0.06em;
   line-height: 1.05;
 }
 .stat-card span:not(.stat-icon) {
-  font-size: 13px;
+  font-size: var(--text-sm);
   font-weight: 700;
   display: block;
   margin-top: 3px;
 }
 .stat-card small {
-  font-size: 11px;
+  font-size: var(--text-xs);
   color: var(--muted);
   display: block;
   margin-top: 2px;
@@ -580,7 +584,7 @@ svg {
   border: 0;
   background: transparent;
   color: var(--purple);
-  font-size: 14px;
+  font-size: var(--text-sm);
   font-weight: 750;
   display: inline-flex;
   align-items: center;
@@ -624,14 +628,14 @@ svg {
   min-width: 0;
 }
 .topic-text strong {
-  font-size: 15px;
+  font-size: var(--text-base);
   letter-spacing: -0.035em;
   display: block;
   line-height: 1.25;
 }
 .topic-text small {
   display: block;
-  font-size: 12px;
+  font-size: var(--text-xs);
   line-height: 1.35;
   color: var(--muted);
   margin-top: 4px;
@@ -647,14 +651,14 @@ svg {
   height: 5px;
 }
 .topic-progress em {
-  font-size: 10px;
+  font-size: var(--text-xs);
   font-style: normal;
   font-weight: 750;
-  color: #70768b;
+  color: var(--muted);
   white-space: nowrap;
 }
 .chevron {
-  font-size: 21px;
+  font-size: var(--text-lg);
   color: #a0a5b5;
   line-height: 1;
 }
@@ -667,7 +671,7 @@ svg {
   border: 1px solid #e2e5f0;
   border-radius: 14px;
   padding: 13px 15px;
-  font-size: 13px;
+  font-size: var(--text-sm);
   margin-top: 20px;
 }
 .tip-strip svg {
@@ -686,7 +690,7 @@ svg {
 .page-heading p {
   color: var(--muted);
   margin-top: 8px;
-  font-size: 16px;
+  font-size: var(--text-base);
   max-width: 650px;
 }
 .mode-grid {
@@ -711,17 +715,17 @@ svg {
     border-color 0.15s;
 }
 .mode-card h2 {
-  font-size: 22px;
+  font-size: var(--text-lg);
 }
 .mode-card p {
   color: var(--muted);
-  font-size: 14px;
+  font-size: var(--text-sm);
   flex: 1;
 }
 .mode-start {
   color: var(--purple);
   font-weight: 750;
-  font-size: 14px;
+  font-size: var(--text-sm);
   display: flex;
   align-items: center;
   gap: 6px;
@@ -737,14 +741,14 @@ svg {
   margin: 18px 0;
 }
 .panel h2 {
-  font-size: 23px;
+  font-size: var(--text-xl);
 }
 .compact {
   margin-bottom: 18px;
 }
 .subtle {
   color: var(--muted);
-  font-size: 13px;
+  font-size: var(--text-sm);
 }
 .chart {
   display: flex;
@@ -759,7 +763,7 @@ svg {
   flex-direction: column;
   align-items: center;
   gap: 5px;
-  font-size: 12px;
+  font-size: var(--text-xs);
   color: var(--muted);
 }
 .bar-space {
@@ -785,10 +789,10 @@ svg {
   gap: 12px;
   padding: 10px 0;
   border-bottom: 1px solid #f0f0f5;
-  font-size: 14px;
+  font-size: var(--text-sm);
 }
 .progress-row span {
-  font-size: 12px;
+  font-size: var(--text-xs);
   color: var(--muted);
   text-align: right;
 }
@@ -813,7 +817,7 @@ svg {
 .badge-card small,
 .badge-card em {
   color: var(--muted);
-  font-size: 12px;
+  font-size: var(--text-xs);
 }
 .badge-card em {
   font-style: normal;
@@ -855,7 +859,7 @@ svg {
   margin-bottom: 18px;
 }
 .quiz-progress > div:first-child {
-  font-size: 14px;
+  font-size: var(--text-sm);
   margin-bottom: 8px;
 }
 .quiz-progress span {
@@ -874,7 +878,7 @@ svg {
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 13px;
+  font-size: var(--text-sm);
   font-weight: 750;
   color: var(--muted);
   margin-bottom: 15px;
@@ -923,7 +927,7 @@ svg {
   min-height: 52px;
   padding: 9px 13px;
   font-weight: 650;
-  font-size: 15px;
+  font-size: var(--text-base);
   line-height: 1.4;
 }
 .answer:not(:disabled):hover,
@@ -940,7 +944,7 @@ svg {
   border: 1px solid #dfe1eb;
   background: #f5f6fa;
   border-radius: 9px;
-  font-size: 12px;
+  font-size: var(--text-xs);
   font-weight: 800;
   color: #596078;
 }
@@ -956,7 +960,7 @@ svg {
   background: #fff0f0;
 }
 .answer.muted {
-  color: #767b8c;
+  color: var(--muted);
   background: #fafafb;
 }
 .feedback {
@@ -972,15 +976,15 @@ svg {
 }
 .feedback p {
   margin: 5px 0;
-  font-size: 14px;
+  font-size: var(--text-sm);
 }
 .feedback a {
-  font-size: 13px;
+  font-size: var(--text-sm);
   color: inherit;
   text-decoration: underline;
 }
 .rating-label {
-  font-size: 13px;
+  font-size: var(--text-sm);
   color: var(--muted);
   font-weight: 700;
   margin: 17px 0 9px;
@@ -1000,7 +1004,7 @@ svg {
   margin: 0 auto 12px;
 }
 .result-panel h2 {
-  font-size: 35px;
+  font-size: var(--text-3xl);
 }
 .result-panel p {
   color: var(--muted);
@@ -1014,11 +1018,11 @@ svg {
   align-items: flex-start;
 }
 .review-row strong {
-  font-size: 15px;
+  font-size: var(--text-base);
 }
 .review-row p,
 .review-row small {
-  font-size: 13px;
+  font-size: var(--text-sm);
   color: var(--muted);
 }
 .review-mark {
@@ -1044,14 +1048,14 @@ svg {
   border-radius: 12px;
   padding: 12px 15px;
   margin-bottom: 15px;
-  font-size: 14px;
+  font-size: var(--text-sm);
 }
 .notice button {
   float: right;
   border: 0;
   background: none;
   color: inherit;
-  font-size: 20px;
+  font-size: var(--text-lg);
 }
 @media (min-width: 1450px) {
   .hero {
@@ -1113,15 +1117,11 @@ svg {
     border-radius: 11px;
     box-shadow: none;
   }
-  .crumb-parent,
-  .crumb-slash {
-    display: none;
-  }
   .crumb {
     gap: 9px;
   }
   .saved {
-    font-size: 10px;
+    font-size: var(--text-xs);
     padding: 6px 8px;
   }
   .saved svg {
@@ -1139,10 +1139,10 @@ svg {
     align-items: flex-start;
   }
   .eyebrow {
-    font-size: 9px;
+    font-size: var(--text-xs);
   }
   .streak-pill {
-    font-size: 11px;
+    font-size: var(--text-xs);
     padding: 6px 8px;
     gap: 3px;
   }
@@ -1166,20 +1166,20 @@ svg {
     background: linear-gradient(90deg, #292653 0%, #29265388 26%, transparent 65%);
   }
   .hero h2 {
-    font-size: 34px;
+    font-size: var(--text-3xl);
     max-width: 240px;
     margin: 12px 0 6px;
   }
   .hero p {
-    font-size: 13px;
+    font-size: var(--text-sm);
     max-width: 225px;
   }
   .hero-tag {
-    font-size: 8px;
+    font-size: var(--text-xs);
     letter-spacing: 0.06em;
   }
   .hero .primary {
-    font-size: 14px;
+    font-size: var(--text-sm);
     margin-top: 15px;
     padding: 11px 13px;
     min-height: 42px;
@@ -1204,10 +1204,10 @@ svg {
     height: 17px;
   }
   .stat-card strong {
-    font-size: 21px;
+    font-size: var(--text-lg);
   }
   .stat-card span:not(.stat-icon) {
-    font-size: 11px;
+    font-size: var(--text-xs);
     line-height: 1.3;
   }
   .stat-card small {
@@ -1235,10 +1235,10 @@ svg {
     height: 20px;
   }
   .topic-text strong {
-    font-size: 14px;
+    font-size: var(--text-sm);
   }
   .topic-text small {
-    font-size: 11px;
+    font-size: var(--text-xs);
   }
   .topic-progress {
     margin-top: 9px;
@@ -1249,13 +1249,13 @@ svg {
     top: 13px;
   }
   .section-heading h2 {
-    font-size: 22px;
+    font-size: var(--text-lg);
   }
   .section-heading {
     margin-bottom: 12px;
   }
   .tip-strip {
-    font-size: 12px;
+    font-size: var(--text-xs);
     flex-wrap: wrap;
   }
   .tip-strip a {
@@ -1284,7 +1284,7 @@ svg {
     border-radius: 10px;
     min-height: 47px;
     padding: 5px 2px;
-    font-size: 10px;
+    font-size: var(--text-xs);
   }
   .bottom-nav svg {
     width: 20px;
@@ -1303,7 +1303,7 @@ svg {
     height: 36px;
   }
   .mode-card h2 {
-    font-size: 20px;
+    font-size: var(--text-lg);
   }
   .panel,
   .result-panel {
@@ -1320,13 +1320,13 @@ svg {
   .progress-row {
     grid-template-columns: 105px 1fr 40px;
     gap: 7px;
-    font-size: 12px;
+    font-size: var(--text-xs);
   }
   .quiz-panel {
     border-radius: 16px;
   }
   .answer {
-    font-size: 14px;
+    font-size: var(--text-sm);
     min-height: 49px;
   }
   .sign-display img {
@@ -1344,13 +1344,13 @@ svg {
     max-width: 82%;
   }
   .hero h2 {
-    font-size: 29px;
+    font-size: var(--text-2xl);
   }
   .streak-pill {
-    font-size: 10px;
+    font-size: var(--text-xs);
   }
   .topic-text small {
-    font-size: 10px;
+    font-size: var(--text-xs);
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -1374,7 +1374,7 @@ svg {
   mix-blend-mode: multiply;
 }
 .review-content a {
-  font-size: 12px;
+  font-size: var(--text-xs);
 }
 .review-content p {
   margin-top: 3px;
@@ -1387,7 +1387,7 @@ svg {
   align-items: center;
   gap: 8px;
   color: var(--muted);
-  font-size: 13px;
+  font-size: var(--text-sm);
   margin: 18px 0 0;
 }
 .next-review svg {
@@ -1403,7 +1403,7 @@ svg {
     border-radius: 12px;
     padding: 10px 12px;
     margin: -12px 0 22px;
-    font-size: 12px;
+    font-size: var(--text-xs);
     color: var(--muted);
   }
   .mobile-goal span {
@@ -1425,7 +1425,7 @@ svg {
   box-shadow: inset 0 0 0 1px var(--purple);
 }
 .rating-option {
-  font-size: 13px;
+  font-size: var(--text-sm);
   min-height: 40px;
   padding: 9px 12px;
 }
@@ -1440,7 +1440,7 @@ svg {
 @media (max-width: 760px) {
   .mobile-app-name {
     display: inline;
-    font-size: 20px;
+    font-size: var(--text-lg);
     font-weight: 800;
     letter-spacing: -0.055em;
     color: var(--ink);
@@ -1493,7 +1493,7 @@ button.flash-card-face:hover {
   border-color: var(--purple);
 }
 .flash-card-face > strong {
-  font-size: 24px;
+  font-size: var(--text-xl);
   letter-spacing: -0.04em;
 }
 .flash-image {
@@ -1514,7 +1514,7 @@ button.flash-card-face:hover {
 }
 .flash-hint {
   color: var(--muted);
-  font-size: 14px;
+  font-size: var(--text-sm);
 }
 .flash-answer {
   width: 100%;
@@ -1529,7 +1529,7 @@ button.flash-card-face:hover {
   margin: 6px 0;
 }
 .flash-answer a {
-  font-size: 13px;
+  font-size: var(--text-sm);
 }
 .flash-card-face.revealed {
   min-height: 0;
@@ -1579,7 +1579,7 @@ button.flash-card-face:hover {
   padding: 10px 5px;
 }
 .flash-ratings small {
-  font-size: 11px;
+  font-size: var(--text-xs);
   font-weight: 500;
   color: var(--muted);
 }
@@ -1671,8 +1671,7 @@ h1 {
   animation: wiggle 0.6s ease;
 }
 .brand span {
-  color: var(--pink);
-  letter-spacing: 0.04em;
+  color: var(--pink-text);
   line-height: 1.3;
 }
 .nav-item {
@@ -1714,7 +1713,7 @@ h1 {
   border-color: #d7f2b4;
 }
 .eyebrow {
-  color: var(--pink);
+  color: var(--pink-text);
 }
 .streak-pill {
   background: linear-gradient(90deg, #ffe066, #ffb347);
@@ -1917,7 +1916,7 @@ h1 {
   background: linear-gradient(90deg, var(--lime), var(--sun));
 }
 .level-meter small {
-  font-size: 12px;
+  font-size: var(--text-xs);
   font-weight: 750;
   color: #fff3b0;
   white-space: nowrap;
@@ -1987,7 +1986,7 @@ h1 {
   box-shadow: 0 2px 0 #e2d6ff;
 }
 .mode-start {
-  color: var(--pink);
+  color: var(--pink-text);
 }
 .badge-card.earned {
   position: relative;
@@ -2068,7 +2067,7 @@ h1 {
   border-color: #ffd2b8;
 }
 .feedback-title {
-  font-size: 18px;
+  font-size: var(--text-md);
 }
 .combo {
   display: inline-flex;
@@ -2079,7 +2078,7 @@ h1 {
   border-radius: 20px;
   background: linear-gradient(90deg, #ffe066, #ff9a6b);
   color: #5a2100;
-  font-size: 12px;
+  font-size: var(--text-xs);
   font-weight: 850;
   vertical-align: 2px;
   animation: pop 0.5s 0.15s cubic-bezier(0.3, 1.8, 0.5, 1) both;
@@ -2133,7 +2132,7 @@ h1 {
   position: absolute;
   right: -4px;
   top: -10px;
-  font-size: 20px;
+  font-size: var(--text-lg);
   line-height: 1;
 }
 .quiz-progress > div:first-child {
@@ -2175,7 +2174,7 @@ button.flash-card-face:hover {
   margin: 4px 0 2px;
 }
 .star {
-  font-size: 40px;
+  font-size: var(--text-4xl);
   line-height: 1;
   color: #ece6f6;
   text-shadow: 0 3px 0 #ddd4ee;
@@ -2186,7 +2185,7 @@ button.flash-card-face:hover {
   animation: star-in 0.5s calc(0.35s + var(--i) * 0.22s) cubic-bezier(0.3, 1.8, 0.5, 1) both;
 }
 .result-cheer {
-  font-size: 15px !important;
+  font-size: var(--text-base) !important;
   font-weight: 850;
   color: var(--pink) !important;
   text-transform: uppercase;
@@ -2194,7 +2193,7 @@ button.flash-card-face:hover {
   margin: 6px 0 2px !important;
 }
 .result-panel h2 {
-  font-size: 42px;
+  font-size: var(--text-4xl);
   background: linear-gradient(90deg, var(--purple), var(--pink));
   -webkit-background-clip: text;
   background-clip: text;
@@ -2271,7 +2270,7 @@ button.flash-card-face:hover {
   z-index: 51;
   pointer-events: none;
   font-weight: 900;
-  font-size: 20px;
+  font-size: var(--text-lg);
   color: var(--purple);
   text-shadow:
     0 2px 0 #fff,
@@ -2317,11 +2316,11 @@ button.flash-card-face:hover {
 }
 .fx-toast strong {
   display: block;
-  font-size: 15px;
+  font-size: var(--text-base);
 }
 .fx-toast small {
   display: block;
-  font-size: 12px;
+  font-size: var(--text-xs);
   color: #d9d0ff;
   margin-top: 2px;
 }
@@ -2522,10 +2521,10 @@ button.flash-card-face:hover {
     backdrop-filter: blur(10px);
   }
   .result-panel h2 {
-    font-size: 34px;
+    font-size: var(--text-3xl);
   }
   .star {
-    font-size: 34px;
+    font-size: var(--text-3xl);
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -2576,7 +2575,7 @@ button.flash-card-face:hover {
   color: var(--ink);
   text-decoration: none;
   font-weight: 800;
-  font-size: 20px;
+  font-size: var(--text-lg);
 }
 .static-header nav {
   display: flex;
@@ -2628,7 +2627,7 @@ button.flash-card-face:hover {
   margin: 0 0 8px 16px;
 }
 .static-question h3 {
-  font-size: 18px;
+  font-size: var(--text-md);
   margin: 0 0 8px;
 }
 .static-choices {
@@ -2665,14 +2664,14 @@ button.flash-card-face:hover {
   object-fit: contain;
 }
 .static-sign h2 {
-  font-size: 20px;
+  font-size: var(--text-lg);
   margin: 0 0 6px;
 }
 .static-sign p {
   margin: 0 0 6px;
 }
 .static-faq h2 {
-  font-size: 20px;
+  font-size: var(--text-lg);
   margin: 0 0 8px;
 }
 .static-faq p {
@@ -2697,4 +2696,32 @@ button.flash-card-face:hover {
 .footer-links a {
   color: var(--purple);
   font-weight: 650;
+}
+
+/* Phones: keep focused and scrolled-to elements clear of the fixed bottom
+   nav (WCAG 2.4.11), and keep the hero short enough that study topics show
+   sooner. */
+@media (max-width: 760px) {
+  html {
+    scroll-padding-bottom: calc(84px + env(safe-area-inset-bottom));
+  }
+  .hero-content {
+    padding: 16px 18px 18px;
+  }
+  .hero h2 {
+    font-size: var(--text-2xl);
+    margin: 10px 0 4px;
+  }
+  .hero-art {
+    height: 104px;
+  }
+  .road-scene .sun {
+    width: 48px;
+    height: 48px;
+    top: 8%;
+  }
+  .road-scene .hero-car svg {
+    width: 76px;
+    height: 42px;
+  }
 }

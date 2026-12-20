@@ -215,7 +215,7 @@ function topicPage(bank, key) {
     )
     .join('');
   const body =
-    '<div class="page-heading"><div class="eyebrow">NC PERMIT TEST PRACTICE</div><h1>' +
+    '<div class="page-heading"><h1>' +
     esc(info.name) +
     ' practice questions</h1>' +
     '<p>' +
@@ -249,7 +249,7 @@ function signsPage({ STUDY_BANK, CATEGORIES, HANDBOOK, SIGN_DESCRIPTIONS }) {
     signs.length +
     " road signs to know for the North Carolina permit sign test, with each sign's name, meaning, shape and color, from the NC Driver Handbook.";
   const body =
-    '<div class="page-heading"><div class="eyebrow">NC SIGN TEST STUDY GUIDE</div><h1>NC road signs and their meanings</h1>' +
+    '<div class="page-heading"><h1>NC road signs and their meanings</h1>' +
     '<p>The NCDMV sign test asks you to identify regulatory and warning signs by their color and shape and explain what each one means. Here are the ' +
     signs.length +
     " signs Y'all Pass covers, with their names and meanings.</p></div>" +
@@ -348,7 +348,7 @@ function faqPage({ CATEGORIES }) {
     (href.startsWith('http') ? ' ↗' : '') +
     '</a>';
   const body =
-    '<div class="page-heading"><div class="eyebrow">NC PERMIT TEST FAQ</div><h1>NC learner\'s permit test: common questions</h1>' +
+    '<div class="page-heading"><h1>NC learner\'s permit test: common questions</h1>' +
     "<p>Answers to common questions about the North Carolina learner's permit tests and the Level One permit. Check NCDMV for the latest rules before your appointment.</p></div>" +
     FAQ.map(
       ([q, a, source]) =>
