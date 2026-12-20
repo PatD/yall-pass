@@ -23,12 +23,15 @@ export type Card = {
   last: number;
 };
 export type Attempt = { id: string; at: number; correct: boolean; xp: number; method?: 'flashcard' };
+// A finished practice exam: [correct, total] for each part.
+export type ExamResult = { at: number; knowledge: [number, number]; signs: [number, number] };
 export type Profile = {
   version: 1;
   cards: Record<string, Card>;
   history: Attempt[];
   created: number;
   awards?: string[];
+  exams?: ExamResult[];
 };
 export type Rating = 'again' | 'hard' | 'good' | 'easy';
 export const DAY = 86400000;
@@ -189,6 +192,13 @@ export function validProfile(value: unknown, ids: Set<string>): value is Profile
     return false;
   if (p.awards !== undefined && (!Array.isArray(p.awards) || !p.awards.every(a => typeof a === 'string'))) return false;
   const finite = (n: unknown) => typeof n === 'number' && Number.isFinite(n) && n >= 0;
+  const part = (x: unknown) =>
+    Array.isArray(x) && x.length === 2 && x.every(finite) && (x[0] as number) <= (x[1] as number);
+  if (
+    p.exams !== undefined &&
+    (!Array.isArray(p.exams) || !p.exams.every(e => e && finite(e.at) && part(e.knowledge) && part(e.signs)))
+  )
+    return false;
   if (
     !Object.entries(p.cards).every(
       ([id, c]) =>

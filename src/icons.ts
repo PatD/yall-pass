@@ -16,6 +16,7 @@ const paths: Record<string, string> = {
   target: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/>',
   clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
   arrow: '<path d="M4 12h15m-6-6 6 6-6 6"/>',
+  cross: '<path d="M6 6l12 12M18 6 6 18"/>',
   check: '<path d="m5 12 4 4L19 6"/>',
   flame: '<path d="M12 2c2 5-1 7 3 10 1-2 2-3 3-4 4 6 3 13-6 14C3 21 2 14 6 9c0 4 2 5 3 6-1-6 4-8 3-13z"/>',
   book: '<path d="M3 5c4-1 7 0 9 2 2-2 5-3 9-2v14c-4-1-7 0-9 2-2-2-5-3-9-2zM12 7v14"/>',

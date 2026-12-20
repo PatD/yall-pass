@@ -3,6 +3,8 @@ import { icon } from './icons.js';
 import { SIGN_SIZES } from './sign-sizes.js';
 import { confetti, confettiFrom, floatText, countUp, toast, carSvg } from './fx.js';
 import { extraReferences } from './references.js';
+import { PASS_MARK, STATUS_LABELS, passed, scoreExam, topicReadiness, verdict } from './readiness.js';
+import type { TopicReadiness } from './readiness.js';
 import { signFlashDeck, gradeSignFlash } from './flashcards.js';
 import type { FlashRun, FlashScope } from './flashcards.js';
 import {
@@ -18,10 +20,11 @@ import {
 } from './core.js';
 import type { Category, Question, Profile, Rating } from './core.js';
 
-type Page = 'dashboard' | 'play' | 'progress' | 'settings' | 'quiz' | 'results' | 'flashcards';
+type Page = 'dashboard' | 'play' | 'ready' | 'progress' | 'settings' | 'quiz' | 'results' | 'flashcards';
 type Mode = 'daily' | 'signs' | 'details' | 'topic' | 'exam' | 'free';
 type Run = {
   mode: Mode;
+  category?: Category;
   label: string;
   questions: Question[];
   index: number;
@@ -88,6 +91,7 @@ function sourceLinks(q: Question) {
 const nav: { page: Page; label: string; icon: string }[] = [
   { page: 'dashboard', label: 'Dashboard', icon: 'home' },
   { page: 'play', label: 'Quick play', icon: 'play' },
+  { page: 'ready', label: 'Readiness', icon: 'shield' },
   { page: 'progress', label: 'Progress', icon: 'chart' },
   { page: 'settings', label: 'Settings', icon: 'settings' }
 ];
@@ -162,17 +166,17 @@ function navMarkup() {
   return nav
     .map(
       n =>
-        '<button class="nav-item ' +
+        '<a class="nav-item ' +
         (page === n.page || (['quiz', 'results', 'flashcards'].includes(page) && n.page === 'play') ? 'active' : '') +
-        '" data-page="' +
-        n.page +
+        '" href="' +
+        pageHash(n.page) +
         '" ' +
         (page === n.page ? 'aria-current="page"' : '') +
         '>' +
         icon(n.icon) +
         '<span>' +
         n.label +
-        '</span></button>'
+        '</span></a>'
     )
     .join('');
 }
@@ -339,8 +343,8 @@ function dashboard() {
     '<div class="dashboard-heading"><div><h1 tabindex="-1">Future driver dashboard</h1></div><span class="streak-pill">' +
     icon('flame', 17) +
     ' ' +
-    m.streak +
-    ' day streak</span></div>' +
+    (m.streak ? m.streak + ' day streak' : 'Start a streak today') +
+    '</span></div>' +
     '<section class="hero">' +
     roadScene() +
     '<div class="hero-content"><span class="hero-tag">' +
@@ -362,28 +366,33 @@ function dashboard() {
     icon('arrow', 19) +
     '</button>' +
     '<button class="hero-secondary" data-action="daily">Daily drive</button></div></div></section>' +
-    '<div class="stats-grid">' +
-    [
-      ['bolt', 'lavender', m.xp.toLocaleString(), 'Total XP', 'Points earned'],
-      ['target', 'mint', m.quizTotal ? m.accuracy + '%' : '—', 'Quiz accuracy', 'All-time quiz answers'],
-      ['clock', 'peach', String(m.due), 'Due for review', 'Ready to revisit']
-    ]
-      .map(
-        ([ic, col, val, title, sub]) =>
-          '<div class="stat-card"><span class="stat-icon ' +
-          col +
-          '">' +
-          icon(ic, 22) +
-          '</span><div><strong>' +
-          val +
-          '</strong><span>' +
-          title +
-          '</span><small>' +
-          sub +
-          '</small></div></div>'
-      )
-      .join('') +
-    '</div>' +
+    (m.total === 0
+      ? '<div class="first-step"><span class="stat-icon lavender">' +
+        icon('bolt', 22) +
+        '</span><div><strong>Your progress shows up here</strong><p>Answer your first 10 questions to see your XP, accuracy and reviews.</p></div>' +
+        '<button class="secondary" data-action="daily">Start a daily drive</button></div>'
+      : '<div class="stats-grid">' +
+        [
+          ['bolt', 'lavender', m.xp.toLocaleString(), 'Total XP', 'Points earned'],
+          ['target', 'mint', m.quizTotal ? m.accuracy + '%' : '—', 'Quiz accuracy', 'All-time quiz answers'],
+          ['clock', 'peach', String(m.due), 'Due for review', 'Ready to revisit']
+        ]
+          .map(
+            ([ic, col, val, title, sub]) =>
+              '<div class="stat-card"><span class="stat-icon ' +
+              col +
+              '">' +
+              icon(ic, 22) +
+              '</span><div><strong>' +
+              val +
+              '</strong><span>' +
+              title +
+              '</span><small>' +
+              sub +
+              '</small></div></div>'
+          )
+          .join('') +
+        '</div>') +
     '<div class="mobile-goal"><span>' +
     icon('target', 17) +
     ' Daily goal</span><div class="track"><i style="width:' +
@@ -658,6 +667,7 @@ function start(mode: Mode, category?: Category) {
               : mode === 'details'
                 ? 'Sign details'
                 : CATEGORIES[category!].name,
+    category,
     questions,
     index: 0,
     choice: null,
@@ -725,6 +735,21 @@ function quizPage() {
         let cls = '';
         if (answered && !exam) cls = option === q.answer ? 'correct' : option === r.choice ? 'incorrect' : 'muted';
         if (exam && answered && option === r.choice) cls = 'chosen';
+        // Right and wrong are shown with an icon and words, not only color.
+        const mark =
+          cls === 'correct'
+            ? '<span class="answer-mark">' +
+              icon('check', 20) +
+              '</span><span class="sr-only">' +
+              (option === r.choice ? 'Your answer, correct' : 'Correct answer') +
+              '</span>'
+            : cls === 'incorrect'
+              ? '<span class="answer-mark">' +
+                icon('cross', 20) +
+                '</span><span class="sr-only">Your answer, incorrect</span>'
+              : cls === 'chosen'
+                ? '<span class="sr-only">Your answer</span>'
+                : '';
         return (
           '<button class="answer ' +
           cls +
@@ -734,13 +759,16 @@ function quizPage() {
           (answered ? 'disabled' : '') +
           '><span class="answer-letter">' +
           String.fromCharCode(65 + i) +
-          '</span><span>' +
+          '</span><span class="answer-text">' +
           option +
-          '</span></button>'
+          '</span>' +
+          mark +
+          '</button>'
         );
       })
       .join('') +
     '</div>' +
+    (answered ? '' : '<p class="key-hint">Tip: press 1 to ' + r.options.length + ' to pick an answer.</p>') +
     (answered && !exam
       ? '<div class="feedback ' +
         (right ? 'right' : 'wrong') +
@@ -772,14 +800,14 @@ function quizPage() {
               .join('') +
             '</div>'
           : '<p class="rating-label">This question will return in 1 minute.</p>') +
-        '<button class="primary continue-button" data-action="continue">' +
+        '<button class="primary continue-button" data-action="continue" aria-keyshortcuts="Enter">' +
         (r.index + 1 === r.questions.length ? 'See results' : 'Next question') +
         ' ' +
         icon('arrow', 18) +
         '</button>'
       : '') +
     (answered && exam
-      ? '<div class="button-row"><button class="primary small" data-action="exam-next">Next question ' +
+      ? '<div class="button-row"><button class="primary small" data-action="exam-next" aria-keyshortcuts="Enter">Next question ' +
         icon('arrow', 17) +
         '</button></div>'
       : '') +
@@ -934,11 +962,135 @@ function gradeFlash(rating: Rating) {
   save();
   render(true);
 }
+const verdictCopy = {
+  start: [
+    'Let&#39;s find out',
+    'Answer a few questions in each topic, then take a practice exam. This page will tell you where you stand.'
+  ],
+  building: ['Still building', 'Some topics need more practice. Start with the ones at the top of the list.'],
+  close: ['Almost ready', 'Every topic is close. Finish the weaker ones, then pass a practice exam to confirm.'],
+  ready: [
+    'Ready for the test',
+    'Every topic is ready and you passed your latest practice exam. Keep a daily drive going until test day.'
+  ]
+};
+function readinessRow(t: TopicReadiness) {
+  const info = CATEGORIES[t.category];
+  return (
+    '<li class="ready-row status-' +
+    t.status +
+    '"><span class="topic-icon ' +
+    info.color +
+    '">' +
+    icon(info.icon, 22) +
+    '</span><div class="ready-text"><strong>' +
+    info.name +
+    '</strong><span>' +
+    (t.recentTotal
+      ? Math.round(t.accuracy * 100) + '% of your last ' + t.recentTotal + ' answers correct'
+      : 'No quiz answers yet') +
+    ' · ' +
+    t.seen +
+    ' of ' +
+    t.total +
+    ' questions seen</span></div><span class="ready-status">' +
+    (t.status === 'new' && t.answered ? 'Needs more answers' : STATUS_LABELS[t.status]) +
+    '</span><button class="secondary small" data-action="topic" data-category="' +
+    t.category +
+    '" aria-label="Practice ' +
+    info.name +
+    '">Practice</button></li>'
+  );
+}
+function readyPage() {
+  const topics = categories.map(c => topicReadiness(profile, STUDY_BANK, c));
+  const v = verdict(topics, profile.exams);
+  const latest = profile.exams?.[profile.exams.length - 1];
+  const order = { practice: 0, almost: 1, new: 2, ready: 3 };
+  const sorted = [...topics].sort((a, b) => order[a.status] - order[b.status] || a.accuracy - b.accuracy);
+  const [title, desc] = verdictCopy[v.level];
+  return (
+    heading('Am I ready?', 'Where you stand on each part of the NC permit tests, from your recent answers.') +
+    '<section class="panel ready-verdict verdict-' +
+    v.level +
+    '"><span class="result-icon">' +
+    icon(v.level === 'ready' ? 'trophy' : 'shield', 30) +
+    '</span><div><h2>' +
+    title +
+    '</h2><p>' +
+    desc +
+    '</p></div></section>' +
+    '<section class="panel"><div class="section-heading compact"><h2>Topics</h2><span class="subtle">Ready means at least ' +
+    Math.round((PASS_MARK + 0.05) * 100) +
+    '% of your last 10 or more answers correct, with half the topic seen</span></div><ul class="ready-list">' +
+    sorted.map(readinessRow).join('') +
+    '</ul></section>' +
+    '<section class="panel"><div class="section-heading compact"><h2>Practice exam</h2></div>' +
+    (latest
+      ? '<p>Your latest practice exam: knowledge ' +
+        latest.knowledge[0] +
+        ' of ' +
+        latest.knowledge[1] +
+        ' (' +
+        (passed(latest.knowledge) ? 'passed' : 'below target') +
+        '), signs ' +
+        latest.signs[0] +
+        ' of ' +
+        latest.signs[1] +
+        ' (' +
+        (passed(latest.signs) ? 'passed' : 'below target') +
+        ').</p>'
+      : '<p>You haven&#39;t taken a practice exam yet. It has 25 knowledge and 10 sign questions, scored separately.</p>') +
+    '<div class="button-row"><button class="primary small" data-action="exam">' +
+    (latest ? 'Take another practice exam ' : 'Take a practice exam ') +
+    icon('arrow', 17) +
+    '</button></div></section>'
+  );
+}
+function examParts(r: Run) {
+  const score = scoreExam(r.answers);
+  const parts: [string, [number, number]][] = [
+    ['Knowledge test', score.knowledge],
+    ['Sign test', score.signs]
+  ];
+  const both = parts.every(([, p]) => passed(p));
+  return (
+    '<section class="panel exam-parts"><h2>' +
+    (both ? 'You would pass both parts' : 'Not passing yet') +
+    '</h2><p class="subtle">The knowledge and sign tests are passed separately. Practice target: ' +
+    Math.round(PASS_MARK * 100) +
+    '% on each part. The NC Driver Handbook doesn&#39;t list an official passing score.</p><ul class="exam-part-list">' +
+    parts
+      .map(
+        ([name, p]) =>
+          '<li class="' +
+          (passed(p) ? 'pass' : 'miss') +
+          '"><span class="answer-mark">' +
+          icon(passed(p) ? 'check' : 'cross', 20) +
+          '</span><strong>' +
+          name +
+          '</strong><span>' +
+          p[0] +
+          ' of ' +
+          p[1] +
+          ' (' +
+          Math.round((p[0] / p[1]) * 100) +
+          '%)</span><em>' +
+          (passed(p) ? 'Passed' : 'Below target') +
+          '</em></li>'
+      )
+      .join('') +
+    '</ul><a class="text-link" href="#/ready">See your readiness by topic</a></section>'
+  );
+}
 function resultsPage() {
   const r = run!;
   const pct = Math.round((r.correct / r.questions.length) * 100);
   return (
-    heading('Drive complete', 'Your answers have been added to your review schedule.') +
+    heading(
+      r.mode === 'exam' ? 'Practice exam complete' : 'Drive complete',
+      'Your answers have been added to your review schedule.'
+    ) +
     '<section class="result-panel celebrate"><span class="result-icon">' +
     icon('trophy', 34) +
     '</span>' +
@@ -959,6 +1111,7 @@ function resultsPage() {
     ' XP</p><div class="button-row centered"><button class="primary small" data-action="daily">Start another drive ' +
     icon('arrow', 18) +
     '</button><button class="secondary" data-page="dashboard">Dashboard</button></div></section>' +
+    (r.mode === 'exam' ? examParts(r) : '') +
     '<section class="panel"><h2>Answer review</h2>' +
     r.answers
       .map(
@@ -991,17 +1144,20 @@ function render(focus = false) {
       ? dashboard()
       : page === 'play'
         ? playPage()
-        : page === 'progress'
-          ? progressPage()
-          : page === 'settings'
-            ? settingsPage()
-            : page === 'quiz'
-              ? quizPage()
-              : page === 'flashcards'
-                ? flashcardPage()
-                : resultsPage();
+        : page === 'ready'
+          ? readyPage()
+          : page === 'progress'
+            ? progressPage()
+            : page === 'settings'
+              ? settingsPage()
+              : page === 'quiz'
+                ? quizPage()
+                : page === 'flashcards'
+                  ? flashcardPage()
+                  : resultsPage();
   root.innerHTML = shell(content, focus);
   if (focus) {
+    syncUrl();
     window.scrollTo({ top: 0 });
     root.querySelector<HTMLElement>('h1')?.focus({ preventScroll: true });
   }
@@ -1013,23 +1169,136 @@ function render(focus = false) {
     if (lit >= 2) setTimeout(() => confetti({ shower: true, count: lit * 60 }), 350);
   }
 }
-function go(next: Page) {
-  if (
-    page === 'quiz' &&
-    run &&
-    !confirm(
-      run.mode === 'exam'
-        ? 'Leave this exam? Its answers will be discarded.'
-        : 'Leave this session? Completed answers are saved.'
-    )
-  )
-    return;
+async function go(next: Page) {
+  if (!(await confirmLeave())) return;
   page = next;
   run = null;
   flash = null;
   notice = '';
   render(true);
 }
+
+// ---- Screen addresses --------------------------------------------------
+// Every screen has its own hash address (#/play, #/quiz/signs, ...) so the
+// browser's Back button works and screens can be bookmarked or shared.
+const pageHashes: Partial<Record<Page, string>> = {
+  dashboard: '#/',
+  play: '#/play',
+  ready: '#/ready',
+  progress: '#/progress',
+  settings: '#/settings',
+  flashcards: '#/flashcards',
+  results: '#/results'
+};
+function pageHash(p: Page) {
+  return pageHashes[p] ?? '#/';
+}
+function currentHash() {
+  if (page === 'quiz' && run) return run.mode === 'topic' ? '#/quiz/topic/' + run.category : '#/quiz/' + run.mode;
+  return pageHash(page);
+}
+const homeTitle = document.title;
+let shownHash = location.hash || '#/';
+let replaceUrl = false;
+function syncUrl() {
+  const hash = currentHash();
+  const label =
+    page === 'quiz' && run
+      ? run.label
+      : page === 'results'
+        ? 'Session results'
+        : (nav.find(n => n.page === page)?.label ?? 'Sign flashcards');
+  document.title = page === 'dashboard' ? homeTitle : label + " | Y'all Pass";
+  // Results replace the finished quiz, so Back skips the old round.
+  const replace = replaceUrl || (hash === '#/results' && shownHash.startsWith('#/quiz'));
+  replaceUrl = false;
+  if (hash === shownHash) return;
+  history[replace ? 'replaceState' : 'pushState'](null, '', hash);
+  shownHash = hash;
+}
+const modes: Mode[] = ['daily', 'signs', 'details', 'exam', 'free'];
+function applyHash(hash: string) {
+  const [first, second, third] = hash.replace(/^#\/?/, '').split('/');
+  run = null;
+  flash = null;
+  notice = '';
+  replaceUrl = true; // the address already says where the person asked to go
+  if (first === 'quiz' && second === 'topic' && categories.includes(third as Category)) {
+    start('topic', third as Category);
+    return;
+  }
+  if (first === 'quiz' && modes.includes(second as Mode)) {
+    start(second as Mode);
+    return;
+  }
+  const match = (Object.keys(pageHashes) as Page[]).find(p => p !== 'results' && pageHashes[p] === '#/' + first);
+  page = match ?? 'dashboard';
+  render(true);
+}
+let routing = false;
+async function onHashChange() {
+  const hash = location.hash || '#/';
+  // Back fires both hashchange and popstate; handle each address change once.
+  if (hash === shownHash || routing) return;
+  routing = true;
+  const leave = await confirmLeave();
+  routing = false;
+  if (!leave) {
+    history.pushState(null, '', shownHash);
+    return;
+  }
+  shownHash = hash;
+  applyHash(hash);
+}
+window.addEventListener('hashchange', onHashChange);
+window.addEventListener('popstate', onHashChange);
+
+// ---- Confirmation dialog -----------------------------------------------
+// An accessible replacement for window.confirm that matches the app's look.
+function ask(title: string, message: string, confirmLabel: string, danger = false): Promise<boolean> {
+  return new Promise(resolve => {
+    const previous = document.activeElement as HTMLElement | null;
+    const dialog = document.createElement('dialog');
+    dialog.className = 'welcome-dialog confirm-dialog';
+    dialog.setAttribute('aria-labelledby', 'confirm-title');
+    dialog.setAttribute('aria-describedby', 'confirm-message');
+    dialog.innerHTML =
+      '<h2 id="confirm-title">' +
+      title +
+      '</h2><p id="confirm-message">' +
+      message +
+      '</p><div class="button-row"><button type="button" class="secondary" value="cancel">Cancel</button>' +
+      '<button type="button" class="' +
+      (danger ? 'danger' : 'primary') +
+      '" value="ok">' +
+      confirmLabel +
+      '</button></div>';
+    document.body.append(dialog);
+    const finish = (ok: boolean) => {
+      dialog.close();
+      dialog.remove();
+      if (previous?.isConnected) previous.focus({ preventScroll: true });
+      resolve(ok);
+    };
+    dialog.addEventListener('click', e => {
+      const value = (e.target as Element).closest('button')?.value;
+      if (value) finish(value === 'ok');
+    });
+    dialog.addEventListener('cancel', e => {
+      e.preventDefault();
+      finish(false);
+    });
+    dialog.showModal();
+    dialog.querySelector<HTMLButtonElement>('button[value="cancel"]')?.focus();
+  });
+}
+function confirmLeave() {
+  if (page !== 'quiz' || !run) return Promise.resolve(true);
+  return run.mode === 'exam'
+    ? ask('Leave this exam?', 'Its answers will be discarded.', 'Leave exam', true)
+    : ask('Leave this session?', 'Your completed answers are saved.', 'Leave session');
+}
+
 function advance() {
   const r = run!;
   if (r.index + 1 >= r.questions.length) {
@@ -1042,6 +1311,8 @@ function advance() {
           choice
         )
       );
+      profile.exams = [...(profile.exams || []), scoreExam(r.answers)].slice(-20);
+      save(false);
     }
     page = 'results';
     render(true);
@@ -1162,16 +1433,41 @@ root.addEventListener('click', e => {
     root.querySelector<HTMLInputElement>('#import-file')?.click();
     return;
   }
-  if (action === 'reset' && confirm('Permanently reset all local study progress?')) {
-    profile = emptyProfile();
-    save(false);
-    notice = 'Local progress reset.';
-    render();
+  if (action === 'reset') {
+    ask(
+      'Reset all progress?',
+      'This permanently removes your scores, review schedule and badges from this browser.',
+      'Reset progress',
+      true
+    ).then(ok => {
+      if (!ok) return;
+      profile = emptyProfile();
+      save(false);
+      notice = 'Progress reset.';
+      render();
+    });
     return;
   }
 });
 document.addEventListener('keydown', e => {
-  if (page !== 'flashcards' || !flash?.revealed || e.altKey || e.ctrlKey || e.metaKey || e.repeat) return;
+  if (e.altKey || e.ctrlKey || e.metaKey || e.repeat || document.querySelector('dialog[open]')) return;
+  // Quizzes: 1 to 4 (or A to D) pick an answer; Enter goes to the next question.
+  if (page === 'quiz' && run) {
+    const target = e.target as Element;
+    if (target.closest('input, textarea, select')) return;
+    if (run.choice === null) {
+      const index = '1234'.indexOf(e.key) >= 0 ? '1234'.indexOf(e.key) : 'abcd'.indexOf(e.key.toLowerCase());
+      if (e.key.length === 1 && index >= 0 && index < run.options.length) {
+        e.preventDefault();
+        root.querySelector<HTMLButtonElement>('.answer[data-index="' + index + '"]')?.click();
+      }
+    } else if (e.key === 'Enter' && !target.closest('button, a')) {
+      e.preventDefault();
+      root.querySelector<HTMLButtonElement>('[data-action="continue"], [data-action="exam-next"]')?.click();
+    }
+    return;
+  }
+  if (page !== 'flashcards' || !flash?.revealed) return;
   const rating = ({ '1': 'again', '2': 'hard', '3': 'good', '4': 'easy' } as Record<string, Rating>)[e.key];
   if (rating) {
     e.preventDefault();
@@ -1186,7 +1482,7 @@ root.addEventListener('change', async e => {
     if (file.size > 10000000) throw Error();
     const data: unknown = JSON.parse(await file.text());
     if (!validProfile(data, ids)) throw Error();
-    if (confirm('Replace current progress with this backup?')) {
+    if (await ask('Import this backup?', 'It replaces the progress saved in this browser.', 'Import backup')) {
       profile = data;
       save(false);
       notice = 'Progress imported.';
@@ -1197,4 +1493,5 @@ root.addEventListener('change', async e => {
   render();
 });
 lastMilestones = milestones();
-render();
+if (location.hash && location.hash !== '#/') applyHash(location.hash);
+else render();

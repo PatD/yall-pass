@@ -2725,3 +2725,223 @@ button.flash-card-face:hover {
     height: 42px;
   }
 }
+
+/* Shared helpers ---------------------------------------------------------- */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+a.nav-item,
+a.nav-item:hover {
+  text-decoration: none;
+}
+.text-link {
+  display: inline-block;
+  margin-top: 14px;
+}
+
+/* Answer marks: right and wrong carry an icon, not only color. */
+.answer-text {
+  flex: 1;
+}
+.answer-mark {
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+.answer.correct .answer-mark {
+  color: #1b7a55;
+}
+.answer.incorrect .answer-mark {
+  color: #b42b37;
+}
+.key-hint {
+  margin-top: 12px;
+  font-size: var(--text-sm);
+  color: var(--muted);
+}
+@media (hover: none) {
+  .key-hint {
+    display: none;
+  }
+}
+
+/* First visit: one clear first step instead of empty zero stats. */
+.first-step {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 18px 0 30px;
+  padding: 18px;
+  background: var(--white);
+  border: 2px dashed #d9ccf5;
+  border-radius: var(--radius-md);
+}
+.first-step div {
+  flex: 1;
+}
+.first-step strong {
+  font-size: var(--text-md);
+}
+.first-step p {
+  color: var(--muted);
+  font-size: var(--text-sm);
+  margin-top: 2px;
+}
+@media (max-width: 760px) {
+  .first-step {
+    flex-wrap: wrap;
+  }
+  .first-step .secondary {
+    width: 100%;
+  }
+}
+
+/* Readiness ---------------------------------------------------------------- */
+.ready-verdict {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 18px;
+}
+.ready-verdict p {
+  color: var(--muted);
+  margin-top: 4px;
+}
+.ready-verdict .result-icon {
+  margin: 0;
+  flex-shrink: 0;
+}
+.verdict-ready {
+  border-color: #22b07d;
+  background: #effbf5;
+}
+.ready-list,
+.exam-part-list {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+}
+.ready-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+}
+.ready-row:first-child {
+  border-top: 0;
+}
+.ready-text {
+  flex: 1;
+  min-width: 0;
+}
+.ready-text strong {
+  display: block;
+}
+.ready-text span {
+  color: var(--muted);
+  font-size: var(--text-sm);
+}
+.ready-status {
+  font-size: var(--text-sm);
+  font-weight: 750;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #f1eefb;
+  color: var(--muted-strong);
+  white-space: nowrap;
+}
+.status-ready .ready-status {
+  background: #e3f8ee;
+  color: #1b6e4d;
+}
+.status-almost .ready-status {
+  background: #fff3cf;
+  color: #6b4500;
+}
+.status-practice .ready-status {
+  background: #ffe9ee;
+  color: #a3243a;
+}
+@media (max-width: 760px) {
+  .ready-row {
+    flex-wrap: wrap;
+  }
+  .ready-text {
+    flex-basis: calc(100% - 70px);
+  }
+  .ready-row .ready-status {
+    margin-left: 62px;
+  }
+  .ready-row .secondary {
+    margin-left: auto;
+  }
+}
+
+/* Practice exam parts on the results screen. */
+.exam-parts h2 + p {
+  margin-top: 4px;
+}
+.exam-part-list li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+}
+.exam-part-list strong {
+  flex: 1;
+}
+.exam-part-list em {
+  font-style: normal;
+  font-weight: 750;
+  font-size: var(--text-sm);
+}
+.exam-part-list .pass .answer-mark,
+.exam-part-list .pass em {
+  color: #1b6e4d;
+}
+.exam-part-list .miss .answer-mark,
+.exam-part-list .miss em {
+  color: #a3243a;
+}
+
+/* Confirmation dialog (replaces the browser's confirm box). */
+.confirm-dialog .button-row {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+  margin-top: 22px;
+  flex-wrap: wrap;
+}
+
+/* Windows high contrast and other forced-color modes. */
+@media (forced-colors: active) {
+  .answer.correct,
+  .answer.incorrect,
+  .answer.chosen {
+    outline: 3px solid CanvasText;
+    outline-offset: 2px;
+  }
+  .answer.muted {
+    opacity: 1;
+  }
+  .track i,
+  .road-track i {
+    background: Highlight;
+    forced-color-adjust: none;
+  }
+}
+.confirm-dialog .button-row .primary,
+.confirm-dialog .button-row .danger {
+  width: auto;
+  margin-top: 0;
+}
