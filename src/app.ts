@@ -75,15 +75,15 @@ function navMarkup() {
 function shell(content:string, enter=false) {
   const m=metrics();
   const label = nav.find(n => n.page===page)?.label ?? (page==='flashcards'?'Sign flashcards':page==='quiz'?'Study session':'Session results');
-  return '<div class="layout"><aside class="sidebar"><div class="brand"><div class="brand-mark">'+icon('wheel',30)+'</div><div><strong>Y&#39;all Pass</strong><span>NC Learners Permit Test Practice</span></div></div>'+
+  return '<div class="layout"><aside class="sidebar"><div class="brand"><div class="brand-mark">'+icon('wheel',30)+'</div><div><strong>Y&#39;all Pass</strong><span>NC Learner&#39;s Permit Test Practice</span></div></div>'+
     '<div class="nav-label">STUDY GARAGE</div><nav class="side-nav" aria-label="Main navigation">'+navMarkup()+'</nav>'+
     '<div class="side-bottom"><div class="goal-card"><div class="goal-head"><span class="goal-icon">'+icon('target',20)+'</span><strong>Daily goal</strong></div>'+
-    '<div class="goal-count"><b>'+Math.min(m.today,10)+'</b> / 10 answers</div><div class="track"><i style="width:'+Math.min(100,m.today*10)+'%"></i></div><p>'+(m.today>=10?'Goal complete. Nice work!':'Build a daily study habit.')+'</p></div>'+
-    '<div class="side-caption">NC LEARNER PERMIT</div></div></aside>'+
+    '<div class="goal-count"><b>'+Math.min(m.today,10)+'</b> / 10 answers</div><div class="track"><i style="width:'+Math.min(100,m.today*10)+'%"></i></div><p>'+(m.today>=10?'Goal done. Go treat yourself to a sweet tea.':'Ten a day keeps the DMV jitters away.')+'</p></div>'+
+    '<div class="side-caption">MURPHY TO MANTEO</div></div></aside>'+
     '<div class="workspace"><header class="topbar"><div class="crumb"><span class="mobile-mark">'+icon('wheel',24)+'</span><span class="mobile-app-name">Y&#39;all Pass</span><span class="crumb-parent">Study garage</span><span class="crumb-slash">/</span><strong>'+label+'</strong></div>'+
     '<div class="saved">'+icon('save',15)+'<span>'+(storageAvailable?'Saved on this device':'Storage unavailable')+'</span></div></header>'+
     '<main id="main" class="main'+(enter?' enter':'')+'">'+(notice?'<div class="notice" role="status">'+notice+' <button data-action="dismiss" aria-label="Dismiss notice">×</button></div>':'')+content+'</main>'+
-    '<footer class="site-footer"><p class="footer-links">Study guides: <a href="/nc-road-signs/">NC road signs</a> · <a href="/nc-permit-test-faq/">Permit test FAQ</a></p><p>Y&#39;all Pass is an independent study tool. It is not affiliated with, endorsed by, or associated with the North Carolina Division of Motor Vehicles (NCDMV) or NCDOT.</p></footer></div>'+
+    '<footer class="site-footer"><p class="footer-links">Study guides: <a href="/nc-road-signs/">NC road signs</a> · <a href="/nc-permit-test-faq/">Permit test FAQ</a></p><p>Y&#39;all Pass is an independent study tool. It is not affiliated with, endorsed by, or associated with the North Carolina Division of Motor Vehicles (NCDMV) or NCDOT.</p><p class="made-in">Made in North Carolina.</p></footer></div>'+
     '<nav class="bottom-nav" aria-label="Mobile navigation">'+navMarkup()+'</nav></div>';
 }
 function heading(kicker:string, title:string, desc:string) {
@@ -113,21 +113,21 @@ function roadProgress(done:number, total:number) {
   return '<div class="road-track" role="progressbar" aria-label="Round progress" aria-valuemin="0" aria-valuemax="'+total+'" aria-valuenow="'+done+'" style="--from:'+from+'%;--to:'+to+'%">'+
     '<i></i><span class="road-car">'+carSvg('#ff4fa3',40)+'</span><span class="road-flag">🏁</span></div>';
 }
-const cheers=['Nailed it!','Correct!','You got it!','Smooth move!','Y&#39;all got this!','Right on!'];
-const comboLines:[number,string][]=[[10,'Unstoppable!'],[7,'On fire!'],[5,'Cruise control!'],[3,'Smooth driving!']];
+const cheers=['Nailed it!','Right as rain!','You got it!','Sweet as tea!','Y&#39;all got this!','Well, look at you!'];
+const comboLines:[number,string][]=[[10,'Unstoppable, y&#39;all!'],[7,'Hotter than a Carolina July!'],[5,'Cruise control!'],[3,'Smooth sailin&#39;!']];
 function starRow(pct:number) {
   const stars=pct>=90?3:pct>=70?2:1;
   return '<div class="star-row" role="img" aria-label="'+stars+' of 3 stars">'+[0,1,2].map(i=>'<span class="star'+(i<stars?' lit':'')+'" style="--i:'+i+'">★</span>').join('')+'</div>';
 }
 function resultHeadline(pct:number) {
-  return pct>=90?'Y&#39;all crushed it!':pct>=70?'Nice driving!':pct>=50?'Getting there!':'Every mile counts!';
+  return pct>=90?'Y&#39;all crushed it!':pct>=70?'Well, alright now!':pct>=50?'Gettin&#39; there!':'Every mile counts. Go again!';
 }
 function dashboard() {
   const m=metrics();
   const nextDue = STUDY_BANK.map(q=>profile.cards[q.id]?.due).filter(t=>t>Date.now()).sort((a,b)=>a-b)[0];
-  return '<div class="dashboard-heading"><div><h1 tabindex="-1">Future driver dashboard</h1></div><span class="streak-pill">'+icon('flame',17)+' '+m.streak+' day streak</span></div>'+
+  return '<div class="dashboard-heading"><div><h1 tabindex="-1">Hey there, future driver</h1></div><span class="streak-pill">'+icon('flame',17)+' '+m.streak+' day streak</span></div>'+
     '<section class="hero">'+roadScene()+'<div class="hero-content"><span class="hero-tag">'+icon('wheel',15)+' LEVEL '+String(m.level).padStart(2,'0')+' · '+levelName(m.level).toUpperCase()+'</span>'+
-    '<h2>Ready for the road?</h2><p>Train for your NC permit, one quick round at a time.</p>'+
+    '<h2>Ready to hit the road?</h2><p>From Murphy to Manteo, train for your NC permit one quick round at a time.</p>'+
     '<div class="level-meter"><div class="track"><i style="width:'+(m.xp%150)/1.5+'%"></i></div><small>'+(150-m.xp%150)+' XP to level '+(m.level+1)+'</small></div>'+
     '<div class="hero-actions"><button class="primary" data-action="flashcards">Sign flashcards '+icon('arrow',19)+'</button>'+
     '<button class="hero-secondary" data-action="daily">Daily drive</button></div></div></section>'+
@@ -137,7 +137,7 @@ function dashboard() {
       ['clock','peach',String(m.due),'Due for review','Ready to revisit']
     ].map(([ic,col,val,title,sub])=>'<div class="stat-card"><span class="stat-icon '+col+'">'+icon(ic,22)+'</span><div><strong>'+val+'</strong><span>'+title+'</span><small>'+sub+'</small></div></div>').join('')+'</div>'+
     '<div class="mobile-goal"><span>'+icon('target',17)+' Daily goal</span><div class="track"><i style="width:'+Math.min(100,m.today*10)+'%"></i></div><b>'+Math.min(10,m.today)+'/10</b></div>'+
-    '<div class="section-heading"><div><div class="eyebrow">EXPLORE THE MAP</div><h2>Study topics</h2></div><button class="text-button" data-page="play">All modes '+icon('arrow',16)+'</button></div>'+
+    '<div class="section-heading"><div><div class="eyebrow">MOUNTAINS TO THE SEA</div><h2>Study topics</h2></div><button class="text-button" data-page="play">All modes '+icon('arrow',16)+'</button></div>'+
     categoryCards(true)+
     (m.seen && nextDue ? '<div class="next-review">'+icon('clock',19)+'<span>Next scheduled review · '+new Date(nextDue).toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})+'</span></div>':'')+
     '<div class="tip-strip">'+icon('book',20)+' <span>Questions reference the official NC Driver Handbook.</span><a href="'+HANDBOOK+'" target="_blank" rel="noreferrer">Open handbook ↗</a></div>';
@@ -148,7 +148,7 @@ function playPage() {
     ['daily','wheel','lavender','Daily drive','A focused 10-question round that prioritizes due reviews and introduces new material.'],
     ['signs','sign','peach','Sign sprint','Name NC traffic signs and practice their meanings in a 10-question round.'],
     ['exam','trophy','mint','Practice exam','A mixed 35-question run with 25 knowledge questions and 10 signs. Review results at the end.'],
-    ['free','refresh','blue','Free practice','Extra practice across all topics, including questions that are not due yet.'],
+    ['free','refresh','blue','Joyride','Extra practice across all topics, including questions that are not due yet.'],
     ['details','target','yellow','Sign details','Optional practice identifying sign colors and shapes.']
   ];
   return heading('ARCADE MODES','Quick play','Choose a session and put your knowledge to work.')+
@@ -204,10 +204,10 @@ function start(mode:Mode, category?:Category) {
     questions=selectCards(STUDY_BANK,profile,now,10,filter,mode!=='daily');
   }
   if (!questions.length) {
-    page='play';run=null;notice='Your reviews are scheduled. Try free practice or return when a review is due.';render(true);return;
+    page='play';run=null;notice='You&#39;re all caught up! Sit a spell, or take a Joyride for extra practice.';render(true);return;
   }
   questions=questions.map(q=>presentQuestion(q,profile));
-  run={mode,label:mode==='daily'?'Daily drive':mode==='signs'?'Sign sprint':mode==='exam'?'Practice exam':mode==='free'?'Free practice':mode==='details'?'Sign details':CATEGORIES[category!].name,
+  run={mode,label:mode==='daily'?'Daily drive':mode==='signs'?'Sign sprint':mode==='exam'?'Practice exam':mode==='free'?'Joyride':mode==='details'?'Sign details':CATEGORIES[category!].name,
     questions,index:0,choice:null,rating:'good',options:shuffle(questions[0].choices),correct:0,xp:0,chain:0,answers:[],examChoices:[]};
   page='quiz'; notice=''; render(true);
 }

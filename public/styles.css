@@ -429,3 +429,4 @@ button.flash-card-face:hover{border-color:var(--purple);transform:translateY(-2p
 .static-footer{max-width:1040px}
 .footer-links+p{border-top:0;padding-top:0}
 .footer-links a{color:var(--purple);font-weight:650}
+.site-footer .made-in{border-top:0;padding-top:6px;font-weight:700;color:var(--ink)}
