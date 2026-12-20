@@ -25,6 +25,8 @@ npm run build
 
 The build writes a deployable static site to `dist/`. Node’s built-in TypeScript stripping removes type annotations during the build. The build does not perform type checking. With a TypeScript compiler installed, run `tsc -p tsconfig.json` for strict checking.
 
+GitHub Actions runs `npm test` and the strict `tsc` check on every push and pull request, on Node 22.18 and 24 (see `.github/workflows/ci.yml`). Without a local compiler, `npx --package typescript@7.1.2 tsc -p tsconfig.json` runs the same check.
+
 ## Deploy
 
 ### Netlify
