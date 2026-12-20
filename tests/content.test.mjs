@@ -27,7 +27,9 @@ test('Move Over, school bus and bicycle exceptions retain their conditions', () 
 
 test('permit documentation and sign feedback include current guidance', () => {
   assert.match(card('coverage-eligibility-certificate').answer,/eliminated/);
-  assert.match(extraReferences(card('coverage-eligibility-certificate'))[0].url,/teen-drivers/);
+  const dec = extraReferences(card('coverage-eligibility-certificate')).map(r=>r.url);
+  assert.match(dec[0],/level1/);
+  assert.ok(dec.some(u=>/teen-drivers/.test(u)));
   for (const q of BANK.filter(q=>q.signSkill==='name' || q.signSkill==='meaning')) {
     assert.ok(SIGN_DESCRIPTIONS[q.sign],q.id);
     assert.ok(q.explanation.includes(SIGN_DESCRIPTIONS[q.sign]),q.id);

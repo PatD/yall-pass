@@ -166,7 +166,7 @@ export const FAQ = [
   ['What driver education does a teen need?', 'North Carolina requires an approved driver education course with at least 30 hours of classroom instruction and six hours behind the wheel for a teen Level One permit.', [DMV_TEENS, 'NCDMV teen drivers']],
   ['How long do you have to hold a Level One permit?', 'You must hold the Level One permit for at least nine months before applying for a Level Two limited provisional license, and your driving log must show at least 60 hours of supervised driving, including at least 10 at night.', [DMV_TEENS, 'NCDMV teen drivers']],
   ['When can a Level One learner drive?', 'During the first six months, a Level One learner may drive only between 5 a.m. and 9 p.m. with a supervising driver. After six months, they may drive at any time with a supervising driver.', [DMV_TEENS, 'NCDMV teen drivers']],
-  ['Is there an official NC practice test?', 'NCDMV publishes sample test questions. Y\'all Pass adds a free 35-question practice exam and topic practice based on the NC Driver Handbook. Its results are for study only and are not an official score.', [DMV_SAMPLE, 'NCDMV sample test']]
+  ['Is there an official NC practice test?', 'NCDMV\'s driver license tests page links to a sample test questions page. Y\'all Pass questions are original practice items based on the NC Driver Handbook, not official exam questions. Its free 35-question practice exam and topic practice are for study only and do not give an official score.', [DMV_SAMPLE, 'NCDMV sample test']]
 ];
 
 function faqPage({ CATEGORIES }) {

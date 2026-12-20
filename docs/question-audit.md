@@ -1858,7 +1858,7 @@ Sign image — [`no-passing-zone`](../public/signs/no-passing-zone.png) · color
 
 **Other choices** 35 mph · 45 mph · 55 mph
 
-**Feedback** North Carolina law sets 25 mph on unpaved roads or roads without a centerline unless otherwise posted. G.S. 20-141(b)(3) uses the centerline standard.
+**Feedback** North Carolina law sets 25 mph on unpaved roads or roads without a centerline unless otherwise posted. G.S. 20-141(b)(3) uses the centerline standard. The handbook words this as roads that are unpaved or have no pavement markings.
 
 [Handbook p. 53](https://www.ncdot.gov/dmv/license-id/driver-licenses/new-drivers/Documents/nc-driver-handbook.pdf#page=55) · [NC Session Law 2026-46 · § 17](https://www.ncleg.gov/EnactedLegislation/SessionLaws/HTML/2025-2026/SL2026-46.html)
 
@@ -1873,7 +1873,7 @@ Sign image — [`no-passing-zone`](../public/signs/no-passing-zone.png) · color
 
 **Other choices** 25 mph · 45 mph · 70 mph
 
-**Feedback** The default is 35 mph in cities and towns, except where another limit applies, including the 25 mph rule for roads without a centerline.
+**Feedback** The default is 35 mph in cities and towns, except where another limit applies, including the 25 mph rule for roads without a centerline. The handbook describes these roads as paved with pavement markings.
 
 [Handbook p. 53](https://www.ncdot.gov/dmv/license-id/driver-licenses/new-drivers/Documents/nc-driver-handbook.pdf#page=55) · [NC Session Law 2026-46 · § 17](https://www.ncleg.gov/EnactedLegislation/SessionLaws/HTML/2025-2026/SL2026-46.html)
 
@@ -2466,16 +2466,16 @@ Sign image — [`no-passing-zone`](../public/signs/no-passing-zone.png) · color
 
 ### safety-3
 
-**Prompt** Where should children ride when possible to reduce air bag injury risk?
+**Prompt** Where should children age 12 and under ride to reduce air bag injury risk?
 
-- A child needs a restraint in a car with passenger air bags. Where should the child ride when possible?
-- Where should children sit to reduce the risk from a front air bag?
+- A 10-year-old is riding in a car with passenger air bags. Where should the child sit?
+- Where should children age 12 and under sit to reduce the risk from a front air bag?
 
 **Answer** In the rear seat with an appropriate restraint
 
 **Other choices** On an adult’s lap in front · In the front seat without a restraint · Standing behind the driver
 
-**Feedback** Children should ride properly restrained in the rear seat when possible.
+**Feedback** Children age 12 and under should ride buckled up in a rear seat. Never put a rear-facing infant seat in front of a passenger-side air bag.
 
 [Handbook p. 45](https://www.ncdot.gov/dmv/license-id/driver-licenses/new-drivers/Documents/nc-driver-handbook.pdf#page=47)
 
@@ -3936,4 +3936,4 @@ Sign image — [`no-passing-zone`](../public/signs/no-passing-zone.png) · color
 
 **Feedback** NCDMV says the Driving Eligibility Certificate requirement ended October 1, 2026. An approved driver education certificate is still required.
 
-[Handbook p. 12](https://www.ncdot.gov/dmv/license-id/driver-licenses/new-drivers/Documents/nc-driver-handbook.pdf#page=14) · [NCDMV · Teen drivers](https://www.ncdot.gov/dmv/license-id/driver-licenses/new-drivers/Pages/teen-drivers.aspx)
+[Handbook p. 12](https://www.ncdot.gov/dmv/license-id/driver-licenses/new-drivers/Documents/nc-driver-handbook.pdf#page=14) · [NCDMV · Level 1 learner permit](https://www.ncdot.gov/dmv/license-id/driver-licenses/new-drivers/Pages/level1.aspx) · [NCDMV · Teen drivers](https://www.ncdot.gov/dmv/license-id/driver-licenses/new-drivers/Pages/teen-drivers.aspx)
