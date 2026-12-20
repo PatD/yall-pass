@@ -76,10 +76,10 @@ function shell(content:string, enter=false) {
   const m=metrics();
   const label = nav.find(n => n.page===page)?.label ?? (page==='flashcards'?'Sign flashcards':page==='quiz'?'Study session':'Session results');
   return '<div class="layout"><aside class="sidebar"><div class="brand"><div class="brand-mark">'+icon('wheel',30)+'</div><div><strong>Y&#39;all Pass</strong><span>NC Learner&#39;s Permit Test Practice</span></div></div>'+
-    '<div class="nav-label">STUDY GARAGE</div><nav class="side-nav" aria-label="Main navigation">'+navMarkup()+'</nav>'+
+    '<div class="nav-label">Study garage</div><nav class="side-nav" aria-label="Main navigation">'+navMarkup()+'</nav>'+
     '<div class="side-bottom"><div class="goal-card"><div class="goal-head"><span class="goal-icon">'+icon('target',20)+'</span><strong>Daily goal</strong></div>'+
     '<div class="goal-count"><b>'+Math.min(m.today,10)+'</b> / 10 answers</div><div class="track"><i style="width:'+Math.min(100,m.today*10)+'%"></i></div><p>'+(m.today>=10?'Goal done. Go treat yourself to a sweet tea.':'Ten a day keeps the DMV jitters away.')+'</p></div>'+
-    '<div class="side-caption">MURPHY TO MANTEO</div></div></aside>'+
+    '<div class="side-caption">Murphy to Manteo</div></div></aside>'+
     '<div class="workspace"><header class="topbar"><div class="crumb"><span class="mobile-mark">'+icon('wheel',24)+'</span><span class="mobile-app-name">Y&#39;all Pass</span><span class="crumb-parent">Study garage</span><span class="crumb-slash">/</span><strong>'+label+'</strong></div>'+
     '<div class="saved">'+icon('save',15)+'<span>'+(storageAvailable?'Saved on this device':'Storage unavailable')+'</span></div></header>'+
     '<main id="main" class="main'+(enter?' enter':'')+'">'+(notice?'<div class="notice" role="status">'+notice+' <button data-action="dismiss" aria-label="Dismiss notice">×</button></div>':'')+content+'</main>'+
@@ -87,20 +87,14 @@ function shell(content:string, enter=false) {
     '<nav class="bottom-nav" aria-label="Mobile navigation">'+navMarkup()+'</nav></div>';
 }
 function heading(kicker:string, title:string, desc:string) {
-  return '<div class="page-heading"><div class="eyebrow">'+kicker+'</div><h1 tabindex="-1">'+title+'</h1><p>'+desc+'</p></div>';
+  return '<div class="page-heading">'+(kicker?'<div class="eyebrow">'+kicker+'</div>':'')+'<h1 tabindex="-1">'+title+'</h1><p>'+desc+'</p></div>';
 }
-function categoryCards(includeFlashcards=false) {
-  const signs=STUDY_BANK.filter(q=>q.signSkill==='name');
-  const flashSeen=signs.filter(q=>profile.cards[q.id]).length;
-  const flashCard=includeFlashcards?
-    '<button class="topic-card flash-topic" data-action="flashcards"><span class="topic-icon pink">'+icon('sign',25)+'</span>'+
-    '<span class="topic-text"><strong>Sign flashcards</strong><small>Reveal names and meanings</small>'+
-    '<span class="topic-progress"><span class="track"><i style="width:'+100*flashSeen/signs.length+'%"></i></span><em>'+flashSeen+'/'+signs.length+'</em></span></span><span class="chevron">›</span></button>':'';
-  return '<div class="topic-grid">'+flashCard+categories.map(c => {
+function categoryCards() {
+  return '<div class="topic-grid">'+categories.map(c => {
     const info=CATEGORIES[c], pool=STUDY_BANK.filter(q=>q.category===c), seen=pool.filter(q=>profile.cards[q.id]).length;
     return '<button class="topic-card" data-action="topic" data-category="'+c+'"><span class="topic-icon '+info.color+'">'+icon(info.icon,25)+'</span>'+
       '<span class="topic-text"><strong>'+info.name+'</strong><small>'+info.description+'</small>'+
-      '<span class="topic-progress"><span class="track"><i style="width:'+100*seen/pool.length+'%"></i></span><em>'+seen+'/'+pool.length+'</em></span></span><span class="chevron">›</span></button>';
+      '<span class="topic-progress"><span class="track"><i style="width:'+100*seen/pool.length+'%"></i></span><em>'+seen+' of '+pool.length+' seen</em></span></span><span class="chevron">›</span></button>';
   }).join('')+'</div>';
 }
 function roadScene() {
@@ -126,34 +120,34 @@ function dashboard() {
   const m=metrics();
   const nextDue = STUDY_BANK.map(q=>profile.cards[q.id]?.due).filter(t=>t>Date.now()).sort((a,b)=>a-b)[0];
   return '<div class="dashboard-heading"><div><h1 tabindex="-1">Hey there, future driver</h1></div><span class="streak-pill">'+icon('flame',17)+' '+m.streak+' day streak</span></div>'+
-    '<section class="hero">'+roadScene()+'<div class="hero-content"><span class="hero-tag">'+icon('wheel',15)+' LEVEL '+String(m.level).padStart(2,'0')+' · '+levelName(m.level).toUpperCase()+'</span>'+
+    '<section class="hero">'+roadScene()+'<div class="hero-content"><span class="hero-tag">'+icon('wheel',15)+' Level '+m.level+': '+levelName(m.level)+'</span>'+
     '<h2>Ready to hit the road?</h2><p>From Murphy to Manteo, train for your NC permit one quick round at a time.</p>'+
     '<div class="level-meter"><div class="track"><i style="width:'+(m.xp%150)/1.5+'%"></i></div><small>'+(150-m.xp%150)+' XP to level '+(m.level+1)+'</small></div>'+
-    '<div class="hero-actions"><button class="primary" data-action="flashcards">Sign flashcards '+icon('arrow',19)+'</button>'+
-    '<button class="hero-secondary" data-action="daily">Daily drive</button></div></div></section>'+
+    '<div class="hero-actions"><button class="primary" data-action="daily">Daily drive '+icon('arrow',19)+'</button>'+
+    '<button class="hero-secondary" data-action="flashcards">Sign flashcards</button></div></div></section>'+
     '<div class="stat-strip">'+[
       ['bolt','lavender',m.xp.toLocaleString(),'Total XP','Points earned'],
       ['target','mint',m.quizTotal?m.accuracy+'%':'—','Quiz accuracy','All-time quiz answers'],
       ['clock','peach',String(m.due),'Due for review','Ready to revisit']
     ].map(([ic,col,val,title,sub])=>'<div class="stat"><strong>'+val+'</strong><span class="stat-label"><span class="stat-icon '+col+'">'+icon(ic,16)+'</span>'+title+'</span><small>'+sub+'</small></div>').join('')+'</div>'+
     '<div class="mobile-goal"><span>'+icon('target',17)+' Daily goal</span><div class="track"><i style="width:'+Math.min(100,m.today*10)+'%"></i></div><b>'+Math.min(10,m.today)+'/10</b></div>'+
-    '<div class="section-heading"><div><div class="eyebrow">MOUNTAINS TO THE SEA</div><h2>Study topics</h2></div><button class="text-button" data-page="play">All modes '+icon('arrow',16)+'</button></div>'+
-    categoryCards(true)+
+    '<div class="section-heading"><div><div class="eyebrow">Mountains to the sea</div><h2>Study topics</h2></div><button class="text-button" data-page="play">All modes '+icon('arrow',16)+'</button></div>'+
+    categoryCards()+
     (m.seen && nextDue ? '<div class="next-review">'+icon('clock',19)+'<span>Next scheduled review · '+new Date(nextDue).toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})+'</span></div>':'')+
     '<div class="tip-strip">'+icon('book',20)+' <span>Questions reference the official NC Driver Handbook.</span><a href="'+HANDBOOK+'" target="_blank" rel="noreferrer">Open handbook ↗</a></div>';
 }
 function playPage() {
   const modes = [
-    ['flashcards','sign','pink','Sign flashcards','Recall a sign’s name and meaning, reveal the answer, and rate your recall.'],
+    ['flashcards','cards','pink','Sign flashcards','Recall a sign’s name and meaning, reveal the answer, and rate your recall.'],
     ['daily','wheel','lavender','Daily drive','A focused 10-question round that prioritizes due reviews and introduces new material.'],
     ['signs','sign','clay','Sign sprint','Name NC traffic signs and practice their meanings in a 10-question round.'],
     ['exam','trophy','pine','Practice exam','A mixed 35-question run with 25 knowledge questions and 10 signs. Review results at the end.'],
     ['free','refresh','sky','Joyride','Extra practice across all topics, including questions that are not due yet.'],
     ['details','target','yellow','Sign details','Optional practice identifying sign colors and shapes.']
   ];
-  return heading('ARCADE MODES','Quick play','Choose a session and put your knowledge to work.')+
+  return heading('Arcade modes','Quick play','Choose a session and put your knowledge to work.')+
     '<div class="mode-grid">'+modes.map(([action,ic,col,title,desc])=>'<button class="mode-card" data-action="'+action+'"><span class="topic-icon '+col+'">'+icon(ic,26)+'</span><h2>'+title+'</h2><p>'+desc+'</p><span class="mode-start">Start round '+icon('arrow',17)+'</span></button>').join('')+'</div>'+
-    '<div class="section-heading"><div><div class="eyebrow">FOCUSED PRACTICE</div><h2>Choose a topic</h2></div></div>'+categoryCards();
+    '<div class="section-heading"><h2>Choose a topic</h2></div>'+categoryCards();
 }
 function badges() {
   const m=metrics();
@@ -171,18 +165,18 @@ function progressPage() {
   const days=Array.from({length:7},(_,i)=>{const d=new Date();d.setDate(d.getDate()-6+i);return d;});
   const counts=days.map(d=>profile.history.filter(a=>dayKey(a.at)===dayKey(d.getTime())).length);
   const max=Math.max(10,...counts);
-  return heading('YOUR DRIVER PROFILE','Progress','See how your study habit and long-term recall are developing.')+
+  return heading('','Progress','See how your study habit and long-term recall are developing.')+
     '<div class="stat-strip">'+[['bolt','lavender',m.xp,'Total XP'],['target','mint',m.quizTotal?m.accuracy+'%':'—','Quiz accuracy'],['flame','peach',m.streak+' '+(m.streak===1?'day':'days'),'Current streak']].map(([ic,col,v,t])=>'<div class="stat"><strong>'+v+'</strong><span class="stat-label"><span class="stat-icon '+col+'">'+icon(String(ic),16)+'</span>'+t+'</span></div>').join('')+'</div>'+
-    '<section class="panel"><div class="section-heading compact"><div><div class="eyebrow">LAST 7 DAYS</div><h2>Study activity</h2></div><span class="subtle">'+m.total+' total answers</span></div>'+
-    '<div class="chart">'+days.map((d,i)=>'<div class="chart-col"><span>'+counts[i]+'</span><div class="bar-space"><i style="height:'+Math.max(2,counts[i]/max*100)+'%"></i></div><small>'+d.toLocaleDateString('en-US',{weekday:'short'})+'</small></div>').join('')+'</div></section>'+
-    '<section class="panel"><div class="section-heading compact"><div><div class="eyebrow">RECALL TRACKING</div><h2>Topic progress</h2></div><span class="subtle">'+m.mastered+' mastered</span></div>'+
-    categories.map(c=>{const pool=STUDY_BANK.filter(q=>q.category===c), done=pool.filter(q=>profile.cards[q.id]?.interval>=7).length;return '<div class="progress-row"><strong>'+CATEGORIES[c].name+'</strong><div class="track"><i style="width:'+done/pool.length*100+'%"></i></div><span>'+done+'/'+pool.length+'</span></div>';}).join('')+
+    '<section class="panel"><div class="section-heading compact"><h2>Study activity</h2><span class="subtle">Last 7 days</span></div>'+
+    '<div class="chart">'+days.map((d,i)=>'<div class="chart-col'+(counts[i]?'':' zero')+'"><span>'+counts[i]+'</span><div class="bar-space"><i style="height:'+counts[i]/max*100+'%"></i></div><small>'+d.toLocaleDateString('en-US',{weekday:'short'})+'</small></div>').join('')+'</div></section>'+
+    '<section class="panel"><div class="section-heading compact"><h2>Topic progress</h2><span class="subtle">'+m.mastered+' mastered</span></div>'+
+    categories.map(c=>{const pool=STUDY_BANK.filter(q=>q.category===c), done=pool.filter(q=>profile.cards[q.id]?.interval>=7).length;return '<div class="progress-row"><strong>'+CATEGORIES[c].name+'</strong><div class="track"><i style="width:'+done/pool.length*100+'%"></i></div><span>'+done+' of '+pool.length+' mastered</span></div>';}).join('')+
     '<p class="subtle">Mastered means a review interval of at least seven days.</p></section>'+
-    '<div class="section-heading"><div><div class="eyebrow">GARAGE COLLECTION</div><h2>Badges</h2></div></div><div class="badge-grid">'+
+    '<div class="section-heading"><div><div class="eyebrow">Garage collection</div><h2>Badges</h2></div></div><div class="badge-grid">'+
     badges().map(([ic,title,desc,earned])=>'<div class="badge-card '+(earned?'earned':'')+'"><span class="topic-icon '+(earned?'yellow':'neutral')+'">'+icon(ic)+'</span><strong>'+title+'</strong><small>'+desc+'</small><em>'+(earned?'Unlocked':'Locked')+'</em></div>').join('')+'</div>';
 }
 function settingsPage() {
-  return heading('DEVICE SETTINGS','Settings','Manage your local study data and explore the sources.')+
+  return heading('','Settings','Manage your local study data and explore the sources.')+
     '<section class="panel settings-panel"><h2>Study data</h2><p>Progress stays in this browser on this device. Export a backup to move it to another browser.</p>'+
     '<div class="button-row"><button class="secondary" data-action="export">'+icon('download',18)+' Export progress</button><button class="secondary" data-action="import">'+icon('upload',18)+' Import progress</button></div>'+
     '<input type="file" id="import-file" accept=".json,application/json" hidden><hr><h3>Reset progress</h3><p>Remove your scores, review schedule and badges from this browser.</p><button class="danger" data-action="reset">Reset local progress</button></section>'+
@@ -257,17 +251,17 @@ function flashcardPage() {
       ['due','Due for review','Review signs whose scheduled time has arrived.'],
       ['missed','Missed signs','Revisit signs you last marked or answered incorrectly.']
     ];
-    return heading('SIGN PRACTICE','Sign flashcards','Name the sign and explain what it means before revealing the answer.')+
+    return heading('','Sign flashcards','Name the sign and explain what it means before revealing the answer.')+
       '<div class="flash-scope-grid">'+scopes.map(([scope,title,desc])=>{
         const count=signFlashDeck(STUDY_BANK,profile,Date.now(),scope).length;
         return '<button class="mode-card" data-action="flash-start" data-scope="'+scope+'" '+(!count?'disabled':'')+'>'+
-          '<span class="topic-icon pink">'+icon('sign',24)+'</span><h2>'+title+'</h2><p>'+desc+'</p>'+
+          '<span class="topic-icon pink">'+icon('cards',24)+'</span><h2>'+title+'</h2><p>'+desc+'</p>'+
           '<span class="mode-start">'+(count?count+' cards '+icon('arrow',17):'No cards yet')+'</span></button>';
       }).join('')+'</div><p class="subtle">Flashcards share review schedules and progress with sign-name quizzes.</p>';
   }
   const f=flash;
   if (f.index>=f.deck.length) {
-    return heading('DECK COMPLETE','Flashcard recap','Your review ratings have been saved on this device.')+
+    return heading('','Flashcard recap','Your review ratings have been saved on this device.')+
       '<section class="result-panel celebrate postcard"><span class="postcard-stamp" aria-hidden="true">'+dogwoodSvg(34)+'<b>Y&#39;ALL</b></span><span class="result-cardinal">'+cardinalSvg(76)+'</span><div class="postcard-greeting">Greetings from North Carolina</div><span class="result-icon">'+icon('trophy',34)+'</span>'+starRow(f.recognized/f.deck.length*100)+
       '<p class="result-cheer">'+resultHeadline(f.recognized/f.deck.length*100)+'</p><h2><span data-count="'+f.recognized+'">'+f.recognized+'</span> / '+f.deck.length+' recalled</h2><p>'+f.missed+' marked Again for an earlier review.</p>'+
       '<div class="button-row centered"><button class="primary" data-action="flash-home">Choose a deck</button>'+
@@ -281,7 +275,7 @@ function flashcardPage() {
     '<strong>What is this sign?</strong><span class="flash-hint">Say its name and meaning, then tap to reveal</span>'+
     '<span class="primary">Reveal answer '+icon('arrow',18)+'</span></button>'+
     '<div class="flash-card-face revealed flash-back" '+(f.revealed?'':'inert aria-hidden="true"')+'><div class="flash-image">'+image+'</div>'+
-      '<div class="flash-answer" tabindex="-1"><span class="eyebrow">SIGN NAME</span><h2>'+q.answer+'</h2>'+
+      '<div class="flash-answer" tabindex="-1"><h2>'+q.answer+'</h2>'+
       '<p><strong>Meaning</strong> · '+(meaning?.answer || q.explanation)+'</p><p class="subtle">'+q.explanation+'</p>'+sourceLinks(q)+'</div></div></div></div>'+
       '<div class="flash-rating-panel" '+(f.revealed?'':'hidden')+'>'+
       '<p class="rating-label">How well did you recall it? Select a rating to save and continue.</p>'+
@@ -308,12 +302,12 @@ function gradeFlash(rating: Rating) {
 function resultsPage() {
   const r=run!;
   const pct=Math.round(r.correct/r.questions.length*100);
-  return heading('ROUND COMPLETE','Drive complete','Your answers have been added to your review schedule.')+
+  return heading('','Drive complete','Your answers have been added to your review schedule.')+
     '<section class="result-panel celebrate postcard"><span class="postcard-stamp" aria-hidden="true">'+dogwoodSvg(34)+'<b>Y&#39;ALL</b></span><span class="result-cardinal">'+cardinalSvg(76)+'</span><div class="postcard-greeting">Greetings from North Carolina</div><span class="result-icon">'+icon('trophy',34)+'</span>'+starRow(pct)+'<p class="result-cheer">'+resultHeadline(pct)+'</p><h2><span data-count="'+pct+'">'+pct+'</span>% accuracy</h2>'+
     '<p>'+r.correct+' of '+r.questions.length+' correct · +'+r.xp+' XP</p><div class="button-row centered"><button class="primary small" data-action="daily">Start another drive '+icon('arrow',18)+'</button><button class="secondary" data-page="dashboard">Dashboard</button></div></section>'+
-    '<section class="panel"><h2>Answer review</h2>'+r.answers.map(({q,correct,chosen})=>'<div class="review-row"><span class="review-mark '+(correct?'ok':'miss')+'">'+icon(correct?'check':'refresh',17)+'</span><div class="review-content">'+
-      (q.sign?'<img class="review-sign" src="./signs/'+q.sign+'.png" alt="'+(SIGN_DESCRIPTIONS[q.sign] || 'Traffic sign illustration')+'">':'')+
-      '<strong>'+q.prompt+'</strong>'+(correct?'':'<p>Your answer: '+chosen+'</p>')+'<p>Answer: '+q.answer+'</p><p>'+q.explanation+'</p>'+sourceLinks(q)+'</div></div>').join('')+'</section>';
+    '<section class="panel"><h2>Answer review</h2>'+r.answers.map(({q,correct,chosen})=>'<div class="review-row"><span class="review-mark '+(correct?'ok':'miss')+'">'+icon(correct?'check':'cross',17)+'<span class="sr-only">'+(correct?'Correct':'Missed')+'</span></span><div class="review-content">'+
+      '<strong>'+q.prompt+'</strong>'+(correct?'':'<p class="review-answer yours">'+icon('cross',15)+' Your answer: <s>'+chosen+'</s></p>')+'<p class="review-answer right">'+icon('check',15)+' Answer: <b>'+q.answer+'</b></p><p class="review-why">'+q.explanation+'</p>'+sourceLinks(q)+'</div>'+
+      (q.sign?'<img class="review-sign" src="./signs/'+q.sign+'.png" alt="'+(SIGN_DESCRIPTIONS[q.sign] || 'Traffic sign illustration')+'">':'')+'</div>').join('')+'</section>';
 }
 function render(focus=false) {
   const content=page==='dashboard'?dashboard():page==='play'?playPage():page==='progress'?progressPage():page==='settings'?settingsPage():page==='quiz'?quizPage():page==='flashcards'?flashcardPage():resultsPage();
