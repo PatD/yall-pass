@@ -103,6 +103,17 @@ export function streak(history: Attempt[], now = Date.now()): number {
   while (days.has(dayKey(d.getTime()))) { n++; d.setDate(d.getDate()-1); }
   return n;
 }
+/** Badge titles that were renamed. Earned badges are saved by title, so old saves are mapped to the new names. */
+export const RENAMED_AWARDS: Record<string, string> = {
+  'First drive': 'Cranked up',
+  'On a roll': 'Hot streak',
+  'Road captain': 'Blue Ridge boss',
+  'Full map': 'Murphy to Manteo'
+};
+export function migrateAwards(profile: Profile): Profile {
+  if (!profile.awards) return profile;
+  return { ...profile, awards: [...new Set(profile.awards.map(a => RENAMED_AWARDS[a] ?? a))] };
+}
 export function validProfile(value: unknown, ids: Set<string>): value is Profile {
   if (!value || typeof value !== 'object') return false;
   const p = value as Profile;

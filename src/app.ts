@@ -4,7 +4,7 @@ import { confetti, confettiFrom, floatText, countUp, toast, carSvg } from './fx.
 import { extraReferences } from './references.js';
 import { signFlashDeck, gradeSignFlash } from './flashcards.js';
 import type { FlashRun, FlashScope } from './flashcards.js';
-import { emptyProfile, schedule, shuffle, selectCards, presentQuestion, streak, longestStreak, dayKey, validProfile } from './core.js';
+import { emptyProfile, schedule, shuffle, selectCards, presentQuestion, streak, longestStreak, dayKey, validProfile, migrateAwards } from './core.js';
 import type { Category, Question, Profile, Rating } from './core.js';
 
 type Page = 'dashboard' | 'play' | 'progress' | 'settings' | 'quiz' | 'results' | 'flashcards';
@@ -19,7 +19,7 @@ try {
   const saved = localStorage.getItem(storageKey);
   if (saved) {
     const parsed: unknown = JSON.parse(saved);
-    if (validProfile(parsed, ids)) profile = parsed;
+    if (validProfile(parsed, ids)) profile = migrateAwards(parsed);
   }
 } catch { storageAvailable = false; }
 let page: Page = 'dashboard';
@@ -67,7 +67,7 @@ function metrics() {
   const today = profile.history.filter(a => dayKey(a.at) === dayKey(now)).length;
   return { total, quizTotal:quizAttempts.length, correct, xp, due, seen, mastered, today, accuracy: quizAttempts.length ? Math.round(100*correct/quizAttempts.length) : 0, streak: streak(profile.history,now), level: Math.floor(xp/150)+1 };
 }
-const levelNames = ['Rookie driver','Road explorer','Lane navigator','Highway pro','Road captain'];
+const levelNames = ['Driveway rookie','Back-road cruiser','Parkway explorer','I-40 navigator','Mountains-to-sea pro'];
 function levelName(level:number) { return levelNames[Math.min(level-1,levelNames.length-1)]; }
 function navMarkup() {
   return nav.map(n => '<button class="nav-item '+(page===n.page || (['quiz','results','flashcards'].includes(page) && n.page==='play') ? 'active':'')+'" data-page="'+n.page+'" '+(page===n.page?'aria-current="page"':'')+'>'+icon(n.icon)+'<span>'+n.label+'</span></button>').join('');
@@ -158,12 +158,12 @@ function playPage() {
 function badges() {
   const m=metrics();
   return [
-    ['wheel','First drive','Answer your first question',m.total>=1],
+    ['wheel','Cranked up','Answer your first question',m.total>=1],
     ['sign','Sign scout','Study 10 traffic signs',new Set(BANK.filter(q=>q.sign && profile.cards[q.id]).map(q=>q.sign)).size>=10],
-    ['flame','On a roll','Study 3 days in a row',longestStreak(profile.history)>=3],
-    ['trophy','Road captain','Earn 600 XP',m.xp>=600],
+    ['flame','Hot streak','Study 3 days in a row',longestStreak(profile.history)>=3],
+    ['trophy','Blue Ridge boss','Earn 600 XP',m.xp>=600],
     ['target','Long haul','Master 20 questions',m.mastered>=20],
-    ['shield','Full map','Explore every topic',categories.every(c=>BANK.some(q=>q.category===c && profile.cards[q.id]))]
+    ['shield','Murphy to Manteo','Explore every topic',categories.every(c=>BANK.some(q=>q.category===c && profile.cards[q.id]))]
   ].map(([ic,title,desc,earned]) => [ic,title,desc,Boolean(earned || profile.awards?.includes(String(title)))]) as [string,string,string,boolean][];
 }
 function progressPage() {
@@ -421,7 +421,7 @@ root.addEventListener('change', async e=>{
     if(file.size>10000000) throw Error();
     const data:unknown=JSON.parse(await file.text());
     if(!validProfile(data,ids)) throw Error();
-    if(confirm('Replace current progress with this backup?')) {profile=data;save(false);notice='Progress imported.';}
+    if(confirm('Replace current progress with this backup?')) {profile=migrateAwards(data);save(false);notice='Progress imported.';}
   } catch {notice='That file is not a valid Y&#39;all Pass backup.';}
   render();
 });

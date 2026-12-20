@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
 import { BANK, STUDY_BANK, CATEGORIES } from '../dist/bank.js';
-import { DAY, emptyProfile, schedule, selectCards, presentQuestion, shuffle, streak, longestStreak, validProfile } from '../dist/core.js';
+import { DAY, emptyProfile, schedule, selectCards, presentQuestion, shuffle, streak, longestStreak, validProfile, migrateAwards } from '../dist/core.js';
 const now = new Date(2026, 11, 19, 12).getTime();
 const ids = new Set(BANK.map(q=>q.id));
 
@@ -107,4 +107,11 @@ test('related cards stay apart when a round has other choices', () => {
   const round=selectCards([a,b,c],emptyProfile(now),now,2);
   assert.ok(round.includes(c));
   assert.ok(!(round.includes(a) && round.includes(b)));
+});
+
+test('renamed badges carry over from old saves', () => {
+  const old = { ...emptyProfile(now), awards: ['First drive', 'Sign scout', 'Road captain', 'Full map', 'On a roll', 'Cranked up'] };
+  assert.deepEqual(migrateAwards(old).awards, ['Cranked up', 'Sign scout', 'Blue Ridge boss', 'Murphy to Manteo', 'Hot streak']);
+  const none = emptyProfile(now);
+  assert.equal(migrateAwards(none), none);
 });
