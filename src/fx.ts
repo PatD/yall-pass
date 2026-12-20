@@ -182,12 +182,14 @@ export function carSvg(color = '#ff4fa3', size = 44): string {
 }
 
 /** A small black-and-white spiral lighthouse, the finish line on progress roads. */
+let lighthouseCount = 0;
 export function lighthouseSvg(size = 30): string {
+  const clip = 'lh-tower-' + (++lighthouseCount);
   return '<svg class="lighthouse-svg" aria-hidden="true" width="' + Math.round(size * 0.6) + '" height="' + size + '" viewBox="0 0 24 40">' +
-    '<defs><clipPath id="lh-tower"><path d="M8 13h8l2 24H6z"/></clipPath></defs>' +
+    '<defs><clipPath id="' + clip + '"><path d="M8 13h8l2 24H6z"/></clipPath></defs>' +
     '<path d="M4 37h16v3H4z" fill="#6a6488"/>' +
     '<path d="M8 13h8l2 24H6z" fill="#fff"/>' +
-    '<g clip-path="url(#lh-tower)" fill="#1d1640"><path d="M4 18 20 12v4L4 22zM4 27l16-6v4L4 31zM4 36l16-6v4L4 40z"/></g>' +
+    '<g clip-path="url(#' + clip + ')" fill="#1d1640"><path d="M4 18 20 12v4L4 22zM4 27l16-6v4L4 31zM4 36l16-6v4L4 40z"/></g>' +
     '<path d="M8 13h8l2 24H6z" fill="none" stroke="#1d1640" stroke-width=".8"/>' +
     '<path d="M7 11h10v2H7z" fill="#1d1640"/><path d="M9 6h6v5H9z" fill="#ffd23f"/><path d="M8 4h8l-4-3z" fill="#1d1640"/><path d="M8.5 5h7v1h-7z" fill="#1d1640"/>' +
     '<path class="lighthouse-beam" d="M15 8.5 24 5v7z" fill="#ffe680" opacity=".8"/></svg>';
