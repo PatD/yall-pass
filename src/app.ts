@@ -131,11 +131,11 @@ function dashboard() {
     '<div class="level-meter"><div class="track"><i style="width:'+(m.xp%150)/1.5+'%"></i></div><small>'+(150-m.xp%150)+' XP to level '+(m.level+1)+'</small></div>'+
     '<div class="hero-actions"><button class="primary" data-action="flashcards">Sign flashcards '+icon('arrow',19)+'</button>'+
     '<button class="hero-secondary" data-action="daily">Daily drive</button></div></div></section>'+
-    '<div class="stats-grid">'+[
+    '<div class="stat-strip">'+[
       ['bolt','lavender',m.xp.toLocaleString(),'Total XP','Points earned'],
       ['target','mint',m.quizTotal?m.accuracy+'%':'—','Quiz accuracy','All-time quiz answers'],
       ['clock','peach',String(m.due),'Due for review','Ready to revisit']
-    ].map(([ic,col,val,title,sub])=>'<div class="stat-card"><span class="stat-icon '+col+'">'+icon(ic,22)+'</span><div><strong>'+val+'</strong><span>'+title+'</span><small>'+sub+'</small></div></div>').join('')+'</div>'+
+    ].map(([ic,col,val,title,sub])=>'<div class="stat"><strong>'+val+'</strong><span class="stat-label"><span class="stat-icon '+col+'">'+icon(ic,16)+'</span>'+title+'</span><small>'+sub+'</small></div>').join('')+'</div>'+
     '<div class="mobile-goal"><span>'+icon('target',17)+' Daily goal</span><div class="track"><i style="width:'+Math.min(100,m.today*10)+'%"></i></div><b>'+Math.min(10,m.today)+'/10</b></div>'+
     '<div class="section-heading"><div><div class="eyebrow">MOUNTAINS TO THE SEA</div><h2>Study topics</h2></div><button class="text-button" data-page="play">All modes '+icon('arrow',16)+'</button></div>'+
     categoryCards(true)+
@@ -172,7 +172,7 @@ function progressPage() {
   const counts=days.map(d=>profile.history.filter(a=>dayKey(a.at)===dayKey(d.getTime())).length);
   const max=Math.max(10,...counts);
   return heading('YOUR DRIVER PROFILE','Progress','See how your study habit and long-term recall are developing.')+
-    '<div class="stats-grid">'+[['bolt','lavender',m.xp,'Total XP'],['target','mint',m.quizTotal?m.accuracy+'%':'—','Quiz accuracy'],['flame','peach',m.streak+' '+(m.streak===1?'day':'days'),'Current streak']].map(([ic,col,v,t])=>'<div class="stat-card"><span class="stat-icon '+col+'">'+icon(String(ic))+'</span><div><strong>'+v+'</strong><span>'+t+'</span></div></div>').join('')+'</div>'+
+    '<div class="stat-strip">'+[['bolt','lavender',m.xp,'Total XP'],['target','mint',m.quizTotal?m.accuracy+'%':'—','Quiz accuracy'],['flame','peach',m.streak+' '+(m.streak===1?'day':'days'),'Current streak']].map(([ic,col,v,t])=>'<div class="stat"><strong>'+v+'</strong><span class="stat-label"><span class="stat-icon '+col+'">'+icon(String(ic),16)+'</span>'+t+'</span></div>').join('')+'</div>'+
     '<section class="panel"><div class="section-heading compact"><div><div class="eyebrow">LAST 7 DAYS</div><h2>Study activity</h2></div><span class="subtle">'+m.total+' total answers</span></div>'+
     '<div class="chart">'+days.map((d,i)=>'<div class="chart-col"><span>'+counts[i]+'</span><div class="bar-space"><i style="height:'+Math.max(2,counts[i]/max*100)+'%"></i></div><small>'+d.toLocaleDateString('en-US',{weekday:'short'})+'</small></div>').join('')+'</div></section>'+
     '<section class="panel"><div class="section-heading compact"><div><div class="eyebrow">RECALL TRACKING</div><h2>Topic progress</h2></div><span class="subtle">'+m.mastered+' mastered</span></div>'+
