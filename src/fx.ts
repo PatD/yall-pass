@@ -206,3 +206,9 @@ export function cardinalSvg(size = 64): string {
     '<circle cx="24" cy="23" r="2.6" fill="#fff"/><circle cx="23.4" cy="23.2" r="1.4" fill="#1d1640"/>' +
     '<path d="M26 52v6m6-6v6m-9 0h6m3 0h6" stroke="#8a5a00" stroke-width="1.6" stroke-linecap="round"/></svg>';
 }
+
+/** A flowering dogwood blossom as an inline drawing, used on the postcard stamp. */
+export function dogwoodSvg(size = 32): string {
+  const bract = (deg: number) => '<path transform="rotate(' + deg + ' 16 16)" d="M16 16Q24 12 18 3L16 5 14 3Q8 12 16 16z" fill="#fff" stroke="#d98cb0" stroke-width=".8"/><circle transform="rotate(' + deg + ' 16 16)" cx="16" cy="4.6" r="1" fill="#b5476f"/>';
+  return '<svg aria-hidden="true" width="' + size + '" height="' + size + '" viewBox="0 0 32 32">' + [0, 90, 180, 270].map(bract).join('') + '<circle cx="16" cy="16" r="3" fill="#9bb53c"/></svg>';
+}
