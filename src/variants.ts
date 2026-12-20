@@ -53,7 +53,7 @@ export const VARIANTS: Partial<Record<Category,string[]>> = {
   safety: [
     'A message arrives while you are driving. What is the safest response?|Your phone buzzes in the car. Where should your attention remain?',
     'What protection does a properly fastened seat belt provide in a crash?|A passenger asks why they should buckle up. What is the benefit?',
-    'A child needs a restraint in a car with passenger air bags. Where should the child ride when possible?|Where should children sit to reduce the risk from a front air bag?',
+    'A 10-year-old is riding in a car with passenger air bags. Where should the child sit?|Where should children age 12 and under sit to reduce the risk from a front air bag?',
     'You double your speed on a clear road. Why will stopping take more distance?|At a higher speed, what happens during the time you react and brake?',
     'The car ahead stops suddenly and you are following closely. What danger does the short gap create?|Why is tailgating risky even on a familiar road?',
     'You approach a railroad crossing with no train visible. What should you still do?|Before driving across tracks, how should you check for a train?',
