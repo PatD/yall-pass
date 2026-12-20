@@ -46,7 +46,7 @@ You can also upload the contents of `dist/` to a static hosting service after bu
 - **Sign flashcards** lets learners recall each sign’s name and meaning before revealing the answer. Choose all signs, due reviews, or missed signs. Again, Hard, Good, and Easy ratings save immediately and share the sign-name quiz schedule. Keyboard users can press 1–4 after revealing a card.
 - Flashcard ratings count toward study activity and XP. Quiz accuracy uses scored quiz answers only.
 - **Practice exam** presents 25 knowledge questions and 10 sign questions, with explanations after completion. This is a study format, and the results do not represent an official DMV score.
-- **Topic practice** and **free practice** allow additional rounds. Correct early practice preserves the existing review date.
+- **Topic practice** and **Joyride** (free practice) allow additional rounds. Correct early practice preserves the existing review date.
 - **Progress** includes XP, accuracy, activity, streaks, topic mastery, levels, and unlockable badges.
 
 The default bank contains 274 review cards with three wordings each. Related cards and repeated sign images are separated within a round where possible. Each card’s wording rotates on subsequent reviews while its schedule stays attached to the same ID.

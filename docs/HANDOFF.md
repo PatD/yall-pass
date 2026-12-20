@@ -16,8 +16,8 @@ Read this file and the [README](../README.md) when resuming. The current source 
 
 ## What is implemented
 
-- Future driver dashboard with Sign flashcards as the primary action and first study topic. All seven study entries are shown together without pagination. The dashboard includes daily goals, XP, quiz accuracy and due reviews.
-- Quick play offers daily drives, sign sprints, practice exams, free practice, sign details and topic practice. Practice exams use 25 knowledge and 10 sign questions as a study format.
+- Dashboard ("Hey there, future driver") with Sign flashcards as the primary action and first study topic. All seven study entries are shown together without pagination. The dashboard includes daily goals, XP, quiz accuracy and due reviews.
+- Quick play offers daily drives, sign sprints, practice exams, Joyride (free practice), sign details and topic practice. Practice exams use 25 knowledge and 10 sign questions as a study format.
 - Sign flashcards show the sign first, reveal its name and meaning, and ask for Again, Hard, Good or Easy. All signs, due reviews and missed signs are available. Ratings save immediately and share sign name schedules with quizzes. Keys 1 through 4 rate a revealed card.
 - Quizzes show explanations and source links after answers, then a clear Next question button. Review timing is optional and defaults to Good. Progress includes streaks, XP, badges and topic mastery. Quiz accuracy excludes self rated flashcards.
 - Review scheduling in src/core.ts uses a one minute retry after a miss, a ten minute first Good step, then day based intervals. Correct early practice preserves the due date. A seven day interval counts as mastered.
