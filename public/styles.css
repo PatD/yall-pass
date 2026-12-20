@@ -319,7 +319,9 @@ h1{letter-spacing:-.04em}
 .road-track>i{position:absolute;left:0;top:0;bottom:0;width:var(--to);border-radius:99px;background:linear-gradient(90deg,#c8f56044,#c8f560aa);animation:road-grow .7s cubic-bezier(.3,1.2,.5,1) both}
 .road-car{position:absolute;bottom:3px;left:var(--to);margin-left:-20px;animation:road-drive .7s cubic-bezier(.3,1.2,.5,1) both;line-height:0}
 .road-car .car-svg .wheel{animation-iteration-count:2}
-.road-flag{position:absolute;right:-4px;top:-10px;font-size:20px;line-height:1}
+.road-flag{position:absolute;right:-2px;bottom:2px;line-height:0}
+.lighthouse-beam{animation:beam 2.4s ease-in-out infinite}
+@keyframes beam{50%{opacity:.2}}
 .quiz-progress>div:first-child{margin-bottom:22px}
 
 /* Flashcards */

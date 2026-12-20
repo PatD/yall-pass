@@ -1,6 +1,6 @@
 import { BANK, STUDY_BANK, CATEGORIES, HANDBOOK, SIGN_DESCRIPTIONS } from './bank.js';
 import { icon } from './icons.js';
-import { confetti, confettiFrom, floatText, countUp, toast, carSvg } from './fx.js';
+import { confetti, confettiFrom, floatText, countUp, toast, carSvg, lighthouseSvg } from './fx.js';
 import { extraReferences } from './references.js';
 import { signFlashDeck, gradeSignFlash } from './flashcards.js';
 import type { FlashRun, FlashScope } from './flashcards.js';
@@ -111,7 +111,7 @@ function roadScene() {
 function roadProgress(done:number, total:number) {
   const to=total?done/total*100:0, from=total?Math.max(0,done-1)/total*100:0;
   return '<div class="road-track" role="progressbar" aria-label="Round progress" aria-valuemin="0" aria-valuemax="'+total+'" aria-valuenow="'+done+'" style="--from:'+from+'%;--to:'+to+'%">'+
-    '<i></i><span class="road-car">'+carSvg('#ff4fa3',40)+'</span><span class="road-flag">🏁</span></div>';
+    '<i></i><span class="road-car">'+carSvg('#ff4fa3',40)+'</span><span class="road-flag">'+lighthouseSvg(30)+'</span></div>';
 }
 const cheers=['Nailed it!','Right as rain!','You got it!','Sweet as tea!','Y&#39;all got this!','Well, look at you!'];
 const comboLines:[number,string][]=[[10,'Unstoppable, y&#39;all!'],[7,'Hotter than a Carolina July!'],[5,'Cruise control!'],[3,'Smooth sailin&#39;!']];

@@ -2,7 +2,9 @@
 // Everything here is decorative. Each effect checks the reduced-motion
 // preference and either skips the motion or shows the end state at once.
 
-const COLORS = ['#6a3df5', '#c8f560', '#ff7a3d', '#ff4fa3', '#ffd23f', '#18c2a5', '#4cc3ff'];
+const COLORS = ['#6a3df5', '#c8f560', '#ff7a3d', '#ff4fa3', '#ffd23f', '#18c2a5', '#4cc3ff', '#c8102e'];
+// Dogwood blossoms (the NC state flower) are drawn in white or blush pink.
+const DOGWOOD = ['#ffffff', '#ffe1ee'];
 
 export function reducedMotion(): boolean {
   return typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -52,11 +54,40 @@ function tick() {
     ctx.fillStyle = p.color;
     if (p.shape === 0) ctx.fillRect(-p.size / 2, -p.size / 4, p.size, p.size / 2);
     else if (p.shape === 1) { ctx.beginPath(); ctx.arc(0, 0, p.size / 2.6, 0, Math.PI * 2); ctx.fill(); }
-    else { ctx.beginPath(); ctx.moveTo(0, -p.size / 2); ctx.lineTo(p.size / 2, p.size / 2); ctx.lineTo(-p.size / 2, p.size / 2); ctx.closePath(); ctx.fill(); }
+    else if (p.shape === 2) { ctx.beginPath(); ctx.moveTo(0, -p.size / 2); ctx.lineTo(p.size / 2, p.size / 2); ctx.lineTo(-p.size / 2, p.size / 2); ctx.closePath(); ctx.fill(); }
+    else drawDogwood(ctx, p.size * 1.6, p.color);
     ctx.restore();
   }
   if (particles.length) frame = requestAnimationFrame(tick);
   else { frame = 0; canvas.remove(); canvas = null; }
+}
+
+const pick = <T,>(list: T[]): T => list[Math.floor(Math.random() * list.length)];
+
+/** A flowering dogwood blossom: four notched bracts around a green-gold center. */
+function drawDogwood(ctx: CanvasRenderingContext2D, size: number, color: string) {
+  const r = size / 2;
+  ctx.fillStyle = color;
+  ctx.strokeStyle = '#d98cb0';
+  ctx.lineWidth = 1;
+  for (let i = 0; i < 4; i++) {
+    ctx.save();
+    ctx.rotate(i * Math.PI / 2);
+    ctx.beginPath();
+    ctx.moveTo(0, 0);
+    ctx.quadraticCurveTo(r * 0.75, -r * 0.35, r * 0.2, -r);
+    ctx.lineTo(0, -r * 0.82);
+    ctx.lineTo(-r * 0.2, -r);
+    ctx.quadraticCurveTo(-r * 0.75, -r * 0.35, 0, 0);
+    ctx.fill();
+    ctx.stroke();
+    ctx.fillStyle = '#b5476f';
+    ctx.beginPath(); ctx.arc(0, -r * 0.9, r * 0.09, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = color;
+    ctx.restore();
+  }
+  ctx.fillStyle = '#9bb53c';
+  ctx.beginPath(); ctx.arc(0, 0, r * 0.2, 0, Math.PI * 2); ctx.fill();
 }
 
 /** A burst of confetti from a point, or a shower across the top of the screen. */
@@ -67,13 +98,14 @@ export function confetti(options: { x?: number; y?: number; count?: number; powe
   for (let i = 0; i < Math.min(count, 260 - particles.length); i++) {
     const angle = shower ? Math.PI / 2 + (Math.random() - 0.5) * 0.6 : -Math.PI / 2 + (Math.random() - 0.5) * Math.PI * 0.9;
     const speed = shower ? 2 + Math.random() * 3 : power * (0.45 + Math.random() * 0.75);
+    const shape = Math.floor(Math.random() * 4);
     particles.push({
       x: shower ? Math.random() * window.innerWidth : x,
       y: shower ? -20 - Math.random() * window.innerHeight * 0.4 : y,
       vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed,
       rot: Math.random() * Math.PI, vr: (Math.random() - 0.5) * 0.35,
-      size: 7 + Math.random() * 7, color: COLORS[Math.floor(Math.random() * COLORS.length)],
-      shape: Math.floor(Math.random() * 3), life: 0, max: shower ? 260 : 110 + Math.random() * 60
+      size: 7 + Math.random() * 7, color: shape === 3 ? pick(DOGWOOD) : pick(COLORS),
+      shape, life: 0, max: shower ? 260 : 110 + Math.random() * 60
     });
   }
   if (!frame) frame = requestAnimationFrame(tick);
@@ -144,6 +176,19 @@ export function carSvg(color = '#ff4fa3', size = 44): string {
     '<path d="M6 24c0-5 2-8 7-9l8-7c2-2 4-3 7-3h12c3 0 5 1 7 3l6 7c5 1 8 3 8 8v3c0 1-1 2-2 2H8c-1 0-2-1-2-2z" fill="' + color + '"/>' +
     '<path d="M23 10c1-1 3-2 5-2h4v8H17zM36 8h4c2 0 3 1 4 2l5 6H36z" fill="#d9f6ff"/>' +
     '<rect x="55" y="19" width="5" height="3" rx="1.5" fill="#ffe680"/>' +
+    (size >= 80 ? '<rect x="25" y="18" width="16" height="6" rx="1.5" fill="#fff"/><text x="33" y="22.6" text-anchor="middle" font-size="4.6" font-weight="800" font-family="system-ui,sans-serif" fill="#1d1640">Y&#39;ALL</text>' : '') +
     '<g class="wheel"><circle cx="18" cy="28" r="6" fill="#1d1640"/><circle cx="18" cy="28" r="2.4" fill="#e8e4f4"/><path d="M18 23v10M13 28h10" stroke="#e8e4f4" stroke-width="1"/></g>' +
     '<g class="wheel"><circle cx="49" cy="28" r="6" fill="#1d1640"/><circle cx="49" cy="28" r="2.4" fill="#e8e4f4"/><path d="M49 23v10M44 28h10" stroke="#e8e4f4" stroke-width="1"/></g></svg>';
+}
+
+/** A small black-and-white spiral lighthouse, the finish line on progress roads. */
+export function lighthouseSvg(size = 30): string {
+  return '<svg class="lighthouse-svg" aria-hidden="true" width="' + Math.round(size * 0.6) + '" height="' + size + '" viewBox="0 0 24 40">' +
+    '<defs><clipPath id="lh-tower"><path d="M8 13h8l2 24H6z"/></clipPath></defs>' +
+    '<path d="M4 37h16v3H4z" fill="#6a6488"/>' +
+    '<path d="M8 13h8l2 24H6z" fill="#fff"/>' +
+    '<g clip-path="url(#lh-tower)" fill="#1d1640"><path d="M4 18 20 12v4L4 22zM4 27l16-6v4L4 31zM4 36l16-6v4L4 40z"/></g>' +
+    '<path d="M8 13h8l2 24H6z" fill="none" stroke="#1d1640" stroke-width=".8"/>' +
+    '<path d="M7 11h10v2H7z" fill="#1d1640"/><path d="M9 6h6v5H9z" fill="#ffd23f"/><path d="M8 4h8l-4-3z" fill="#1d1640"/><path d="M8.5 5h7v1h-7z" fill="#1d1640"/>' +
+    '<path class="lighthouse-beam" d="M15 8.5 24 5v7z" fill="#ffe680" opacity=".8"/></svg>';
 }
