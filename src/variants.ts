@@ -88,7 +88,7 @@ export const VARIANTS: Partial<Record<Category,string[]>> = {
     'A tractor-trailer makes a wide turn. Why does it need extra room?|Why might a truck’s rear wheels travel a different path during a turn?',
     'A truck driver cannot see a nearby car in the mirrors. What kind of area is the car in?|What does the term “No-Zone” mean around a large truck?',
     'You are driving beside a large truck in crosswinds. What risks should you consider?|Why should you avoid staying alongside a truck for a long time?',
-    'A motorcycle looks far away at an intersection. Why should you judge its approach carefully?|Why can a motorcycle’s speed be difficult to estimate?',
+    'You are about to turn left at an intersection. Why should you look extra carefully for motorcycles?|Why can a motorcycle be easy to miss when you change lanes?',
     'A school bus stops on a two-lane road with red lights flashing. Who stops?|You meet a stopped school bus on a two-lane road. Which traffic must stop?',
     'A stopped school bus is across a median on a four-lane divided highway. Who must stop?|On a divided highway with a median and four lanes, which traffic stops for a school bus?',
     'A school bus stops on a four-lane road with no divider or center turn lane. Who must stop?|There is no divider or center turn lane when a school bus stops on a four-lane road. What must traffic do?',

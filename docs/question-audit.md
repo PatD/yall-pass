@@ -514,7 +514,7 @@ Sign image — [`divided-ends`](../public/signs/divided-ends.png) · meaning
 
 **Other choices** Keep to the right of the obstruction · Obey the posted speed limit · Do not pass
 
-**Feedback** Expect opposing traffic to be separated by less space as the divided highway ends. A yellow diamond with opposing arrows and a divider ending between them.
+**Feedback** The median ends ahead. Expect two-way traffic with no divider, and keep right. A yellow diamond with opposing arrows and a divider ending between them.
 
 [Handbook p. 87](https://www.ncdot.gov/dmv/license-id/driver-licenses/new-drivers/Documents/nc-driver-handbook.pdf#page=89)
 
@@ -1058,7 +1058,7 @@ Sign image — [`divided-ends`](../public/signs/divided-ends.png) · name
 
 **Other choices** Divided highway · Two-way traffic · Lane drop
 
-**Feedback** Divided highway ends — Expect opposing traffic to be separated by less space as the divided highway ends. A yellow diamond with opposing arrows and a divider ending between them.
+**Feedback** Divided highway ends — The median ends ahead. Expect two-way traffic with no divider, and keep right. A yellow diamond with opposing arrows and a divider ending between them.
 
 [Handbook p. 87](https://www.ncdot.gov/dmv/license-id/driver-licenses/new-drivers/Documents/nc-driver-handbook.pdf#page=89)
 
@@ -3188,18 +3188,18 @@ Sign image — [`no-passing-zone`](../public/signs/no-passing-zone.png) · color
 
 ### sharing-14
 
-**Prompt** Why can motorcycles be hard to judge in traffic?
+**Prompt** Why should you look carefully for motorcycles before turning or changing lanes?
 
-- A motorcycle looks far away at an intersection. Why should you judge its approach carefully?
-- Why can a motorcycle’s speed be difficult to estimate?
+- You are about to turn left at an intersection. Why should you look extra carefully for motorcycles?
+- Why can a motorcycle be easy to miss when you change lanes?
 
-**Answer** Their smaller size makes speed and distance harder to judge
+**Answer** They are small and can be hidden in your blind spots
 
 **Other choices** They always travel at the speed limit · They cannot use a full lane · They have no turn signals
 
-**Feedback** A motorcycle’s small profile can make it harder to see and judge its speed.
+**Feedback** Motorcycles and mopeds are difficult to see and can be entirely hidden by your blind spots. Look for them before you turn, change lanes or pull out.
 
-[Handbook p. 93](https://www.ncdot.gov/dmv/license-id/driver-licenses/new-drivers/Documents/nc-driver-handbook.pdf#page=95)
+[Handbook p. 92](https://www.ncdot.gov/dmv/license-id/driver-licenses/new-drivers/Documents/nc-driver-handbook.pdf#page=94)
 
 ### sharing-15
 
@@ -3383,7 +3383,7 @@ Sign image — [`no-passing-zone`](../public/signs/no-passing-zone.png) · color
 
 ### scenario-sharing-truck-blind
 
-**Prompt** You cannot see the truck driver’s mirrors while following a large truck. What does that suggest?
+**Prompt** You cannot see the truck driver in their side-view mirror. What does that suggest?
 
 - What risk do you face when lingering near a tractor-trailer?
 - A car is beside a truck cab for a long time. What risk should the driver consider?
@@ -3392,7 +3392,7 @@ Sign image — [`no-passing-zone`](../public/signs/no-passing-zone.png) · color
 
 **Other choices** The truck driver can see every nearby car · The truck can stop instantly · The side of the cab is always visible
 
-**Feedback** Large trucks have substantial blind spots, especially near the cab and behind the trailer.
+**Feedback** If you can’t see the truck driver in their side-view mirror, they can’t see you. Truck No-Zones reach up to 20 feet in front of the cab, along both sides (especially beside the cab) and up to 200 feet behind.
 
 [Handbook p. 92](https://www.ncdot.gov/dmv/license-id/driver-licenses/new-drivers/Documents/nc-driver-handbook.pdf#page=94)
 
