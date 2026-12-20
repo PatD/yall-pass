@@ -1,6 +1,6 @@
 import { BANK, STUDY_BANK, CATEGORIES, HANDBOOK, SIGN_DESCRIPTIONS } from './bank.js';
 import { icon } from './icons.js';
-import { confetti, confettiFrom, floatText, countUp, toast, carSvg, lighthouseSvg } from './fx.js';
+import { confetti, confettiFrom, floatText, countUp, toast, carSvg, lighthouseSvg, cardinalSvg } from './fx.js';
 import { extraReferences } from './references.js';
 import { signFlashDeck, gradeSignFlash } from './flashcards.js';
 import type { FlashRun, FlashScope } from './flashcards.js';
@@ -52,7 +52,7 @@ function save(celebrate = true) {
   let delay = 0;
   const later = (fn: () => void) => { setTimeout(fn, delay); delay += 900; };
   for (const [ic, title, desc] of newBadges) later(() => toast('Badge unlocked: ' + title, desc, icon(ic, 24)));
-  if (now.level > before.level) later(() => toast('Level up! Level ' + now.level, 'You are now a ' + levelName(now.level) + '.', icon('trophy', 24)));
+  if (now.level > before.level) later(() => toast('Level up! Level ' + now.level, 'You are now a ' + levelName(now.level) + '.', cardinalSvg(30)));
   if (now.goal && !before.goal) later(() => toast('Daily goal smashed!', '10 answers today. Keep that streak alive.', icon('target', 24)));
 }
 function metrics() {
@@ -204,7 +204,7 @@ function start(mode:Mode, category?:Category) {
     questions=selectCards(STUDY_BANK,profile,now,10,filter,mode!=='daily');
   }
   if (!questions.length) {
-    page='play';run=null;notice='You&#39;re all caught up! Sit a spell, or take a Joyride for extra practice.';render(true);return;
+    page='play';run=null;notice='<span class="notice-cardinal">'+cardinalSvg(30)+'</span>You&#39;re all caught up! Sit a spell, or take a Joyride for extra practice.';render(true);return;
   }
   questions=questions.map(q=>presentQuestion(q,profile));
   run={mode,label:mode==='daily'?'Daily drive':mode==='signs'?'Sign sprint':mode==='exam'?'Practice exam':mode==='free'?'Joyride':mode==='details'?'Sign details':CATEGORIES[category!].name,
@@ -268,7 +268,7 @@ function flashcardPage() {
   const f=flash;
   if (f.index>=f.deck.length) {
     return heading('DECK COMPLETE','Flashcard recap','Your review ratings have been saved on this device.')+
-      '<section class="result-panel celebrate"><span class="result-icon">'+icon('trophy',34)+'</span>'+starRow(f.recognized/f.deck.length*100)+
+      '<section class="result-panel celebrate"><span class="result-cardinal">'+cardinalSvg(76)+'</span><span class="result-icon">'+icon('trophy',34)+'</span>'+starRow(f.recognized/f.deck.length*100)+
       '<p class="result-cheer">'+resultHeadline(f.recognized/f.deck.length*100)+'</p><h2><span data-count="'+f.recognized+'">'+f.recognized+'</span> / '+f.deck.length+' recalled</h2><p>'+f.missed+' marked Again for an earlier review.</p>'+
       '<div class="button-row centered"><button class="primary" data-action="flash-home">Choose a deck</button>'+
       '<button class="secondary" data-action="flash-start" data-scope="missed">Review missed signs</button></div></section>';
@@ -309,7 +309,7 @@ function resultsPage() {
   const r=run!;
   const pct=Math.round(r.correct/r.questions.length*100);
   return heading('ROUND COMPLETE','Drive complete','Your answers have been added to your review schedule.')+
-    '<section class="result-panel celebrate"><span class="result-icon">'+icon('trophy',34)+'</span>'+starRow(pct)+'<p class="result-cheer">'+resultHeadline(pct)+'</p><h2><span data-count="'+pct+'">'+pct+'</span>% accuracy</h2>'+
+    '<section class="result-panel celebrate"><span class="result-cardinal">'+cardinalSvg(76)+'</span><span class="result-icon">'+icon('trophy',34)+'</span>'+starRow(pct)+'<p class="result-cheer">'+resultHeadline(pct)+'</p><h2><span data-count="'+pct+'">'+pct+'</span>% accuracy</h2>'+
     '<p>'+r.correct+' of '+r.questions.length+' correct · +'+r.xp+' XP</p><div class="button-row centered"><button class="primary small" data-action="daily">Start another drive '+icon('arrow',18)+'</button><button class="secondary" data-page="dashboard">Dashboard</button></div></section>'+
     '<section class="panel"><h2>Answer review</h2>'+r.answers.map(({q,correct,chosen})=>'<div class="review-row"><span class="review-mark '+(correct?'ok':'miss')+'">'+icon(correct?'check':'refresh',17)+'</span><div class="review-content">'+
       (q.sign?'<img class="review-sign" src="./signs/'+q.sign+'.png" alt="'+(SIGN_DESCRIPTIONS[q.sign] || 'Traffic sign illustration')+'">':'')+
