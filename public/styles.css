@@ -5,6 +5,19 @@ button,a{font:inherit}
 button{cursor:pointer}
 button:focus-visible,a:focus-visible{outline:3px solid #7668fa;outline-offset:3px}
 h1:focus{outline:none}
+html.welcome-open,html.welcome-open body{overflow:hidden;overscroll-behavior:none}
+.welcome-dialog{
+  position:fixed;inset:0;margin:auto;width:min(460px,calc(100% - 32px));
+  max-width:none;max-height:calc(100% - 32px);overflow:auto;
+  border:1px solid #ded9ff;border-radius:24px;background:var(--white);
+  color:var(--ink);padding:clamp(22px,5vw,36px);
+  box-shadow:0 20px 65px #17133155;
+}
+.welcome-dialog::backdrop{background:rgba(24,22,48,.68)}
+.welcome-dialog h2{font-size:clamp(25px,5vw,32px);margin-bottom:12px}
+.welcome-dialog p{color:#454b63;font-size:16px;line-height:1.6}
+.welcome-dialog .primary{width:100%;margin-top:22px;min-height:48px}
+.welcome-dialog .primary:focus-visible{outline:3px solid #5745df;outline-offset:4px}
 a{color:var(--purple);text-decoration:none;font-weight:650}
 a:hover{text-decoration:underline}
 h1,h2,h3,p{margin:0}
