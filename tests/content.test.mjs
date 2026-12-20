@@ -34,7 +34,7 @@ test('permit documentation and sign feedback include current guidance', () => {
     assert.ok(SIGN_DESCRIPTIONS[q.sign],q.id);
     assert.ok(q.explanation.includes(SIGN_DESCRIPTIONS[q.sign]),q.id);
   }
-  for (const sign of ['school-crossing','divided-ends','keep-right','no-stop-tracks']) {
+  for (const sign of ['school-crossing','divided-ends','keep-right','no-stop-tracks','no-turns','keep-left','pass-with-care','cattle','road-closed']) {
     assert.ok(STUDY_BANK.some(q=>q.id==='sign-name-'+sign));
   }
 });
