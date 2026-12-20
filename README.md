@@ -1,10 +1,12 @@
 # Y'all Pass
 
+[![Netlify Status](https://api.netlify.com/api/v1/badges/bb6dfbb5-dbdd-4ed5-a719-4159f765d3a0/deploy-status)](https://app.netlify.com/projects/yallpass/deploys)
+
 For a new session or a project handoff, start with the [project handoff](docs/HANDOFF.md).
 
 A mobile-first, independent North Carolina learner permit study game. The entire application runs in the browser and stores progress on the learner’s device. No accounts, database, backend, analytics, or external runtime dependencies are required.
 
-The dashboard photo is [Teen boy learning to drive](https://www.pexels.com/photo/boy-in-gray-sweater-driving-car-9518016/) by Ron Lach, used under the [Pexels license](https://www.pexels.com/license/). A local copy is included in `public/teen-driver.jpg`.
+The dashboard photo is [Woman in a black leather jacket driving a car](https://www.pexels.com/photo/woman-in-a-black-leather-jacket-driving-a-car-6954249/) by cottonbro studio, used under the [Pexels license](https://www.pexels.com/license/). A local copy is included in `public/hero-driver.jpg`.
 
 ## Run locally
 
