@@ -2976,3 +2976,15 @@ a.nav-item:hover {
   width: 48px;
   height: auto;
 }
+@media (max-width: 520px) {
+  .static-table {
+    font-size: var(--text-sm);
+  }
+  .static-table th,
+  .static-table td {
+    padding: 8px 6px;
+  }
+  .static-table img {
+    width: 32px;
+  }
+}

@@ -479,7 +479,7 @@ function signTestPage(bank) {
     '<div class="page-heading"><h1>NC sign test: shapes, colors and meanings</h1>' +
     '<p>The NCDMV sign test covers regulatory and warning signs. To pass, you identify signs by their color and shape and explain what each one means. Everything on the test is in the NC Driver Handbook.</p></div>' +
     '<section class="panel"><h2>Sign shapes and colors</h2><p>Shape and color let you recognize a sign before you can read it. These are the shapes and colors of the signs Y&#39;all Pass covers.</p>' +
-    '<div class="static-table-wrap"><table class="static-table"><caption class="sr-only">Sign shapes and colors</caption><thead><tr><th scope="col"><span class="sr-only">Image</span></th><th scope="col">Sign</th><th scope="col">Shape</th><th scope="col">Colors</th></tr></thead><tbody>' +
+    '<div class="static-table-wrap" tabindex="0" role="region" aria-label="Sign shapes and colors table"><table class="static-table"><caption class="sr-only">Sign shapes and colors</caption><thead><tr><th scope="col"><span class="sr-only">Image</span></th><th scope="col">Sign</th><th scope="col">Shape</th><th scope="col">Colors</th></tr></thead><tbody>' +
     rows +
     '</tbody></table></div></section>' +
     '<section class="panel"><h2>Practice: what do these signs mean?</h2><ol class="static-questions">' +
