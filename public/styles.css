@@ -235,7 +235,7 @@ h1{letter-spacing:-.04em}
 .sidebar{background:#ffffffd9;backdrop-filter:blur(10px);border-right:2px solid var(--line)}
 .brand-mark,.mobile-mark{background:linear-gradient(140deg,var(--pink),var(--purple) 60%);transform:rotate(-6deg);box-shadow:0 4px 0 #3d1aa8}
 .brand:hover .brand-mark{animation:wiggle .6s ease}
-.brand span{color:var(--pink)}
+.brand span{color:var(--pink);letter-spacing:.04em;line-height:1.3}
 .nav-item{transition:background .15s,color .15s,transform .15s}
 .nav-item:hover{transform:translateX(3px)}
 .nav-item.active{background:linear-gradient(90deg,#efe8ff,#ffe9f4);color:var(--purple);box-shadow:inset 3px 0 0 var(--purple)}
@@ -395,3 +395,37 @@ button.flash-card-face:hover{border-color:var(--purple);transform:translateY(-2p
 }
 .bottom-nav .nav-item.active{box-shadow:none}
 .bottom-nav .nav-item:hover{transform:none}
+/* Search engine pages: the home page's fallback text and static study guides */
+.seo-fallback{max-width:760px;margin:0 auto;padding:40px 24px;line-height:1.55}
+.seo-fallback a{color:var(--purple)}
+.seo-fallback h2{margin-top:28px}
+.static-body{background:var(--bg)}
+.static-header{max-width:1040px;margin:0 auto;padding:18px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.static-brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-weight:800;font-size:20px}
+.static-header nav{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.static-header nav a:not(.primary){color:var(--ink);font-weight:650;text-decoration:none}
+.static-header nav a:not(.primary):hover{color:var(--purple)}
+.static-header .primary,.static-cta .primary{text-decoration:none}
+.static-main{max-width:1040px;margin:0 auto;padding:16px 24px 40px;line-height:1.55}
+.static-main h1{font-size:clamp(30px,5vw,42px);line-height:1.15;margin:0}
+.static-main a:not(.primary){color:var(--purple)}
+.static-questions{padding-left:0;list-style:none;margin:0}
+.static-question{border-top:1px solid var(--line);padding:18px 0}
+.static-question:first-child{border-top:0;padding-top:4px}
+.static-question img{float:right;margin:0 0 8px 16px}
+.static-question h3{font-size:18px;margin:0 0 8px}
+.static-choices{margin:0 0 10px;padding-left:20px;color:var(--muted)}
+.static-question details{clear:both}
+.static-question summary{cursor:pointer;color:var(--purple);font-weight:700}
+.static-signs{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.static-sign{background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px;display:flex;gap:18px;align-items:flex-start}
+.static-sign img{flex:none;object-fit:contain}
+.static-sign h2{font-size:20px;margin:0 0 6px}
+.static-sign p{margin:0 0 6px}
+.static-faq h2{font-size:20px;margin:0 0 8px}
+.static-faq p{margin:0 0 8px}
+.static-cta{margin:28px 0}
+.static-links{display:flex;flex-wrap:wrap;gap:10px 22px;padding-left:20px}
+.static-footer{max-width:1040px}
+.footer-links+p{border-top:0;padding-top:0}
+.footer-links a{color:var(--purple);font-weight:650}

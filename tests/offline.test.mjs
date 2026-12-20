@@ -14,7 +14,8 @@ test('service worker precaches every built file, including sign images', () => {
     .map(entry => './' + (entry.parentPath + '/' + entry.name).slice(dist.pathname.length).replace(/^\/+/, ''))
     .filter(path => path !== './sw.js');
   for (const path of built) assert.ok(precache.includes(path), path + ' is precached');
-  for (const path of precache) assert.ok(path === './' || existsSync(new URL(path, dist)), path + ' exists');
+  for (const path of precache) assert.ok(existsSync(new URL(path.endsWith('/') ? path + 'index.html' : path, dist)), path + ' exists');
+  for (const path of built.filter(path => path.endsWith('/index.html'))) assert.ok(precache.includes(path.slice(0, -'index.html'.length)), path + ' is cached under its folder address');
   assert.ok(precache.filter(path => path.startsWith('./signs/')).length >= 30);
 });
 

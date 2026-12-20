@@ -1,7 +1,7 @@
 {
   "name": "Y'all Pass",
   "short_name": "Y'all Pass",
-  "description": "A mobile-first North Carolina learner permit study game with spaced repetition.",
+  "description": "Free North Carolina learner's permit practice test with road signs, quizzes and flashcards from the NC Driver Handbook.",
   "id": "./",
   "start_url": "./",
   "scope": "./",

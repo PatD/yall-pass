@@ -22,6 +22,7 @@ Read this file and the [README](../README.md) when resuming. The current source 
 - Quizzes show explanations and source links after answers, then a clear Next question button. Review timing is optional and defaults to Good. Progress includes streaks, XP, badges and topic mastery. Quiz accuracy excludes self rated flashcards.
 - Review scheduling in src/core.ts uses a one minute retry after a miss, a ten minute first Good step, then day based intervals. Correct early practice preserves the due date. A seven day interval counts as mastered.
 - The app is an installable PWA. public/manifest.webmanifest and public/icons/ handle install. public/sw.js is a template that scripts/build.mjs fills with every dist file and a content hash, so everything, including sign images, works offline and each deploy refreshes the cache. netlify.toml sets no-cache on sw.js and the manifest.
+- SEO: scripts/seo.mjs generates the home page head tags and fallback text (index.html has SEO_HEAD and SEO_FALLBACK markers), static pages for road signs, a permit test FAQ and each topic, robots.txt and sitemap.xml. The base URL comes from SITE_URL, then Netlify URL, then https://yallpass.netlify.app. FAQ answers are hand-written from NCDMV pages, so update them when the law changes. tests/seo.test.mjs checks them.
 - Local progress uses localStorage key carolina-drive-lab-v1. Settings supports JSON export, import and confirmed reset. Existing IDs and this key preserve learners' schedules. Storage is specific to browser and site origin.
 - The dashboard hero is an animated road scene built from CSS and inline SVG (no photo). src/fx.ts provides decorative celebration effects: confetti on a canvas, floating XP, milestone toasts for badges, level ups and the daily goal, and count-ups on results. Every effect respects prefers-reduced-motion. Page entrance animations only run on navigation (render(true) adds the enter class to main), never on in-page updates.
 
@@ -33,7 +34,7 @@ Read this file and the [README](../README.md) when resuming. The current source 
 - src/flashcards.ts contains sign deck selection and flashcard grading. Flashcards reuse sign name question IDs.
 - src/bank.ts contains base questions, sign names, meanings, visual descriptions and categories. src/variants.ts contains alternate wording for base questions. src/scenarios.ts contains scenario questions and related card IDs. src/coverage.ts adds targeted topics.
 - src/references.ts supplies extra official links for selected questions. scripts/content-audit.mjs generates the ledger from the built bank using npm run audit:content.
-- scripts/build.mjs strips TypeScript types with Node and copies public assets. It does not type check. scripts/serve.mjs serves dist locally. Tests live in tests.
+- scripts/build.mjs strips TypeScript types with Node, copies public assets and writes the SEO pages. It does not type check. scripts/serve.mjs serves dist locally. Tests live in tests.
 
 ## Content and language decisions
 

@@ -75,7 +75,7 @@ function navMarkup() {
 function shell(content:string, enter=false) {
   const m=metrics();
   const label = nav.find(n => n.page===page)?.label ?? (page==='flashcards'?'Sign flashcards':page==='quiz'?'Study session':'Session results');
-  return '<div class="layout"><aside class="sidebar"><div class="brand"><div class="brand-mark">'+icon('wheel',30)+'</div><div><strong>Y&#39;all Pass</strong><span>NC PERMIT PREP</span></div></div>'+
+  return '<div class="layout"><aside class="sidebar"><div class="brand"><div class="brand-mark">'+icon('wheel',30)+'</div><div><strong>Y&#39;all Pass</strong><span>NC Learners Permit Test Practice</span></div></div>'+
     '<div class="nav-label">STUDY GARAGE</div><nav class="side-nav" aria-label="Main navigation">'+navMarkup()+'</nav>'+
     '<div class="side-bottom"><div class="goal-card"><div class="goal-head"><span class="goal-icon">'+icon('target',20)+'</span><strong>Daily goal</strong></div>'+
     '<div class="goal-count"><b>'+Math.min(m.today,10)+'</b> / 10 answers</div><div class="track"><i style="width:'+Math.min(100,m.today*10)+'%"></i></div><p>'+(m.today>=10?'Goal complete. Nice work!':'Build a daily study habit.')+'</p></div>'+
@@ -83,7 +83,7 @@ function shell(content:string, enter=false) {
     '<div class="workspace"><header class="topbar"><div class="crumb"><span class="mobile-mark">'+icon('wheel',24)+'</span><span class="mobile-app-name">Y&#39;all Pass</span><span class="crumb-parent">Study garage</span><span class="crumb-slash">/</span><strong>'+label+'</strong></div>'+
     '<div class="saved">'+icon('save',15)+'<span>'+(storageAvailable?'Saved on this device':'Storage unavailable')+'</span></div></header>'+
     '<main id="main" class="main'+(enter?' enter':'')+'">'+(notice?'<div class="notice" role="status">'+notice+' <button data-action="dismiss" aria-label="Dismiss notice">×</button></div>':'')+content+'</main>'+
-    '<footer class="site-footer"><p>Y&#39;all Pass is an independent study tool. It is not affiliated with, endorsed by, or associated with the North Carolina Division of Motor Vehicles (NCDMV) or NCDOT.</p></footer></div>'+
+    '<footer class="site-footer"><p class="footer-links">Study guides: <a href="/nc-road-signs/">NC road signs</a> · <a href="/nc-permit-test-faq/">Permit test FAQ</a></p><p>Y&#39;all Pass is an independent study tool. It is not affiliated with, endorsed by, or associated with the North Carolina Division of Motor Vehicles (NCDMV) or NCDOT.</p></footer></div>'+
     '<nav class="bottom-nav" aria-label="Mobile navigation">'+navMarkup()+'</nav></div>';
 }
 function heading(kicker:string, title:string, desc:string) {
