@@ -146,9 +146,9 @@ function playPage() {
   const modes = [
     ['flashcards','sign','pink','Sign flashcards','Recall a sign’s name and meaning, reveal the answer, and rate your recall.'],
     ['daily','wheel','lavender','Daily drive','A focused 10-question round that prioritizes due reviews and introduces new material.'],
-    ['signs','sign','peach','Sign sprint','Name NC traffic signs and practice their meanings in a 10-question round.'],
-    ['exam','trophy','mint','Practice exam','A mixed 35-question run with 25 knowledge questions and 10 signs. Review results at the end.'],
-    ['free','refresh','blue','Joyride','Extra practice across all topics, including questions that are not due yet.'],
+    ['signs','sign','clay','Sign sprint','Name NC traffic signs and practice their meanings in a 10-question round.'],
+    ['exam','trophy','pine','Practice exam','A mixed 35-question run with 25 knowledge questions and 10 signs. Review results at the end.'],
+    ['free','refresh','sky','Joyride','Extra practice across all topics, including questions that are not due yet.'],
     ['details','target','yellow','Sign details','Optional practice identifying sign colors and shapes.']
   ];
   return heading('ARCADE MODES','Quick play','Choose a session and put your knowledge to work.')+

@@ -310,10 +310,10 @@ for (const [sign,page,shape,color,description] of signFeatures) {
 export const BANK = [...base,...SCENARIOS,...COVERAGE];
 export const STUDY_BANK = BANK.filter(q=>q.signSkill!=='shape' && q.signSkill!=='color');
 export const CATEGORIES: Record<Category, {name:string; description:string; color:string; icon:string}> = {
-  signs: { name:'Traffic signs', description:'Names & meanings', color:'peach', icon:'sign' },
+  signs: { name:'Traffic signs', description:'Names & meanings', color:'clay', icon:'sign' },
   signals: { name:'Signals & markings', description:'Lights and road lines', color:'lavender', icon:'signal' },
-  rules: { name:'Rules of the road', description:'Turns, lanes & right of way', color:'blue', icon:'road' },
-  safety: { name:'Safe driving', description:'Hazards, weather & impairment', color:'mint', icon:'shield' },
+  rules: { name:'Rules of the road', description:'Turns, lanes & right of way', color:'sky', icon:'road' },
+  safety: { name:'Safe driving', description:'Hazards, weather & impairment', color:'pine', icon:'shield' },
   sharing: { name:'Sharing the road', description:'People, bikes & large vehicles', color:'yellow', icon:'bike' },
   license: { name:'Permit basics', description:'Teen licensing & requirements', color:'pink', icon:'card' }
 };
