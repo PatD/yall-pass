@@ -90,7 +90,7 @@ export function homeFallback({ STUDY_BANK, CATEGORIES }) {
 function layout({ title, description, path, body, data = '' }) {
   return '<!doctype html>\n<html lang="en">\n<head>\n<meta charset="UTF-8">\n' +
     '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n' +
-    '<meta name="theme-color" content="#f5f6fa">\n' + headTags({ title, description, path }) + '\n' +
+    '<meta name="theme-color" content="#fff8f0">\n' + headTags({ title, description, path }) + '\n' +
     '<link rel="icon" href="/favicon.svg" type="image/svg+xml">\n<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">\n' +
     '<link rel="stylesheet" href="/styles.css">\n' + data + '\n</head>\n<body class="static-body">\n' +
     '<header class="static-header"><a class="static-brand" href="/"><img src="/favicon.svg" alt="" width="34" height="34"><span>Y&#39;all Pass</span></a>' +
