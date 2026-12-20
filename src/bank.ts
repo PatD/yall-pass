@@ -120,7 +120,7 @@ for (const [category, list] of Object.entries(rows)) {
     variants:VARIANTS[category as Category]?.[i]?.split('|'), answer, choices: [answer,a,b,c], explanation
   }));
 }
-type SignRow = [string, number, string, string];
+type SignRow = [string, number, string, string, string[]?];
 const signs: SignRow[] = [
   ['stop',86,'Stop completely before proceeding when clear','A red octagon requires a full stop.'],
   ['yield',86,'Slow down and yield; stop if needed','The inverted triangle tells you to yield right of way.'],
@@ -153,10 +153,32 @@ const signs: SignRow[] = [
   ['school-crossing',87,'A school crossing is ahead','Watch for children at the school crossing.'],
   ['divided-ends',87,'The divided highway ends ahead','The median ends ahead. Expect two-way traffic with no divider, and keep right.'],
   ['keep-right',86,'Keep to the right of the obstruction','Pass to the right of the obstruction shown.'],
-  ['no-stop-tracks',86,'Do not stop on railroad tracks','Keep the tracks clear and cross only when there is room on the other side.']
+  ['no-stop-tracks',86,'Do not stop on railroad tracks','Keep the tracks clear and cross only when there is room on the other side.'],
+  // Added December 2026 from the handbook sign charts. These rows list their own wrong
+  // answers so a similar sign's meaning is never offered as a wrong choice.
+  ['no-bikes',86,'Bicycles are not allowed on this road','The red circle and slash over a bicycle prohibit bicycles.',['Bicycle crossing may be ahead','Bicycles must use the full lane','Bicycles must ride on the shoulder']],
+  ['left-only',86,'This lane is for left turns only','A lane marked with a left arrow and ONLY must turn left.',['Left turns are prohibited','Go straight or turn left from this lane','A sharp left curve is ahead']],
+  ['thru-left',86,'Go straight or turn left from this lane','The combined arrow allows either movement from the lane.',['This lane is for left turns only','Left turns are prohibited','A curve to the left is ahead']],
+  ['left-lane-left',86,'Traffic in the left lane must turn left','Move out of the left lane before the intersection if you are not turning left.',['Keep left except to pass','Left turns are prohibited','Slower traffic must use the left lane']],
+  ['keep-left',86,'Keep to the left of the obstruction','Pass to the left of the island or obstruction shown.',['Keep to the right of the obstruction','The divided highway ends ahead','A lane ends ahead']],
+  ['no-turns',86,'No turns are allowed; go straight','Neither left nor right turns are permitted here.',['Only right turns are allowed','Only U-turns are prohibited','Turn left or right; do not go straight']],
+  ['double-left',86,'Two lanes may turn left; the left lane must turn left','The left lane is for left turns only. The next lane may turn left or go straight.',['Left turns are prohibited from both lanes','Both lanes must go straight','Only U-turns are allowed from the left lane']],
+  ['keep-off-median',86,'Do not drive or park on the median','Stay off the median that separates traffic.',['Use the median as a turn lane','Pass on either side of the median','The median ends ahead']],
+  ['pass-with-care',86,'Passing is allowed when it is safe','Passing with care is permitted. You must still see that the road ahead is clear.',['Do not pass','Pass only on the right','Slow vehicles must pull over']],
+  ['slower-right',86,'Drive in the right lane if you are slower than other traffic','On a multilane highway, slower traffic drives in the right lane except to pass, turn left or avoid an obstruction.',['Slower traffic should use the left lane','Keep to the right of the obstruction','The right lane ends ahead']],
+  ['emergency-parking',86,'Park here only in an emergency','The space is for emergency stops only.',['Parking is allowed for any reason','Parking is reserved for drivers with a disability placard','Do not stop here even in an emergency']],
+  ['reserved-parking',83,'Parking is reserved for vehicles with a handicap plate or placard','The space is reserved for people who qualify for and display a handicap license plate or dashboard placard.',['Parking for emergency vehicles only','Free parking for one hour','Parking for carpools only']],
+  ['bus-stop',86,'Do not park here; it is a bus stop','Keep the bus stop clear so buses can reach the curb.',['Buses may not stop here','Park here to wait for a bus','A school bus stop is ahead']],
+  ['cattle',87,'Cattle may be crossing or on the road ahead','Slow down and watch for livestock near or on the road.',['Deer crossing may be ahead','Farm machinery may be on the road ahead','A rest area is ahead']],
+  ['low-clearance',87,'Low clearance ahead; vehicles taller than shown cannot fit','An overpass or other structure ahead has only the clearance shown.',['The road narrows to the width shown','The speed limit ahead is 12 mph','Trucks must keep that distance apart']],
+  ['farm',87,'Farm machinery may be on the road ahead','Slow-moving farm equipment may be wide and may turn left. Be patient and pass only when it is legal and safe.',['Cattle may be crossing or on the road ahead','Farm vehicles may not use this road','A tractor dealership is ahead']],
+  ['hill',87,'A steep hill is ahead','Slow down, and shift to a lower gear before going downhill.',['Trucks must exit ahead','Falling rocks ahead','Road may be slippery when wet']],
+  ['soft-shoulder',87,'The shoulder is soft; stay on the pavement','The road edge may not support your vehicle.',['The shoulder may be used as a travel lane','A lane ends ahead','The road surface is rough ahead']],
+  ['road-closed',87,'The road is closed 1,500 feet ahead','Orange signs mark construction and maintenance work zones. Stay alert and be ready to follow a detour.',['The speed limit drops to 15 mph ahead','A school zone starts in 1,500 feet','A rest area is 1,500 feet ahead']]
 ];
-signs.forEach(([sign,page,answer,explanation],i) => {
-  const alternatives = [1,5,11].map(offset => signs[(i+offset)%signs.length][2]);
+const ORIGINAL_SIGNS = 32;
+signs.forEach(([sign,page,answer,explanation,wrong],i) => {
+  const alternatives = wrong ?? [1,5,11].map(offset => signs[(i+offset)%ORIGINAL_SIGNS][2]);
   base.push({ id:'sign-'+sign, category:'signs', page, sign, signSkill:'meaning', prompt:'What does this traffic sign mean?',
     variants:['What information does this sign give the driver?','How should a driver interpret this sign?'], answer, choices:[answer,...alternatives], explanation });
 });
@@ -171,9 +193,17 @@ const signNames: [string,string][] = [
   ['cross-road','Cross road'],['winding','Winding road'],['stop-ahead','Stop ahead'],
   ['yield-ahead','Yield ahead'],['school','School'],['rail-ahead','Railroad crossing ahead'],
   ['school-crossing','School crossing'],['divided-ends','Divided highway ends'],
-  ['keep-right','Keep right'],['no-stop-tracks','Do not stop on tracks']
+  ['keep-right','Keep right'],['no-stop-tracks','Do not stop on tracks'],
+  ['no-bikes','No bicycles'],['left-only','Left turn only'],['thru-left','Thru & left'],
+  ['left-lane-left','Left lane must turn left'],['keep-left','Keep left'],['no-turns','No turns'],
+  ['double-left','Double left turns'],['keep-off-median','Keep off median'],['pass-with-care','Pass with care'],
+  ['slower-right','Slower traffic keep right'],['emergency-parking','Emergency parking only'],
+  ['reserved-parking','Reserved parking'],['bus-stop','No parking bus stop'],
+  ['cattle','Cattle crossing'],['low-clearance','Low clearance'],['farm','Farm machinery'],
+  ['hill','Hill'],['soft-shoulder','Soft shoulder'],['road-closed','Road closed ahead']
 ];
-const regulatoryNames = new Set(['stop','yield','speed','enter','no-left','one-way','no-right','no-u','no-pass','crossbuck','keep-right','no-stop-tracks']);
+const regulatoryNames = new Set(['stop','yield','speed','enter','no-left','one-way','no-right','no-u','no-pass','crossbuck','keep-right','no-stop-tracks',
+  'no-bikes','left-only','thru-left','left-lane-left','keep-left','no-turns','double-left','keep-off-median','pass-with-care','slower-right','emergency-parking','reserved-parking','bus-stop']);
 const closeNames: Record<string,string[]> = {
   school:['School crossing','Cross road','Bike crossing'],
   'school-crossing':['School','Bike crossing','Cross road'],
@@ -182,7 +212,15 @@ const closeNames: Record<string,string[]> = {
   divided:['Divided highway ends','Two-way traffic','Merging traffic'],
   'divided-ends':['Divided highway','Two-way traffic','Lane drop'],
   'rail-ahead':['Railroad crossing (crossbuck)','Stop ahead','Yield ahead'],
-  crossbuck:['Railroad crossing ahead','Do not stop on tracks','Do not pass']
+  crossbuck:['Railroad crossing ahead','Do not stop on tracks','Do not pass'],
+  'keep-left':['Keep right','Keep off median','Left turn only'],
+  'keep-right':['Keep left','Keep off median','One way'],
+  'no-turns':['No left turn','No right turn','No U-turn'],
+  'left-only':['Thru & left','Double left turns','No left turn'],
+  'thru-left':['Left turn only','Double left turns','Keep left'],
+  'double-left':['Left turn only','Thru & left','Left lane must turn left'],
+  cattle:['Deer crossing','Farm machinery','Bike crossing'],
+  farm:['Cattle crossing','Slippery when wet','Hill']
 };
 signNames.forEach(([sign,name])=>{
   const original=signs.find(s=>s[0]===sign)!;
@@ -228,7 +266,26 @@ export const SIGN_DESCRIPTIONS: Record<string,string> = {
   'school-crossing':'A yellow five-sided sign with two walking figures above crossing lines',
   'divided-ends':'A yellow diamond with opposing arrows and a divider ending between them',
   'keep-right':'A white rectangle with a black arrow passing to the right of an obstruction',
-  'no-stop-tracks':'A white rectangle with black DO NOT STOP ON TRACKS lettering'
+  'no-stop-tracks':'A white rectangle with black DO NOT STOP ON TRACKS lettering',
+  'no-bikes':'A black bicycle crossed out by a red circle and slash',
+  'left-only':'A white rectangle with a black left-turn arrow and ONLY lettering',
+  'thru-left':'A white rectangle with one black arrow that points straight and branches left',
+  'left-lane-left':'A white rectangle with black LEFT LANE MUST TURN LEFT lettering',
+  'keep-left':'A white rectangle with a black arrow passing to the left of an obstruction',
+  'no-turns':'A white rectangle with black NO TURNS lettering',
+  'double-left':'A white rectangle with a left-turn arrow marked ONLY beside a straight-and-left arrow',
+  'keep-off-median':'A white rectangle with black KEEP OFF MEDIAN lettering',
+  'pass-with-care':'A white rectangle with black PASS WITH CARE lettering',
+  'slower-right':'A white rectangle with black SLOWER TRAFFIC KEEP RIGHT lettering',
+  'emergency-parking':'A white rectangle with black EMERGENCY PARKING ONLY lettering',
+  'reserved-parking':'A white sign with green RESERVED PARKING lettering, a blue wheelchair symbol and a green two-way arrow',
+  'bus-stop':'A white sign with red NO PARKING and BUS STOP lettering and a red arrow',
+  'cattle':'A yellow diamond with a black cow silhouette',
+  'low-clearance':'A yellow diamond with 12 feet 6 inches shown between arrows pointing up and down',
+  'farm':'A yellow diamond with a black farm tractor and driver',
+  'hill':'A yellow diamond with a black truck on a steep downhill slope',
+  'soft-shoulder':'A yellow diamond with black SOFT SHOULDER lettering',
+  'road-closed':'An orange diamond with black ROAD CLOSED 1500 FT lettering'
 };
 // Reinforce the color and shape cues required by the NCDMV sign test after each answer.
 for (const q of base) {

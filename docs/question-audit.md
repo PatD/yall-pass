@@ -552,6 +552,329 @@ Sign image — [`no-stop-tracks`](../public/signs/no-stop-tracks.png) · meaning
 
 [Handbook p. 86](https://www.ncdot.gov/dmv/license-id/driver-licenses/new-drivers/Documents/nc-driver-handbook.pdf#page=88)
 
+### sign-no-bikes
+
+Sign image — [`no-bikes`](../public/signs/no-bikes.png) · meaning
+
+**Prompt** What does this traffic sign mean?
+
+- What information does this sign give the driver?
+- How should a driver interpret this sign?
+
+**Answer** Bicycles are not allowed on this road
+
+**Other choices** Bicycle crossing may be ahead · Bicycles must use the full lane · Bicycles must ride on the shoulder
+
+**Feedback** The red circle and slash over a bicycle prohibit bicycles. A black bicycle crossed out by a red circle and slash.
+
+[Handbook p. 86](https://www.ncdot.gov/dmv/license-id/driver-licenses/new-drivers/Documents/nc-driver-handbook.pdf#page=88)
+
+### sign-left-only
+
+Sign image — [`left-only`](../public/signs/left-only.png) · meaning
+
+**Prompt** What does this traffic sign mean?
+
+- What information does this sign give the driver?
+- How should a driver interpret this sign?
+
+**Answer** This lane is for left turns only
+
+**Other choices** Left turns are prohibited · Go straight or turn left from this lane · A sharp left curve is ahead
+
+**Feedback** A lane marked with a left arrow and ONLY must turn left. A white rectangle with a black left-turn arrow and ONLY lettering.
+
+[Handbook p. 86](https://www.ncdot.gov/dmv/license-id/driver-licenses/new-drivers/Documents/nc-driver-handbook.pdf#page=88)
+
+### sign-thru-left
+
+Sign image — [`thru-left`](../public/signs/thru-left.png) · meaning
+
+**Prompt** What does this traffic sign mean?
+
+- What information does this sign give the driver?
+- How should a driver interpret this sign?
+
+**Answer** Go straight or turn left from this lane
+
+**Other choices** This lane is for left turns only · Left turns are prohibited · A curve to the left is ahead
+
+**Feedback** The combined arrow allows either movement from the lane. A white rectangle with one black arrow that points straight and branches left.
+
+[Handbook p. 86](https://www.ncdot.gov/dmv/license-id/driver-licenses/new-drivers/Documents/nc-driver-handbook.pdf#page=88)
+
+### sign-left-lane-left
+
+Sign image — [`left-lane-left`](../public/signs/left-lane-left.png) · meaning
+
+**Prompt** What does this traffic sign mean?
+
+- What information does this sign give the driver?
+- How should a driver interpret this sign?
+
+**Answer** Traffic in the left lane must turn left
+
+**Other choices** Keep left except to pass · Left turns are prohibited · Slower traffic must use the left lane
+
+**Feedback** Move out of the left lane before the intersection if you are not turning left. A white rectangle with black LEFT LANE MUST TURN LEFT lettering.
+
+[Handbook p. 86](https://www.ncdot.gov/dmv/license-id/driver-licenses/new-drivers/Documents/nc-driver-handbook.pdf#page=88)
+
+### sign-keep-left
+
+Sign image — [`keep-left`](../public/signs/keep-left.png) · meaning
+
+**Prompt** What does this traffic sign mean?
+
+- What information does this sign give the driver?
+- How should a driver interpret this sign?
+
+**Answer** Keep to the left of the obstruction
+
+**Other choices** Keep to the right of the obstruction · The divided highway ends ahead · A lane ends ahead
+
+**Feedback** Pass to the left of the island or obstruction shown. A white rectangle with a black arrow passing to the left of an obstruction.
+
+[Handbook p. 86](https://www.ncdot.gov/dmv/license-id/driver-licenses/new-drivers/Documents/nc-driver-handbook.pdf#page=88)
+
+### sign-no-turns
+
+Sign image — [`no-turns`](../public/signs/no-turns.png) · meaning
+
+**Prompt** What does this traffic sign mean?
+
+- What information does this sign give the driver?
+- How should a driver interpret this sign?
+
+**Answer** No turns are allowed; go straight
+
+**Other choices** Only right turns are allowed · Only U-turns are prohibited · Turn left or right; do not go straight
+
+**Feedback** Neither left nor right turns are permitted here. A white rectangle with black NO TURNS lettering.
+
+[Handbook p. 86](https://www.ncdot.gov/dmv/license-id/driver-licenses/new-drivers/Documents/nc-driver-handbook.pdf#page=88)
+
+### sign-double-left
+
+Sign image — [`double-left`](../public/signs/double-left.png) · meaning
+
+**Prompt** What does this traffic sign mean?
+
+- What information does this sign give the driver?
+- How should a driver interpret this sign?
+
+**Answer** Two lanes may turn left; the left lane must turn left
+
+**Other choices** Left turns are prohibited from both lanes · Both lanes must go straight · Only U-turns are allowed from the left lane
+
+**Feedback** The left lane is for left turns only. The next lane may turn left or go straight. A white rectangle with a left-turn arrow marked ONLY beside a straight-and-left arrow.
+
+[Handbook p. 86](https://www.ncdot.gov/dmv/license-id/driver-licenses/new-drivers/Documents/nc-driver-handbook.pdf#page=88)
+
+### sign-keep-off-median
+
+Sign image — [`keep-off-median`](../public/signs/keep-off-median.png) · meaning
+
+**Prompt** What does this traffic sign mean?
+
+- What information does this sign give the driver?
+- How should a driver interpret this sign?
+
+**Answer** Do not drive or park on the median
+
+**Other choices** Use the median as a turn lane · Pass on either side of the median · The median ends ahead
+
+**Feedback** Stay off the median that separates traffic. A white rectangle with black KEEP OFF MEDIAN lettering.
+
+[Handbook p. 86](https://www.ncdot.gov/dmv/license-id/driver-licenses/new-drivers/Documents/nc-driver-handbook.pdf#page=88)
+
+### sign-pass-with-care
+
+Sign image — [`pass-with-care`](../public/signs/pass-with-care.png) · meaning
+
+**Prompt** What does this traffic sign mean?
+
+- What information does this sign give the driver?
+- How should a driver interpret this sign?
+
+**Answer** Passing is allowed when it is safe
+
+**Other choices** Do not pass · Pass only on the right · Slow vehicles must pull over
+
+**Feedback** Passing with care is permitted. You must still see that the road ahead is clear. A white rectangle with black PASS WITH CARE lettering.
+
+[Handbook p. 86](https://www.ncdot.gov/dmv/license-id/driver-licenses/new-drivers/Documents/nc-driver-handbook.pdf#page=88)
+
+### sign-slower-right
+
+Sign image — [`slower-right`](../public/signs/slower-right.png) · meaning
+
+**Prompt** What does this traffic sign mean?
+
+- What information does this sign give the driver?
+- How should a driver interpret this sign?
+
+**Answer** Drive in the right lane if you are slower than other traffic
+
+**Other choices** Slower traffic should use the left lane · Keep to the right of the obstruction · The right lane ends ahead
+
+**Feedback** On a multilane highway, slower traffic drives in the right lane except to pass, turn left or avoid an obstruction. A white rectangle with black SLOWER TRAFFIC KEEP RIGHT lettering.
+
+[Handbook p. 86](https://www.ncdot.gov/dmv/license-id/driver-licenses/new-drivers/Documents/nc-driver-handbook.pdf#page=88)
+
+### sign-emergency-parking
+
+Sign image — [`emergency-parking`](../public/signs/emergency-parking.png) · meaning
+
+**Prompt** What does this traffic sign mean?
+
+- What information does this sign give the driver?
+- How should a driver interpret this sign?
+
+**Answer** Park here only in an emergency
+
+**Other choices** Parking is allowed for any reason · Parking is reserved for drivers with a disability placard · Do not stop here even in an emergency
+
+**Feedback** The space is for emergency stops only. A white rectangle with black EMERGENCY PARKING ONLY lettering.
+
+[Handbook p. 86](https://www.ncdot.gov/dmv/license-id/driver-licenses/new-drivers/Documents/nc-driver-handbook.pdf#page=88)
+
+### sign-reserved-parking
+
+Sign image — [`reserved-parking`](../public/signs/reserved-parking.png) · meaning
+
+**Prompt** What does this traffic sign mean?
+
+- What information does this sign give the driver?
+- How should a driver interpret this sign?
+
+**Answer** Parking is reserved for vehicles with a handicap plate or placard
+
+**Other choices** Parking for emergency vehicles only · Free parking for one hour · Parking for carpools only
+
+**Feedback** The space is reserved for people who qualify for and display a handicap license plate or dashboard placard. A white sign with green RESERVED PARKING lettering, a blue wheelchair symbol and a green two-way arrow.
+
+[Handbook p. 83](https://www.ncdot.gov/dmv/license-id/driver-licenses/new-drivers/Documents/nc-driver-handbook.pdf#page=85)
+
+### sign-bus-stop
+
+Sign image — [`bus-stop`](../public/signs/bus-stop.png) · meaning
+
+**Prompt** What does this traffic sign mean?
+
+- What information does this sign give the driver?
+- How should a driver interpret this sign?
+
+**Answer** Do not park here; it is a bus stop
+
+**Other choices** Buses may not stop here · Park here to wait for a bus · A school bus stop is ahead
+
+**Feedback** Keep the bus stop clear so buses can reach the curb. A white sign with red NO PARKING and BUS STOP lettering and a red arrow.
+
+[Handbook p. 86](https://www.ncdot.gov/dmv/license-id/driver-licenses/new-drivers/Documents/nc-driver-handbook.pdf#page=88)
+
+### sign-cattle
+
+Sign image — [`cattle`](../public/signs/cattle.png) · meaning
+
+**Prompt** What does this traffic sign mean?
+
+- What information does this sign give the driver?
+- How should a driver interpret this sign?
+
+**Answer** Cattle may be crossing or on the road ahead
+
+**Other choices** Deer crossing may be ahead · Farm machinery may be on the road ahead · A rest area is ahead
+
+**Feedback** Slow down and watch for livestock near or on the road. A yellow diamond with a black cow silhouette.
+
+[Handbook p. 87](https://www.ncdot.gov/dmv/license-id/driver-licenses/new-drivers/Documents/nc-driver-handbook.pdf#page=89)
+
+### sign-low-clearance
+
+Sign image — [`low-clearance`](../public/signs/low-clearance.png) · meaning
+
+**Prompt** What does this traffic sign mean?
+
+- What information does this sign give the driver?
+- How should a driver interpret this sign?
+
+**Answer** Low clearance ahead; vehicles taller than shown cannot fit
+
+**Other choices** The road narrows to the width shown · The speed limit ahead is 12 mph · Trucks must keep that distance apart
+
+**Feedback** An overpass or other structure ahead has only the clearance shown. A yellow diamond with 12 feet 6 inches shown between arrows pointing up and down.
+
+[Handbook p. 87](https://www.ncdot.gov/dmv/license-id/driver-licenses/new-drivers/Documents/nc-driver-handbook.pdf#page=89)
+
+### sign-farm
+
+Sign image — [`farm`](../public/signs/farm.png) · meaning
+
+**Prompt** What does this traffic sign mean?
+
+- What information does this sign give the driver?
+- How should a driver interpret this sign?
+
+**Answer** Farm machinery may be on the road ahead
+
+**Other choices** Cattle may be crossing or on the road ahead · Farm vehicles may not use this road · A tractor dealership is ahead
+
+**Feedback** Slow-moving farm equipment may be wide and may turn left. Be patient and pass only when it is legal and safe. A yellow diamond with a black farm tractor and driver.
+
+[Handbook p. 87](https://www.ncdot.gov/dmv/license-id/driver-licenses/new-drivers/Documents/nc-driver-handbook.pdf#page=89)
+
+### sign-hill
+
+Sign image — [`hill`](../public/signs/hill.png) · meaning
+
+**Prompt** What does this traffic sign mean?
+
+- What information does this sign give the driver?
+- How should a driver interpret this sign?
+
+**Answer** A steep hill is ahead
+
+**Other choices** Trucks must exit ahead · Falling rocks ahead · Road may be slippery when wet
+
+**Feedback** Slow down, and shift to a lower gear before going downhill. A yellow diamond with a black truck on a steep downhill slope.
+
+[Handbook p. 87](https://www.ncdot.gov/dmv/license-id/driver-licenses/new-drivers/Documents/nc-driver-handbook.pdf#page=89)
+
+### sign-soft-shoulder
+
+Sign image — [`soft-shoulder`](../public/signs/soft-shoulder.png) · meaning
+
+**Prompt** What does this traffic sign mean?
+
+- What information does this sign give the driver?
+- How should a driver interpret this sign?
+
+**Answer** The shoulder is soft; stay on the pavement
+
+**Other choices** The shoulder may be used as a travel lane · A lane ends ahead · The road surface is rough ahead
+
+**Feedback** The road edge may not support your vehicle. A yellow diamond with black SOFT SHOULDER lettering.
+
+[Handbook p. 87](https://www.ncdot.gov/dmv/license-id/driver-licenses/new-drivers/Documents/nc-driver-handbook.pdf#page=89)
+
+### sign-road-closed
+
+Sign image — [`road-closed`](../public/signs/road-closed.png) · meaning
+
+**Prompt** What does this traffic sign mean?
+
+- What information does this sign give the driver?
+- How should a driver interpret this sign?
+
+**Answer** The road is closed 1,500 feet ahead
+
+**Other choices** The speed limit drops to 15 mph ahead · A school zone starts in 1,500 feet · A rest area is 1,500 feet ahead
+
+**Feedback** Orange signs mark construction and maintenance work zones. Stay alert and be ready to follow a detour. An orange diamond with black ROAD CLOSED 1500 FT lettering.
+
+[Handbook p. 87](https://www.ncdot.gov/dmv/license-id/driver-licenses/new-drivers/Documents/nc-driver-handbook.pdf#page=89)
+
 ### sign-name-stop
 
 Sign image — [`stop`](../public/signs/stop.png) · name
@@ -648,7 +971,7 @@ Sign image — [`one-way`](../public/signs/one-way.png) · name
 
 **Answer** One way
 
-**Other choices** No U-turn · Railroad crossing (crossbuck) · Stop
+**Other choices** No U-turn · Railroad crossing (crossbuck) · No bicycles
 
 **Feedback** One way — A one-way sign shows the permitted direction of traffic. A white rectangle with black ONE WAY lettering and a right arrow.
 
@@ -665,7 +988,7 @@ Sign image — [`no-right`](../public/signs/no-right.png) · name
 
 **Answer** No right turn
 
-**Other choices** Do not pass · Keep right · Yield
+**Other choices** Do not pass · Keep right · Left turn only
 
 **Feedback** No right turn — The crossed-out right-turn arrow prohibits a right turn. A black right arrow crossed out by a red circle and slash.
 
@@ -682,7 +1005,7 @@ Sign image — [`no-u`](../public/signs/no-u.png) · name
 
 **Answer** No U-turn
 
-**Other choices** Railroad crossing (crossbuck) · Do not stop on tracks · Speed limit
+**Other choices** Railroad crossing (crossbuck) · Do not stop on tracks · Thru & left
 
 **Feedback** No U-turn — The crossed-out U-turn arrow prohibits a U-turn. A black U-shaped arrow crossed out by a red circle and slash.
 
@@ -699,7 +1022,7 @@ Sign image — [`no-pass`](../public/signs/no-pass.png) · name
 
 **Answer** Do not pass
 
-**Other choices** Keep right · Stop · Do not enter
+**Other choices** Keep right · No bicycles · Left lane must turn left
 
 **Feedback** Do not pass — The rectangular DO NOT PASS sign marks a no-passing restriction. NC law provides a conditional exception for bicycles and mopeds. A white rectangle with black DO NOT PASS lettering.
 
@@ -954,7 +1277,7 @@ Sign image — [`winding`](../public/signs/winding.png) · name
 
 **Answer** Winding road
 
-**Other choices** Yield ahead · Railroad crossing ahead · Signal ahead
+**Other choices** Yield ahead · Railroad crossing ahead · Cattle crossing
 
 **Feedback** Winding road — The winding arrow warns of a series of curves. A yellow diamond with a winding black arrow.
 
@@ -971,7 +1294,7 @@ Sign image — [`stop-ahead`](../public/signs/stop-ahead.png) · name
 
 **Answer** Stop ahead
 
-**Other choices** School · School crossing · Merging traffic
+**Other choices** School · School crossing · Low clearance
 
 **Feedback** Stop ahead — Prepare to stop at the upcoming stop sign. A yellow diamond with an upward arrow over a red octagon.
 
@@ -988,7 +1311,7 @@ Sign image — [`yield-ahead`](../public/signs/yield-ahead.png) · name
 
 **Answer** Yield ahead
 
-**Other choices** Railroad crossing ahead · Divided highway ends · Lane drop
+**Other choices** Railroad crossing ahead · Divided highway ends · Farm machinery
 
 **Feedback** Yield ahead — Prepare to yield at the upcoming sign. A yellow diamond with YIELD AHEAD lettering.
 
@@ -1073,7 +1396,7 @@ Sign image — [`keep-right`](../public/signs/keep-right.png) · name
 
 **Answer** Keep right
 
-**Other choices** Stop · Speed limit · One way
+**Other choices** Keep left · Keep off median · One way
 
 **Feedback** Keep right — Pass to the right of the obstruction shown. A white rectangle with a black arrow passing to the right of an obstruction.
 
@@ -1090,11 +1413,334 @@ Sign image — [`no-stop-tracks`](../public/signs/no-stop-tracks.png) · name
 
 **Answer** Do not stop on tracks
 
-**Other choices** Yield · Do not enter · No right turn
+**Other choices** Left turn only · Left lane must turn left · Double left turns
 
 **Feedback** Do not stop on tracks — Keep the tracks clear and cross only when there is room on the other side. A white rectangle with black DO NOT STOP ON TRACKS lettering.
 
 [Handbook p. 86](https://www.ncdot.gov/dmv/license-id/driver-licenses/new-drivers/Documents/nc-driver-handbook.pdf#page=88)
+
+### sign-name-no-bikes
+
+Sign image — [`no-bikes`](../public/signs/no-bikes.png) · name
+
+**Prompt** What is the name of this sign?
+
+- Which traffic sign is pictured?
+- Select the name of the sign shown.
+
+**Answer** No bicycles
+
+**Other choices** Thru & left · Keep left · Keep off median
+
+**Feedback** No bicycles — The red circle and slash over a bicycle prohibit bicycles. A black bicycle crossed out by a red circle and slash.
+
+[Handbook p. 86](https://www.ncdot.gov/dmv/license-id/driver-licenses/new-drivers/Documents/nc-driver-handbook.pdf#page=88)
+
+### sign-name-left-only
+
+Sign image — [`left-only`](../public/signs/left-only.png) · name
+
+**Prompt** What is the name of this sign?
+
+- Which traffic sign is pictured?
+- Select the name of the sign shown.
+
+**Answer** Left turn only
+
+**Other choices** Thru & left · Double left turns · No left turn
+
+**Feedback** Left turn only — A lane marked with a left arrow and ONLY must turn left. A white rectangle with a black left-turn arrow and ONLY lettering.
+
+[Handbook p. 86](https://www.ncdot.gov/dmv/license-id/driver-licenses/new-drivers/Documents/nc-driver-handbook.pdf#page=88)
+
+### sign-name-thru-left
+
+Sign image — [`thru-left`](../public/signs/thru-left.png) · name
+
+**Prompt** What is the name of this sign?
+
+- Which traffic sign is pictured?
+- Select the name of the sign shown.
+
+**Answer** Thru & left
+
+**Other choices** Left turn only · Double left turns · Keep left
+
+**Feedback** Thru & left — The combined arrow allows either movement from the lane. A white rectangle with one black arrow that points straight and branches left.
+
+[Handbook p. 86](https://www.ncdot.gov/dmv/license-id/driver-licenses/new-drivers/Documents/nc-driver-handbook.pdf#page=88)
+
+### sign-name-left-lane-left
+
+Sign image — [`left-lane-left`](../public/signs/left-lane-left.png) · name
+
+**Prompt** What is the name of this sign?
+
+- Which traffic sign is pictured?
+- Select the name of the sign shown.
+
+**Answer** Left lane must turn left
+
+**Other choices** No turns · Keep off median · Emergency parking only
+
+**Feedback** Left lane must turn left — Move out of the left lane before the intersection if you are not turning left. A white rectangle with black LEFT LANE MUST TURN LEFT lettering.
+
+[Handbook p. 86](https://www.ncdot.gov/dmv/license-id/driver-licenses/new-drivers/Documents/nc-driver-handbook.pdf#page=88)
+
+### sign-name-keep-left
+
+Sign image — [`keep-left`](../public/signs/keep-left.png) · name
+
+**Prompt** What is the name of this sign?
+
+- Which traffic sign is pictured?
+- Select the name of the sign shown.
+
+**Answer** Keep left
+
+**Other choices** Keep right · Keep off median · Left turn only
+
+**Feedback** Keep left — Pass to the left of the island or obstruction shown. A white rectangle with a black arrow passing to the left of an obstruction.
+
+[Handbook p. 86](https://www.ncdot.gov/dmv/license-id/driver-licenses/new-drivers/Documents/nc-driver-handbook.pdf#page=88)
+
+### sign-name-no-turns
+
+Sign image — [`no-turns`](../public/signs/no-turns.png) · name
+
+**Prompt** What is the name of this sign?
+
+- Which traffic sign is pictured?
+- Select the name of the sign shown.
+
+**Answer** No turns
+
+**Other choices** No left turn · No right turn · No U-turn
+
+**Feedback** No turns — Neither left nor right turns are permitted here. A white rectangle with black NO TURNS lettering.
+
+[Handbook p. 86](https://www.ncdot.gov/dmv/license-id/driver-licenses/new-drivers/Documents/nc-driver-handbook.pdf#page=88)
+
+### sign-name-double-left
+
+Sign image — [`double-left`](../public/signs/double-left.png) · name
+
+**Prompt** What is the name of this sign?
+
+- Which traffic sign is pictured?
+- Select the name of the sign shown.
+
+**Answer** Double left turns
+
+**Other choices** Left turn only · Thru & left · Left lane must turn left
+
+**Feedback** Double left turns — The left lane is for left turns only. The next lane may turn left or go straight. A white rectangle with a left-turn arrow marked ONLY beside a straight-and-left arrow.
+
+[Handbook p. 86](https://www.ncdot.gov/dmv/license-id/driver-licenses/new-drivers/Documents/nc-driver-handbook.pdf#page=88)
+
+### sign-name-keep-off-median
+
+Sign image — [`keep-off-median`](../public/signs/keep-off-median.png) · name
+
+**Prompt** What is the name of this sign?
+
+- Which traffic sign is pictured?
+- Select the name of the sign shown.
+
+**Answer** Keep off median
+
+**Other choices** Slower traffic keep right · Reserved parking · Yield
+
+**Feedback** Keep off median — Stay off the median that separates traffic. A white rectangle with black KEEP OFF MEDIAN lettering.
+
+[Handbook p. 86](https://www.ncdot.gov/dmv/license-id/driver-licenses/new-drivers/Documents/nc-driver-handbook.pdf#page=88)
+
+### sign-name-pass-with-care
+
+Sign image — [`pass-with-care`](../public/signs/pass-with-care.png) · name
+
+**Prompt** What is the name of this sign?
+
+- Which traffic sign is pictured?
+- Select the name of the sign shown.
+
+**Answer** Pass with care
+
+**Other choices** Emergency parking only · No parking bus stop · Speed limit
+
+**Feedback** Pass with care — Passing with care is permitted. You must still see that the road ahead is clear. A white rectangle with black PASS WITH CARE lettering.
+
+[Handbook p. 86](https://www.ncdot.gov/dmv/license-id/driver-licenses/new-drivers/Documents/nc-driver-handbook.pdf#page=88)
+
+### sign-name-slower-right
+
+Sign image — [`slower-right`](../public/signs/slower-right.png) · name
+
+**Prompt** What is the name of this sign?
+
+- Which traffic sign is pictured?
+- Select the name of the sign shown.
+
+**Answer** Slower traffic keep right
+
+**Other choices** Reserved parking · Stop · Do not enter
+
+**Feedback** Slower traffic keep right — On a multilane highway, slower traffic drives in the right lane except to pass, turn left or avoid an obstruction. A white rectangle with black SLOWER TRAFFIC KEEP RIGHT lettering.
+
+[Handbook p. 86](https://www.ncdot.gov/dmv/license-id/driver-licenses/new-drivers/Documents/nc-driver-handbook.pdf#page=88)
+
+### sign-name-emergency-parking
+
+Sign image — [`emergency-parking`](../public/signs/emergency-parking.png) · name
+
+**Prompt** What is the name of this sign?
+
+- Which traffic sign is pictured?
+- Select the name of the sign shown.
+
+**Answer** Emergency parking only
+
+**Other choices** No parking bus stop · Yield · No left turn
+
+**Feedback** Emergency parking only — The space is for emergency stops only. A white rectangle with black EMERGENCY PARKING ONLY lettering.
+
+[Handbook p. 86](https://www.ncdot.gov/dmv/license-id/driver-licenses/new-drivers/Documents/nc-driver-handbook.pdf#page=88)
+
+### sign-name-reserved-parking
+
+Sign image — [`reserved-parking`](../public/signs/reserved-parking.png) · name
+
+**Prompt** What is the name of this sign?
+
+- Which traffic sign is pictured?
+- Select the name of the sign shown.
+
+**Answer** Reserved parking
+
+**Other choices** Stop · Speed limit · One way
+
+**Feedback** Reserved parking — The space is reserved for people who qualify for and display a handicap license plate or dashboard placard. A white sign with green RESERVED PARKING lettering, a blue wheelchair symbol and a green two-way arrow.
+
+[Handbook p. 83](https://www.ncdot.gov/dmv/license-id/driver-licenses/new-drivers/Documents/nc-driver-handbook.pdf#page=85)
+
+### sign-name-bus-stop
+
+Sign image — [`bus-stop`](../public/signs/bus-stop.png) · name
+
+**Prompt** What is the name of this sign?
+
+- Which traffic sign is pictured?
+- Select the name of the sign shown.
+
+**Answer** No parking bus stop
+
+**Other choices** Yield · Do not enter · No right turn
+
+**Feedback** No parking bus stop — Keep the bus stop clear so buses can reach the curb. A white sign with red NO PARKING and BUS STOP lettering and a red arrow.
+
+[Handbook p. 86](https://www.ncdot.gov/dmv/license-id/driver-licenses/new-drivers/Documents/nc-driver-handbook.pdf#page=88)
+
+### sign-name-cattle
+
+Sign image — [`cattle`](../public/signs/cattle.png) · name
+
+**Prompt** What is the name of this sign?
+
+- Which traffic sign is pictured?
+- Select the name of the sign shown.
+
+**Answer** Cattle crossing
+
+**Other choices** Deer crossing · Farm machinery · Bike crossing
+
+**Feedback** Cattle crossing — Slow down and watch for livestock near or on the road. A yellow diamond with a black cow silhouette.
+
+[Handbook p. 87](https://www.ncdot.gov/dmv/license-id/driver-licenses/new-drivers/Documents/nc-driver-handbook.pdf#page=89)
+
+### sign-name-low-clearance
+
+Sign image — [`low-clearance`](../public/signs/low-clearance.png) · name
+
+**Prompt** What is the name of this sign?
+
+- Which traffic sign is pictured?
+- Select the name of the sign shown.
+
+**Answer** Low clearance
+
+**Other choices** Hill · Road closed ahead · Lane drop
+
+**Feedback** Low clearance — An overpass or other structure ahead has only the clearance shown. A yellow diamond with 12 feet 6 inches shown between arrows pointing up and down.
+
+[Handbook p. 87](https://www.ncdot.gov/dmv/license-id/driver-licenses/new-drivers/Documents/nc-driver-handbook.pdf#page=89)
+
+### sign-name-farm
+
+Sign image — [`farm`](../public/signs/farm.png) · name
+
+**Prompt** What is the name of this sign?
+
+- Which traffic sign is pictured?
+- Select the name of the sign shown.
+
+**Answer** Farm machinery
+
+**Other choices** Cattle crossing · Slippery when wet · Hill
+
+**Feedback** Farm machinery — Slow-moving farm equipment may be wide and may turn left. Be patient and pass only when it is legal and safe. A yellow diamond with a black farm tractor and driver.
+
+[Handbook p. 87](https://www.ncdot.gov/dmv/license-id/driver-licenses/new-drivers/Documents/nc-driver-handbook.pdf#page=89)
+
+### sign-name-hill
+
+Sign image — [`hill`](../public/signs/hill.png) · name
+
+**Prompt** What is the name of this sign?
+
+- Which traffic sign is pictured?
+- Select the name of the sign shown.
+
+**Answer** Hill
+
+**Other choices** Road closed ahead · Merging traffic · Deer crossing
+
+**Feedback** Hill — Slow down, and shift to a lower gear before going downhill. A yellow diamond with a black truck on a steep downhill slope.
+
+[Handbook p. 87](https://www.ncdot.gov/dmv/license-id/driver-licenses/new-drivers/Documents/nc-driver-handbook.pdf#page=89)
+
+### sign-name-soft-shoulder
+
+Sign image — [`soft-shoulder`](../public/signs/soft-shoulder.png) · name
+
+**Prompt** What is the name of this sign?
+
+- Which traffic sign is pictured?
+- Select the name of the sign shown.
+
+**Answer** Soft shoulder
+
+**Other choices** Signal ahead · Lane drop · No passing zone
+
+**Feedback** Soft shoulder — The road edge may not support your vehicle. A yellow diamond with black SOFT SHOULDER lettering.
+
+[Handbook p. 87](https://www.ncdot.gov/dmv/license-id/driver-licenses/new-drivers/Documents/nc-driver-handbook.pdf#page=89)
+
+### sign-name-road-closed
+
+Sign image — [`road-closed`](../public/signs/road-closed.png) · name
+
+**Prompt** What is the name of this sign?
+
+- Which traffic sign is pictured?
+- Select the name of the sign shown.
+
+**Answer** Road closed ahead
+
+**Other choices** Merging traffic · Divided highway · Right turn
+
+**Feedback** Road closed ahead — Orange signs mark construction and maintenance work zones. Stay alert and be ready to follow a detour. An orange diamond with black ROAD CLOSED 1500 FT lettering.
+
+[Handbook p. 87](https://www.ncdot.gov/dmv/license-id/driver-licenses/new-drivers/Documents/nc-driver-handbook.pdf#page=89)
 
 ### sign-shape-stop
 

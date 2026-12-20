@@ -49,7 +49,7 @@ You can also upload the contents of `dist/` to a static hosting service after bu
 - **Topic practice** and **free practice** allow additional rounds. Correct early practice preserves the existing review date.
 - **Progress** includes XP, accuracy, activity, streaks, topic mastery, levels, and unlockable badges.
 
-The default bank contains 236 review cards with three wordings each. Related cards and repeated sign images are separated within a round where possible. Each card’s wording rotates on subsequent reviews while its schedule stays attached to the same ID.
+The default bank contains 274 review cards with three wordings each. Related cards and repeated sign images are separated within a round where possible. Each card’s wording rotates on subsequent reviews while its schedule stays attached to the same ID.
 
 After answering, select **Next question** to continue. Review timing is optional and defaults to Good. Choose Hard or Easy to adjust the next review interval.
 
