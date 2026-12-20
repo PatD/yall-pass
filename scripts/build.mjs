@@ -1,15 +1,30 @@
 import { readdir, readFile, writeFile, mkdir, rm, cp } from 'node:fs/promises';
+import { pathToFileURL } from 'node:url';
 import { stripTypeScriptTypes } from 'node:module';
 import { createHash } from 'node:crypto';
+import { HOME_TITLE, HOME_DESCRIPTION, headTags, homeStructuredData, homeFallback, staticPages, robotsTxt, sitemapXml } from './seo.mjs';
 await rm('dist', { recursive: true, force: true });
 await mkdir('dist', { recursive: true });
 await cp('public', 'dist', { recursive: true });
-await cp('index.html', 'dist/index.html');
 for (const file of await readdir('src')) {
   if (!file.endsWith('.ts')) continue;
   const source = await readFile('src/' + file, 'utf8');
   await writeFile('dist/' + file.replace(/\.ts$/, '.js'), stripTypeScriptTypes(source, { mode: 'strip' }));
 }
+// Search engine content: the home page's head tags and fallback text, static
+// study pages built from the question bank, robots.txt and the sitemap.
+const bank = await import(pathToFileURL('dist/bank.js').href);
+const home = (await readFile('index.html', 'utf8'))
+  .replace(/<!-- SEO_HEAD:.*?-->/, () => headTags({ title: HOME_TITLE, description: HOME_DESCRIPTION, path: '/' }) + '\n' + homeStructuredData())
+  .replace(/<!-- SEO_FALLBACK:.*?-->/, () => homeFallback(bank));
+await writeFile('dist/index.html', home);
+const pages = staticPages(bank);
+for (const page of pages) {
+  await mkdir('dist' + page.path, { recursive: true });
+  await writeFile('dist' + page.path + 'index.html', page.html);
+}
+await writeFile('dist/robots.txt', robotsTxt());
+await writeFile('dist/sitemap.xml', sitemapXml(['/', ...pages.map(page => page.path)]));
 // Service worker: precache every built file and version the cache by content.
 const files = (await readdir('dist', { recursive: true, withFileTypes: true }))
   .filter(entry => entry.isFile())
@@ -18,7 +33,10 @@ const files = (await readdir('dist', { recursive: true, withFileTypes: true }))
   .sort();
 const hash = createHash('sha256');
 for (const path of files) hash.update(path + '\0').update(await readFile('dist/' + path));
-const precache = ['./', ...files.map(path => './' + path)];
+// Folder pages are also cached under their folder address, which is the URL
+// people visit.
+const folders = files.filter(path => path.endsWith('/index.html')).map(path => './' + path.slice(0, -'index.html'.length));
+const precache = ['./', ...folders, ...files.map(path => './' + path)];
 const worker = await readFile('public/sw.js', 'utf8');
 await writeFile('dist/sw.js', worker.replace("'__VERSION__'", JSON.stringify(hash.digest('hex').slice(0, 12))).replace('__PRECACHE__', JSON.stringify(precache)));
 console.log('Built static site in dist/ (' + precache.length + ' files precached)');

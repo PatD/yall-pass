@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f5f6fa">
-<meta name="description" content="A mobile-first North Carolina learner permit study game with spaced repetition.">
+<!-- SEO_HEAD: the build adds the title, description, canonical URL, link preview tags and structured data from scripts/seo.mjs. -->
 <link rel="icon" href="./favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
 <link rel="manifest" href="./manifest.webmanifest">
@@ -12,10 +12,9 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="stylesheet" href="./styles.css">
-<title>Y'all Pass</title>
 </head>
 <body>
-<div id="app" inert></div>
+<div id="app" inert><!-- SEO_FALLBACK: the build adds readable text here. The app replaces it on load. --></div>
 <dialog id="welcome-dialog" class="welcome-dialog" role="dialog" aria-modal="true" aria-labelledby="welcome-title" aria-describedby="welcome-description">
   <h2 id="welcome-title">Welcome to Y'all Pass!</h2>
   <p id="welcome-description">Welcome to Y'all Pass, where you can study and learn how to pass the learner's permit written and sign tests. This learning resource is in no way affiliated with the North Carolina DMV.</p>
