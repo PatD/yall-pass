@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Tests and type check (Node ${{ matrix.node }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        # 22.18 is the minimum in package.json "engines"; 24 matches Netlify.
+        node: ['22.18', '24']
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ matrix.node }}
+
+      - name: Run tests
+        run: npm test
+
+      # The project has no dependencies, so the compiler is fetched on demand
+      # at a pinned version instead of being added to package.json.
+      - name: Type check (tsc strict)
+        run: npx --yes --package typescript@7.1.2 tsc -p tsconfig.json
