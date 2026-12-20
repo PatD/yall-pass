@@ -438,3 +438,10 @@ button.flash-card-face:hover{border-color:var(--purple);transform:translateY(-2p
 .footer-links+p{border-top:0;padding-top:0}
 .footer-links a{color:var(--purple);font-weight:650}
 .site-footer .made-in{border-top:0;padding-top:6px;font-weight:700;color:var(--ink)}
+
+/* Cardinal mascot */
+.result-panel.celebrate{position:relative}
+.result-cardinal{position:absolute;top:14px;right:18px;line-height:0;transform-origin:50% 100%;animation:cardinal-hop 2.6s ease-in-out .9s infinite}
+.notice-cardinal{display:inline-block;vertical-align:middle;margin:-6px 8px -6px 0;line-height:0}
+@keyframes cardinal-hop{0%,70%,100%{transform:translateY(0) rotate(0)}76%{transform:translateY(-10px) rotate(-6deg)}82%{transform:translateY(0) rotate(0)}88%{transform:translateY(-5px) rotate(4deg)}94%{transform:translateY(0)}}
+@media(max-width:760px){.result-cardinal{top:10px;right:10px}.result-cardinal svg{width:54px;height:54px}}

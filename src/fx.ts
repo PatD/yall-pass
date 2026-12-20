@@ -194,3 +194,15 @@ export function lighthouseSvg(size = 30): string {
     '<path d="M7 11h10v2H7z" fill="#1d1640"/><path d="M9 6h6v5H9z" fill="#ffd23f"/><path d="M8 4h8l-4-3z" fill="#1d1640"/><path d="M8.5 5h7v1h-7z" fill="#1d1640"/>' +
     '<path class="lighthouse-beam" d="M15 8.5 24 5v7z" fill="#ffe680" opacity=".8"/></svg>';
 }
+
+/** The app's cardinal (NC state bird), an original drawing used on results, level-ups and the caught-up message. */
+export function cardinalSvg(size = 64): string {
+  return '<svg class="cardinal-svg" aria-hidden="true" width="' + size + '" height="' + size + '" viewBox="0 0 64 64">' +
+    '<path d="M44 40c6 2 12 8 16 16-7-1-13-4-18-9z" fill="#9e0f24"/>' +
+    '<path d="M18 26c0-9 7-16 15-15l-2-9 9 8c6 3 9 9 9 16 0 13-9 22-20 22-8 0-13-5-13-12 0-4 1-7 2-10z" fill="#d7193a"/>' +
+    '<path d="M30 34c6 0 12 4 14 10-4 3-9 5-14 5-6 0-10-3-11-8 3-4 7-7 11-7z" fill="#b5122e"/>' +
+    '<path d="M16 22c4-3 9-3 13 0l-2 9c-3 2-8 2-12-1z" fill="#1d1640"/>' +
+    '<path d="M18 23.5 8 29l10 4.5z" fill="#ff9a3d"/><path d="M18 28.6 8 29" stroke="#d9661f" stroke-width=".7"/>' +
+    '<circle cx="24" cy="23" r="2.6" fill="#fff"/><circle cx="23.4" cy="23.2" r="1.4" fill="#1d1640"/>' +
+    '<path d="M26 52v6m6-6v6m-9 0h6m3 0h6" stroke="#8a5a00" stroke-width="1.6" stroke-linecap="round"/></svg>';
+}
