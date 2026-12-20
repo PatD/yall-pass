@@ -34,3 +34,18 @@ jobs:
       # at a pinned version instead of being added to package.json.
       - name: Type check (tsc strict)
         run: npx --yes --package typescript@7.1.2 tsc -p tsconfig.json
+
+  format:
+    name: Formatting
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+
+      # Biome is fetched at a pinned version, like TypeScript, so the app keeps
+      # zero dependencies. Run "npm run format" locally to fix a failure.
+      - name: Check formatting (Biome)
+        run: npm run format:check

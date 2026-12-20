@@ -11,20 +11,35 @@ function visit(storage) {
     handlers = {};
     inert = false;
     open = false;
-    addEventListener(type, handler) { this.handlers[type] = handler; }
-    focus() { document.activeElement = this; }
-    showModal() { this.open = true; }
-    close() { this.open = false; }
-    querySelector() { return heading; }
-    emit(type, event = {}) { this.handlers[type]?.(event); }
+    addEventListener(type, handler) {
+      this.handlers[type] = handler;
+    }
+    focus() {
+      document.activeElement = this;
+    }
+    showModal() {
+      this.open = true;
+    }
+    close() {
+      this.open = false;
+    }
+    querySelector() {
+      return heading;
+    }
+    emit(type, event = {}) {
+      this.handlers[type]?.(event);
+    }
   }
-  const app = new Element(), dialog = new Element(), button = new Element(), heading = new Element();
+  const app = new Element(),
+    dialog = new Element(),
+    button = new Element(),
+    heading = new Element();
   app.inert = true;
   const classes = new Set();
   const document = {
     body: new Element(),
     documentElement: { classList: { add: c => classes.add(c), remove: c => classes.delete(c) } },
-    getElementById: id => ({ 'app': app, 'welcome-dialog': dialog, 'welcome-acknowledge': button })[id]
+    getElementById: id => ({ app: app, 'welcome-dialog': dialog, 'welcome-acknowledge': button })[id]
   };
   document.activeElement = document.body;
   runInNewContext(script, { document, localStorage: storage, HTMLElement: Element });
@@ -60,8 +75,12 @@ test('first visit requires explicit acknowledgment and traps keyboard focus', ()
 
 test('blocked storage still allows acknowledgment for the current page', () => {
   const storage = {
-    getItem() { throw Error('Storage blocked'); },
-    setItem() { throw Error('Storage blocked'); }
+    getItem() {
+      throw Error('Storage blocked');
+    },
+    setItem() {
+      throw Error('Storage blocked');
+    }
   };
   const page = visit(storage);
   assert.equal(page.dialog.open, true);

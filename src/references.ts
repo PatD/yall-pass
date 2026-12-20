@@ -2,8 +2,8 @@ import type { Question } from './core.js';
 
 type Reference = { label: string; url: string };
 const statute = (section: string): Reference => ({
-  label: 'NC law · G.S. '+section,
-  url: 'https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_20/GS_'+section+'.html'
+  label: 'NC law · G.S. ' + section,
+  url: 'https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_20/GS_' + section + '.html'
 });
 const teen: Reference = {
   label: 'NCDMV · Teen drivers',
@@ -20,10 +20,21 @@ const moveOver: Reference = {
 
 export function extraReferences(q: Question): Reference[] {
   if (q.id === 'rules-2' || q.id === 'rules-3' || q.id === 'rules-4') return [speedLaw];
-  if (q.id === 'sharing-2' || q.id.startsWith('scenario-sharing-move-over') || q.id === 'coverage-move-over-fallback') return [moveOver,statute('20-157')];
-  if (/^sharing-1[5-8]$/.test(q.id) || q.id.startsWith('scenario-sharing-bus-') || q.id === 'coverage-bus-center-four') return [statute('20-217')];
-  if (q.id === 'sharing-7' || q.id === 'scenario-sharing-bike-pass' || q.id === 'coverage-bike-no-pass' ||
-      q.id === 'sharing-3' || q.id === 'scenario-sharing-farm-turn' || q.id === 'signals-13' || q.id === 'sign-no-pass' || q.id === 'sign-name-no-pass') return [statute('20-150')];
+  if (q.id === 'sharing-2' || q.id.startsWith('scenario-sharing-move-over') || q.id === 'coverage-move-over-fallback')
+    return [moveOver, statute('20-157')];
+  if (/^sharing-1[5-8]$/.test(q.id) || q.id.startsWith('scenario-sharing-bus-') || q.id === 'coverage-bus-center-four')
+    return [statute('20-217')];
+  if (
+    q.id === 'sharing-7' ||
+    q.id === 'scenario-sharing-bike-pass' ||
+    q.id === 'coverage-bike-no-pass' ||
+    q.id === 'sharing-3' ||
+    q.id === 'scenario-sharing-farm-turn' ||
+    q.id === 'signals-13' ||
+    q.id === 'sign-no-pass' ||
+    q.id === 'sign-name-no-pass'
+  )
+    return [statute('20-150')];
   if (q.category === 'license') return [teen];
   return [];
 }

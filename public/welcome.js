@@ -28,17 +28,23 @@
       button.focus();
     }
   });
-  button.addEventListener('click', () => {
-    try {
-      localStorage.setItem(key, 'true');
-    } catch {
-      // Acknowledgment lasts until this page is reloaded.
-    }
-    dialog.close();
-    app.inert = false;
-    document.documentElement.classList.remove('welcome-open');
-    const target = previousFocus instanceof HTMLElement && previousFocus !== document.body
-      ? previousFocus : app.querySelector('h1');
-    if (target instanceof HTMLElement) target.focus({ preventScroll: true });
-  }, { once: true });
+  button.addEventListener(
+    'click',
+    () => {
+      try {
+        localStorage.setItem(key, 'true');
+      } catch {
+        // Acknowledgment lasts until this page is reloaded.
+      }
+      dialog.close();
+      app.inert = false;
+      document.documentElement.classList.remove('welcome-open');
+      const target =
+        previousFocus instanceof HTMLElement && previousFocus !== document.body
+          ? previousFocus
+          : app.querySelector('h1');
+      if (target instanceof HTMLElement) target.focus({ preventScroll: true });
+    },
+    { once: true }
+  );
 })();

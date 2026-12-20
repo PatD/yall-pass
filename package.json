@@ -7,7 +7,9 @@
     "build": "node scripts/build.mjs",
     "dev": "node scripts/serve.mjs",
     "test": "npm run build && node --test tests/*.test.mjs",
-    "audit:content": "npm run build && node scripts/content-audit.mjs"
+    "audit:content": "npm run build && node scripts/content-audit.mjs",
+    "format": "npx --yes @biomejs/biome@2.6.11 format --write",
+    "format:check": "npx --yes @biomejs/biome@2.6.11 ci"
   },
   "engines": {
     "node": ">=22.18"
