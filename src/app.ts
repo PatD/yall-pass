@@ -105,7 +105,7 @@ function categoryCards(includeFlashcards=false) {
 }
 function roadScene() {
   return '<div class="hero-art road-scene" aria-hidden="true"><span class="sun"></span><span class="cloud c1"></span><span class="cloud c2"></span>'+
-    '<span class="hills far"></span><span class="hills near"></span><span class="pines"></span>'+
+    '<span class="hills far"></span><span class="hills mid"></span><span class="hills near"></span><span class="pines"></span><span class="coast">'+lighthouseSvg(54)+'</span>'+
     '<span class="roadway"><span class="lane"></span></span><span class="hero-car">'+carSvg('#ff4fa3',120)+'</span></div>';
 }
 function roadProgress(done:number, total:number) {
