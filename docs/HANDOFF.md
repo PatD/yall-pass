@@ -12,7 +12,7 @@ Read this file and the [README](../README.md) when resuming. The current source 
 - Run npm run dev from the project root and open http://localhost:4173. The server builds once at startup. Restart it after source or asset edits, or run npm run build to refresh the served dist directory.
 - Run npm run build to create dist. Run npm test for the build and Node test suite. TypeScript strict checking is separate and requires an installed compiler with tsc -p tsconfig.json.
 - Netlify uses netlify.toml. For Cloudflare Pages use npm run build, output dist, and NODE_VERSION 24. No database, functions or environment secrets are needed.
-- dist is generated and ignored. The workspace was not a Git repository when this handoff was written. Check its state before assuming commits or deployment are available.
+- dist is generated and ignored. The project is a Git repository at https://github.com/PatD/yall-pass with main as the default branch. It is deployed on Netlify as the yallpass site, and the README shows its deploy status badge.
 
 ## What is implemented
 
@@ -23,12 +23,12 @@ Read this file and the [README](../README.md) when resuming. The current source 
 - Review scheduling in src/core.ts uses a one minute retry after a miss, a ten minute first Good step, then day based intervals. Correct early practice preserves the due date. A seven day interval counts as mastered.
 - The app is an installable PWA. public/manifest.webmanifest and public/icons/ handle install. public/sw.js is a template that scripts/build.mjs fills with every dist file and a content hash, so everything, including sign images, works offline and each deploy refreshes the cache. netlify.toml sets no-cache on sw.js and the manifest.
 - Local progress uses localStorage key carolina-drive-lab-v1. Settings supports JSON export, import and confirmed reset. Existing IDs and this key preserve learners' schedules. Storage is specific to browser and site origin.
-- The dashboard photo is a local copy of [Ron Lach's Pexels photo](https://www.pexels.com/photo/boy-in-gray-sweater-driving-car-9518016/) under the [Pexels license](https://www.pexels.com/license/). Credit links appear on the photo. CSS places it alongside the hero on desktop and below the text on mobile.
+- The dashboard photo, public/hero-driver.jpg, is a local copy of [cottonbro studio's Pexels photo](https://www.pexels.com/photo/woman-in-a-black-leather-jacket-driving-a-car-6954249/) under the [Pexels license](https://www.pexels.com/license/). A credit link appears on the photo. CSS places it alongside the hero on desktop and below the text on mobile.
 
 ## Where to change things
 
 - src/app.ts renders the pages, handles clicks and manages browser storage and sessions. It uses plain TypeScript and HTML strings.
-- public/styles.css contains responsive styles. index.html loads the app. public/signs contains the handbook sign images.
+- public/styles.css contains responsive styles. index.html loads the app and holds the first visit welcome dialog. public/welcome.js shows that dialog until the learner acknowledges it, saved under localStorage key yallpass_welcome_acknowledged. public/signs contains the handbook sign images.
 - src/core.ts contains types, scheduling, question selection, profile validation and streaks.
 - src/flashcards.ts contains sign deck selection and flashcard grading. Flashcards reuse sign name question IDs.
 - src/bank.ts contains base questions, sign names, meanings, visual descriptions and categories. src/variants.ts contains alternate wording for base questions. src/scenarios.ts contains scenario questions and related card IDs. src/coverage.ts adds targeted topics.
@@ -50,6 +50,6 @@ Read this file and the [README](../README.md) when resuming. The current source 
 1. Read the README and this handoff, then inspect the files relevant to the next request.
 2. Preserve learner data and stable question IDs. Update source links and regenerate the ledger after content changes.
 3. Run the appropriate build and checks when requested. Use the local browser for visual changes when useful.
-4. If deploying, confirm the target and build settings. No deployment is recorded in this handoff.
+4. If deploying, confirm the target and build settings. The live site is on Netlify (project yallpass).
 
-The last recorded implementation checks passed 21 tests and strict TypeScript checking. The dashboard was viewed in the browser after the photo and topic changes.
+The last recorded checks, on December 20, 2026, passed 21 tests and strict TypeScript checking.
