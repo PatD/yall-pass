@@ -1,0 +1,42 @@
+name: Link check
+
+# Government pages move often. Once a week, check every handbook, NCDMV and
+# other source link in the built site, and open an issue if any are broken.
+on:
+  schedule:
+    - cron: '0 13 * * 1' # Mondays, 8 AM Eastern (9 AM during daylight time)
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+
+      - name: Build
+        run: npm run build
+
+      - name: Check external links
+        id: check
+        run: node scripts/check-links.mjs
+
+      - name: Open an issue for broken links
+        if: failure() && steps.check.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          title="Broken source links"
+          existing=$(gh issue list --state open --search "in:title \"$title\"" --json number --jq '.[0].number')
+          if [ -n "$existing" ]; then
+            gh issue comment "$existing" --body-file link-report.md
+          else
+            gh issue create --title "$title" --body-file link-report.md
+          fi

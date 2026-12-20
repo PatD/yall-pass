@@ -2,6 +2,7 @@ import { readdir, readFile, writeFile, mkdir, rm, cp } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
 import { stripTypeScriptTypes } from 'node:module';
 import { createHash } from 'node:crypto';
+import { execFileSync } from 'node:child_process';
 import {
   HOME_TITLE,
   HOME_DESCRIPTION,
@@ -10,7 +11,9 @@ import {
   homeFallback,
   staticPages,
   robotsTxt,
-  sitemapXml
+  sitemapXml,
+  notFoundPage,
+  setUpdated
 } from './seo.mjs';
 await rm('dist', { recursive: true, force: true });
 await mkdir('dist', { recursive: true });
@@ -22,6 +25,16 @@ for (const file of await readdir('src')) {
 }
 // Search engine content: the home page's head tags and fallback text, static
 // study pages built from the question bank, robots.txt and the sitemap.
+// The date study content last changed, from git. Without git history (a
+// plain download), the build date is used instead.
+try {
+  setUpdated(
+    execFileSync('git', ['log', '-1', '--format=%cs', '--', 'src', 'public/signs', 'scripts/seo.mjs'], {
+      encoding: 'utf8',
+      stdio: ['ignore', 'pipe', 'ignore']
+    }).trim()
+  );
+} catch {}
 const bank = await import(pathToFileURL('dist/bank.js').href);
 const home = (await readFile('index.html', 'utf8'))
   .replace(
@@ -35,6 +48,7 @@ for (const page of pages) {
   await mkdir('dist' + page.path, { recursive: true });
   await writeFile('dist' + page.path + 'index.html', page.html);
 }
+await writeFile('dist/404.html', notFoundPage());
 await writeFile('dist/robots.txt', robotsTxt());
 await writeFile('dist/sitemap.xml', sitemapXml(['/', ...pages.map(page => page.path)]));
 // Service worker: precache every built file and version the cache by content.

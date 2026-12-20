@@ -41,6 +41,25 @@ const TOPIC_INTROS = {
 };
 export const SAMPLE_SIZE = 10;
 
+// The handbook edition the questions are checked against. Update it when a
+// new edition comes out and the bank has been reviewed against it.
+export const HANDBOOK_EDITION = 'December 2026';
+// The date study content last changed. build.mjs sets it from git history;
+// it appears on every study page and in the sitemap.
+let updated = new Date().toISOString().slice(0, 10);
+export function setUpdated(date) {
+  if (/^\d{4}-\d{2}-\d{2}$/.test(date)) updated = date;
+}
+const longDate = iso =>
+  new Date(iso + 'T12:00:00Z').toLocaleDateString('en-US', {
+    month: 'long',
+    day: 'numeric',
+    year: 'numeric',
+    timeZone: 'UTC'
+  });
+export const sourceLine = () =>
+  'Based on the ' + HANDBOOK_EDITION + ' NC Driver Handbook. Updated ' + longDate(updated) + '.';
+
 export const esc = value =>
   String(value).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const jsonLd = data =>
@@ -114,30 +133,36 @@ export function homeFallback({ STUDY_BANK, CATEGORIES }) {
     topics(CATEGORIES)
       .map(t => '<li><a href="' + topicPath(t.key) + '">' + esc(t.name) + '</a>: ' + esc(t.description) + '</li>')
       .join('') +
-    '</ul><p><a href="/nc-road-signs/">All NC road signs and their meanings</a> · <a href="/nc-permit-test-faq/">NC permit test FAQ</a></p>' +
+    '</ul><p><a href="/nc-permit-practice-test/">Free NC permit practice test</a> · <a href="/nc-sign-test/">How the NC sign test works</a> · <a href="/nc-road-signs/">All NC road signs and their meanings</a> · <a href="/nc-permit-test-faq/">NC permit test FAQ</a></p>' +
     '<p>' +
+    esc(sourceLine()) +
+    ' ' +
     esc(DISCLAIMER) +
     '</p></main>'
   );
 }
 
-function layout({ title, description, path, body, data = '' }) {
+function layout({ title, description, path, body, data = '', noindex = false }) {
   return (
     '<!doctype html>\n<html lang="en">\n<head>\n<meta charset="UTF-8">\n' +
     '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n' +
     '<meta name="theme-color" content="#fff8f0">\n' +
-    headTags({ title, description, path }) +
+    (noindex
+      ? '<title>' + esc(title) + '</title>\n<meta name="robots" content="noindex">'
+      : headTags({ title, description, path })) +
     '\n' +
     '<link rel="icon" href="/favicon.svg" type="image/svg+xml">\n<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">\n' +
     '<link rel="stylesheet" href="/styles.css">\n' +
     data +
     '\n</head>\n<body class="static-body">\n' +
     '<header class="static-header"><a class="static-brand" href="/"><img src="/favicon.svg" alt="" width="34" height="34"><span>Y&#39;all Pass</span></a>' +
-    '<nav aria-label="Study guides"><a href="/nc-road-signs/">Road signs</a><a href="/nc-permit-test-faq/">Test FAQ</a><a class="primary" href="/">Start practicing</a></nav></header>\n' +
+    '<nav aria-label="Study guides"><a href="/nc-permit-practice-test/">Practice test</a><a href="/nc-road-signs/">Road signs</a><a href="/nc-permit-test-faq/">Test FAQ</a><a class="primary" href="/">Start practicing</a></nav></header>\n' +
     '<main class="static-main">' +
     body +
     '</main>\n' +
-    '<footer class="site-footer static-footer"><p>' +
+    '<footer class="site-footer static-footer"><p class="source-line">' +
+    esc(sourceLine()) +
+    '</p><p>' +
     esc(DISCLAIMER) +
     '</p></footer>\n</body>\n</html>\n'
   );
@@ -160,7 +185,7 @@ function otherTopics(categories, current) {
       .filter(t => t.key !== current)
       .map(t => '<li><a href="' + topicPath(t.key) + '">' + esc(t.name) + '</a></li>')
       .join('') +
-    '<li><a href="/nc-road-signs/">All NC road signs</a></li><li><a href="/nc-permit-test-faq/">NC permit test FAQ</a></li></ul></section>'
+    '<li><a href="/nc-permit-practice-test/">NC permit practice test</a></li><li><a href="/nc-sign-test/">How the NC sign test works</a></li><li><a href="/nc-road-signs/">All NC road signs</a></li><li><a href="/nc-permit-test-faq/">NC permit test FAQ</a></li></ul></section>'
   );
 }
 
@@ -171,19 +196,9 @@ export function sampleQuestions(pool, size = SAMPLE_SIZE) {
   return Array.from({ length: size }, (_, i) => pool[Math.floor((i * pool.length) / size)]);
 }
 
-function topicPage(bank, key) {
-  const { STUDY_BANK, CATEGORIES, HANDBOOK, SIGN_DESCRIPTIONS } = bank;
-  const info = CATEGORIES[key];
-  const pool = STUDY_BANK.filter(q => q.category === key);
-  const title = 'NC Permit Test Practice: ' + info.name + " | Y'all Pass";
-  const description =
-    "Free NC learner's permit practice questions on " +
-    info.name.toLowerCase() +
-    ' (' +
-    info.description.toLowerCase() +
-    '), with answers and NC Driver Handbook page references.';
-  const path = topicPath(key);
-  const questions = sampleQuestions(pool)
+// Sample questions with the choices listed and the answer behind a toggle.
+function questionList(questions, { HANDBOOK, SIGN_DESCRIPTIONS }) {
+  return questions
     .map(
       (q, i) =>
         '<li class="static-question">' +
@@ -214,6 +229,21 @@ function topicPage(bank, key) {
         '</p></details></li>'
     )
     .join('');
+}
+
+function topicPage(bank, key) {
+  const { STUDY_BANK, CATEGORIES, HANDBOOK, SIGN_DESCRIPTIONS } = bank;
+  const info = CATEGORIES[key];
+  const pool = STUDY_BANK.filter(q => q.category === key);
+  const title = 'NC Permit Test Practice: ' + info.name + " | Y'all Pass";
+  const description =
+    "Free NC learner's permit practice questions on " +
+    info.name.toLowerCase() +
+    ' (' +
+    info.description.toLowerCase() +
+    '), with answers and NC Driver Handbook page references.';
+  const path = topicPath(key);
+  const questions = questionList(sampleQuestions(pool), bank);
   const body =
     '<div class="page-heading"><h1>' +
     esc(info.name) +
@@ -377,8 +407,107 @@ function faqPage({ CATEGORIES }) {
   return { path, html: layout({ title, description, path, body, data }) };
 }
 
+// The practice exam explained, with a mixed sample like the exam's own mix.
+function practiceTestPage(bank) {
+  const { STUDY_BANK, CATEGORIES } = bank;
+  const path = '/nc-permit-practice-test/';
+  const title = "Free NC Permit Practice Test With Answers | Y'all Pass";
+  const description =
+    "Take a free North Carolina learner's permit practice test: knowledge and sign questions scored separately, like the real tests, with answers from the NC Driver Handbook.";
+  const knowledge = sampleQuestions(
+    STUDY_BANK.filter(q => q.category !== 'signs'),
+    10
+  );
+  const signs = sampleQuestions(
+    STUDY_BANK.filter(q => q.signSkill === 'meaning'),
+    5
+  );
+  const body =
+    '<div class="page-heading"><h1>NC permit practice test</h1>' +
+    "<p>The North Carolina learner's permit has a written knowledge test on traffic laws and safe driving, and a traffic sign test. The NC Driver Handbook says each test must be passed separately. Try the sample below, then take the full practice exam in the app.</p></div>" +
+    '<section class="panel"><h2>How the Y&#39;all Pass practice exam works</h2><ul>' +
+    '<li>25 knowledge questions and 10 sign questions, drawn fresh each time from ' +
+    STUDY_BANK.length +
+    ' questions.</li>' +
+    '<li>The two parts are scored separately, like the real tests. The practice target is 80% on each part. The handbook doesn&#39;t list an official passing score, so treat it as a goal, not a cutoff.</li>' +
+    '<li>Your results feed the Readiness screen, which shows the topics to work on before test day.</li></ul></section>' +
+    '<section class="panel"><h2>Sample knowledge questions</h2><ol class="static-questions">' +
+    questionList(knowledge, bank) +
+    '</ol></section>' +
+    '<section class="panel"><h2>Sample sign questions</h2><ol class="static-questions">' +
+    questionList(signs, bank) +
+    '</ol></section>' +
+    cta('Take the full practice exam') +
+    otherTopics(CATEGORIES, null);
+  return {
+    path,
+    html: layout({ title, description, path, body, data: breadcrumbs([['NC permit practice test', path]]) })
+  };
+}
+
+// How the sign test works, with each sign's shape and colors from the bank.
+function signTestPage(bank) {
+  const { BANK, STUDY_BANK, CATEGORIES, SIGN_DESCRIPTIONS } = bank;
+  const path = '/nc-sign-test/';
+  const title = "NC Sign Test: Shapes, Colors and Meanings | Y'all Pass";
+  const description =
+    'How the North Carolina permit sign test works: identify regulatory and warning signs by shape and color and explain their meaning. Shape and color guide with practice.';
+  const names = new Map(STUDY_BANK.filter(q => q.signSkill === 'name').map(q => [q.sign, q.answer]));
+  const shapes = BANK.filter(q => q.signSkill === 'shape');
+  const colorOf = sign => BANK.find(q => q.signSkill === 'color' && q.sign === sign)?.answer || '';
+  const rows = shapes
+    .map(
+      q =>
+        '<tr><td><img src="/signs/' +
+        q.sign +
+        '.png" alt="' +
+        esc(SIGN_DESCRIPTIONS[q.sign] || names.get(q.sign) || 'Traffic sign') +
+        '" width="56" height="56" loading="lazy"></td><th scope="row">' +
+        esc(names.get(q.sign) || q.sign) +
+        '</th><td>' +
+        esc(q.answer) +
+        '</td><td>' +
+        esc(colorOf(q.sign)) +
+        '</td></tr>'
+    )
+    .join('');
+  const sample = sampleQuestions(
+    STUDY_BANK.filter(q => q.signSkill === 'meaning'),
+    8
+  );
+  const body =
+    '<div class="page-heading"><h1>NC sign test: shapes, colors and meanings</h1>' +
+    '<p>The NCDMV sign test covers regulatory and warning signs. To pass, you identify signs by their color and shape and explain what each one means. Everything on the test is in the NC Driver Handbook.</p></div>' +
+    '<section class="panel"><h2>Sign shapes and colors</h2><p>Shape and color let you recognize a sign before you can read it. These are the shapes and colors of the signs Y&#39;all Pass covers.</p>' +
+    '<div class="static-table-wrap"><table class="static-table"><caption class="sr-only">Sign shapes and colors</caption><thead><tr><th scope="col"><span class="sr-only">Image</span></th><th scope="col">Sign</th><th scope="col">Shape</th><th scope="col">Colors</th></tr></thead><tbody>' +
+    rows +
+    '</tbody></table></div></section>' +
+    '<section class="panel"><h2>Practice: what do these signs mean?</h2><ol class="static-questions">' +
+    questionList(sample, bank) +
+    '</ol></section>' +
+    '<p>See every sign with its name and meaning on the <a href="/nc-road-signs/">NC road signs page</a>.</p>' +
+    cta('Practice signs with flashcards') +
+    otherTopics(CATEGORIES, 'signs');
+  return { path, html: layout({ title, description, path, body, data: breadcrumbs([['NC sign test', path]]) }) };
+}
+
+// Netlify serves dist/404.html for any address that doesn't exist.
+export function notFoundPage() {
+  const body =
+    '<div class="page-heading"><h1>That page isn&#39;t here</h1><p>The address may be mistyped, or the page may have moved. These pages can help:</p></div>' +
+    '<ul class="static-links"><li><a href="/">Start practicing in the app</a></li><li><a href="/nc-permit-practice-test/">NC permit practice test</a></li>' +
+    '<li><a href="/nc-road-signs/">NC road signs and meanings</a></li><li><a href="/nc-permit-test-faq/">NC permit test FAQ</a></li></ul>';
+  return layout({ title: "Page not found | Y'all Pass", description: '', path: '/404.html', body, noindex: true });
+}
+
 export function staticPages(bank) {
-  return [signsPage(bank), faqPage(bank), ...Object.keys(bank.CATEGORIES).map(key => topicPage(bank, key))];
+  return [
+    practiceTestPage(bank),
+    signTestPage(bank),
+    signsPage(bank),
+    faqPage(bank),
+    ...Object.keys(bank.CATEGORIES).map(key => topicPage(bank, key))
+  ];
 }
 
 export function robotsTxt() {
@@ -388,7 +517,9 @@ export function robotsTxt() {
 export function sitemapXml(paths) {
   return (
     '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
-    paths.map(path => '  <url><loc>' + esc(pageUrl(path)) + '</loc></url>').join('\n') +
+    paths
+      .map(path => '  <url><loc>' + esc(pageUrl(path)) + '</loc><lastmod>' + updated + '</lastmod></url>')
+      .join('\n') +
     '\n</urlset>\n'
   );
 }

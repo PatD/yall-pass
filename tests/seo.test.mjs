@@ -101,3 +101,18 @@ test('topic pages show sample questions with answers from that topic', () => {
     assert.ok(html.includes(CATEGORIES[category].name));
   }
 });
+
+test('practice test and sign test guides are built and listed with a last-changed date', () => {
+  for (const path of ['/nc-permit-practice-test/', '/nc-sign-test/']) {
+    assert.ok(urls.includes(SITE_URL + path), path);
+    assert.match(read(path), /Based on the .+ NC Driver Handbook\. Updated /);
+  }
+  assert.equal((sitemap.match(/<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/g) || []).length, urls.length);
+});
+
+test('the 404 page links back into the site and is kept out of search', () => {
+  const html = readFileSync(new URL('404.html', dist), 'utf8');
+  assert.match(html, /<meta name="robots" content="noindex">/);
+  assert.match(html, /href="\/"/);
+  assert.ok(!urls.some(url => url.includes('404')));
+});

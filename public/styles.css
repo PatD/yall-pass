@@ -2945,3 +2945,34 @@ a.nav-item:hover {
   width: auto;
   margin-top: 0;
 }
+
+/* Study pages: source line and the sign shape table. */
+.source-line {
+  font-weight: 650;
+  color: var(--muted-strong);
+}
+.static-table-wrap {
+  overflow-x: auto;
+  margin-top: 14px;
+}
+.static-table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: var(--text-base);
+}
+.static-table th,
+.static-table td {
+  text-align: left;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: middle;
+}
+.static-table thead th {
+  font-size: var(--text-sm);
+  color: var(--muted-strong);
+}
+.static-table img {
+  display: block;
+  width: 48px;
+  height: auto;
+}

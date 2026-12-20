@@ -222,7 +222,7 @@ function shell(content: string, enter = false) {
       : '') +
     content +
     '</main>' +
-    '<footer class="site-footer"><p class="footer-links">Study guides: <a href="/nc-road-signs/">NC road signs</a> · <a href="/nc-permit-test-faq/">Permit test FAQ</a></p><p>Y&#39;all Pass is an independent study tool. It is not affiliated with, endorsed by, or associated with the North Carolina Division of Motor Vehicles (NCDMV) or NCDOT.</p></footer></div>' +
+    '<footer class="site-footer"><p class="footer-links">Study guides: <a href="/nc-permit-practice-test/">Practice test</a> · <a href="/nc-sign-test/">Sign test guide</a> · <a href="/nc-road-signs/">NC road signs</a> · <a href="/nc-permit-test-faq/">Permit test FAQ</a></p><p>Y&#39;all Pass is an independent study tool. It is not affiliated with, endorsed by, or associated with the North Carolina Division of Motor Vehicles (NCDMV) or NCDOT.</p></footer></div>' +
     '<nav class="bottom-nav" aria-label="Mobile navigation">' +
     navMarkup() +
     '</nav></div>'
