@@ -1,5 +1,6 @@
 import { BANK, STUDY_BANK, CATEGORIES, HANDBOOK, SIGN_DESCRIPTIONS } from './bank.js';
 import { icon } from './icons.js';
+import { confetti, confettiFrom, floatText, countUp, toast, carSvg } from './fx.js';
 import { extraReferences } from './references.js';
 import { signFlashDeck, gradeSignFlash } from './flashcards.js';
 import type { FlashRun, FlashScope } from './flashcards.js';
@@ -34,10 +35,25 @@ const nav: {page:Page; label:string; icon:string}[] = [
   {page:'dashboard',label:'Dashboard',icon:'home'}, {page:'play',label:'Quick play',icon:'play'},
   {page:'progress',label:'Progress',icon:'chart'}, {page:'settings',label:'Settings',icon:'settings'}
 ];
-function save() {
+type Milestones = { awards: string[]; level: number; goal: boolean };
+function milestones(): Milestones {
+  const m = metrics();
+  return { awards: [...(profile.awards || [])], level: m.level, goal: m.today >= 10 };
+}
+let lastMilestones: Milestones | null = null;
+function save(celebrate = true) {
   profile.awards = [...new Set([...(profile.awards || []), ...badges().filter(b => b[3]).map(b => b[1])])];
   try { localStorage.setItem(storageKey, JSON.stringify(profile)); storageAvailable = true; }
   catch { storageAvailable = false; }
+  const before = lastMilestones, now = milestones();
+  lastMilestones = now;
+  if (!celebrate || !before) return;
+  const newBadges = badges().filter(b => b[3] && now.awards.includes(b[1]) && !before.awards.includes(b[1]));
+  let delay = 0;
+  const later = (fn: () => void) => { setTimeout(fn, delay); delay += 900; };
+  for (const [ic, title, desc] of newBadges) later(() => toast('Badge unlocked: ' + title, desc, icon(ic, 24)));
+  if (now.level > before.level) later(() => toast('Level up! Level ' + now.level, 'You are now a ' + levelName(now.level) + '.', icon('trophy', 24)));
+  if (now.goal && !before.goal) later(() => toast('Daily goal smashed!', '10 answers today. Keep that streak alive.', icon('target', 24)));
 }
 function metrics() {
   const now = Date.now();
@@ -56,7 +72,7 @@ function levelName(level:number) { return levelNames[Math.min(level-1,levelNames
 function navMarkup() {
   return nav.map(n => '<button class="nav-item '+(page===n.page || (['quiz','results','flashcards'].includes(page) && n.page==='play') ? 'active':'')+'" data-page="'+n.page+'" '+(page===n.page?'aria-current="page"':'')+'>'+icon(n.icon)+'<span>'+n.label+'</span></button>').join('');
 }
-function shell(content:string) {
+function shell(content:string, enter=false) {
   const m=metrics();
   const label = nav.find(n => n.page===page)?.label ?? (page==='flashcards'?'Sign flashcards':page==='quiz'?'Study session':'Session results');
   return '<div class="layout"><aside class="sidebar"><div class="brand"><div class="brand-mark">'+icon('wheel',30)+'</div><div><strong>Y&#39;all Pass</strong><span>NC PERMIT PREP</span></div></div>'+
@@ -66,7 +82,7 @@ function shell(content:string) {
     '<div class="side-caption">NC LEARNER PERMIT</div></div></aside>'+
     '<div class="workspace"><header class="topbar"><div class="crumb"><span class="mobile-mark">'+icon('wheel',24)+'</span><span class="mobile-app-name">Y&#39;all Pass</span><span class="crumb-parent">Study garage</span><span class="crumb-slash">/</span><strong>'+label+'</strong></div>'+
     '<div class="saved">'+icon('save',15)+'<span>'+(storageAvailable?'Saved on this device':'Storage unavailable')+'</span></div></header>'+
-    '<main id="main" class="main">'+(notice?'<div class="notice" role="status">'+notice+' <button data-action="dismiss" aria-label="Dismiss notice">×</button></div>':'')+content+'</main>'+
+    '<main id="main" class="main'+(enter?' enter':'')+'">'+(notice?'<div class="notice" role="status">'+notice+' <button data-action="dismiss" aria-label="Dismiss notice">×</button></div>':'')+content+'</main>'+
     '<footer class="site-footer"><p>Y&#39;all Pass is an independent study tool. It is not affiliated with, endorsed by, or associated with the North Carolina Division of Motor Vehicles (NCDMV) or NCDOT.</p></footer></div>'+
     '<nav class="bottom-nav" aria-label="Mobile navigation">'+navMarkup()+'</nav></div>';
 }
@@ -87,12 +103,32 @@ function categoryCards(includeFlashcards=false) {
       '<span class="topic-progress"><span class="track"><i style="width:'+100*seen/pool.length+'%"></i></span><em>'+seen+'/'+pool.length+'</em></span></span><span class="chevron">›</span></button>';
   }).join('')+'</div>';
 }
+function roadScene() {
+  return '<div class="hero-art road-scene" aria-hidden="true"><span class="sun"></span><span class="cloud c1"></span><span class="cloud c2"></span>'+
+    '<span class="hills far"></span><span class="hills near"></span><span class="pines"></span>'+
+    '<span class="roadway"><span class="lane"></span></span><span class="hero-car">'+carSvg('#ff4fa3',120)+'</span></div>';
+}
+function roadProgress(done:number, total:number) {
+  const to=total?done/total*100:0, from=total?Math.max(0,done-1)/total*100:0;
+  return '<div class="road-track" role="progressbar" aria-label="Round progress" aria-valuemin="0" aria-valuemax="'+total+'" aria-valuenow="'+done+'" style="--from:'+from+'%;--to:'+to+'%">'+
+    '<i></i><span class="road-car">'+carSvg('#ff4fa3',40)+'</span><span class="road-flag">🏁</span></div>';
+}
+const cheers=['Nailed it!','Correct!','You got it!','Smooth move!','Y&#39;all got this!','Right on!'];
+const comboLines:[number,string][]=[[10,'Unstoppable!'],[7,'On fire!'],[5,'Cruise control!'],[3,'Smooth driving!']];
+function starRow(pct:number) {
+  const stars=pct>=90?3:pct>=70?2:1;
+  return '<div class="star-row" role="img" aria-label="'+stars+' of 3 stars">'+[0,1,2].map(i=>'<span class="star'+(i<stars?' lit':'')+'" style="--i:'+i+'">★</span>').join('')+'</div>';
+}
+function resultHeadline(pct:number) {
+  return pct>=90?'Y&#39;all crushed it!':pct>=70?'Nice driving!':pct>=50?'Getting there!':'Every mile counts!';
+}
 function dashboard() {
   const m=metrics();
   const nextDue = STUDY_BANK.map(q=>profile.cards[q.id]?.due).filter(t=>t>Date.now()).sort((a,b)=>a-b)[0];
   return '<div class="dashboard-heading"><div><h1 tabindex="-1">Future driver dashboard</h1></div><span class="streak-pill">'+icon('flame',17)+' '+m.streak+' day streak</span></div>'+
-    '<section class="hero"><div class="hero-art"><img src="./hero-driver.jpg" alt="Young woman in a black leather jacket sitting behind the wheel"><a class="photo-credit" href="https://www.pexels.com/photo/woman-in-a-black-leather-jacket-driving-a-car-6954249/" target="_blank" rel="noreferrer">Photo · cottonbro studio / Pexels ↗</a></div><div class="hero-content"><span class="hero-tag">'+icon('wheel',15)+' LEVEL '+String(m.level).padStart(2,'0')+' · '+levelName(m.level).toUpperCase()+'</span>'+
+    '<section class="hero">'+roadScene()+'<div class="hero-content"><span class="hero-tag">'+icon('wheel',15)+' LEVEL '+String(m.level).padStart(2,'0')+' · '+levelName(m.level).toUpperCase()+'</span>'+
     '<h2>Ready for the road?</h2><p>Train for your NC permit, one quick round at a time.</p>'+
+    '<div class="level-meter"><div class="track"><i style="width:'+(m.xp%150)/1.5+'%"></i></div><small>'+(150-m.xp%150)+' XP to level '+(m.level+1)+'</small></div>'+
     '<div class="hero-actions"><button class="primary" data-action="flashcards">Sign flashcards '+icon('arrow',19)+'</button>'+
     '<button class="hero-secondary" data-action="daily">Daily drive</button></div></div></section>'+
     '<div class="stats-grid">'+[
@@ -189,9 +225,12 @@ function record(q:Question, correct:boolean, rating:Rating, chosen = run!.choice
 function quizPage() {
   const r=run!, q=r.questions[r.index], answered=r.choice!==null;
   const exam=r.mode==='exam';
+  const right=answered && r.choice===q.answer;
+  const combo=right?r.chain+1:0;
+  const comboLine=comboLines.find(([n])=>combo>=n);
   return '<div class="quiz-top"><button class="text-button" data-action="leave">'+icon('back',18)+' Exit session</button><span class="subtle">'+r.label+'</span></div>'+
     '<div class="quiz-progress"><div><strong>Question '+(r.index+1)+' of '+r.questions.length+'</strong><span>'+(exam?'Results at end':icon('bolt',16)+' '+r.xp+' XP')+'</span></div>'+
-    '<div class="track"><i style="width:'+(r.index/r.questions.length*100)+'%"></i></div></div>'+
+    roadProgress(r.index,r.questions.length)+'</div>'+
     '<section class="quiz-panel"><div class="quiz-category"><span class="topic-icon '+CATEGORIES[q.category].color+'">'+icon(CATEGORIES[q.category].icon,19)+'</span>'+CATEGORIES[q.category].name+'</div>'+
     '<h1 tabindex="-1" class="question-title">'+q.prompt+'</h1>'+
     (q.sign?'<div class="sign-display"><img src="./signs/'+q.sign+'.png" alt="'+(SIGN_DESCRIPTIONS[q.sign] || 'Traffic sign illustration')+'"></div>':'')+
@@ -201,7 +240,8 @@ function quizPage() {
       if(exam && answered && option===r.choice) cls='chosen';
       return '<button class="answer '+cls+'" data-action="answer" data-index="'+i+'" '+(answered?'disabled':'')+'><span class="answer-letter">'+String.fromCharCode(65+i)+'</span><span>'+option+'</span></button>';
     }).join('')+'</div>'+
-    (answered && !exam ? '<div class="feedback '+(r.choice===q.answer?'right':'wrong')+'" role="status" tabindex="-1"><strong>'+(r.choice===q.answer?'Correct!':'Keep going — here’s the rule.')+'</strong><p>'+q.explanation+'</p>'+sourceLinks(q)+'</div>'+
+    (answered && !exam ? '<div class="feedback '+(right?'right':'wrong')+'" role="status" tabindex="-1"><strong class="feedback-title">'+(right?cheers[(r.index+r.correct)%cheers.length]:'Not quite. Here’s the rule.')+'</strong>'+
+      (comboLine?'<span class="combo">'+icon('flame',16)+' '+combo+' in a row · '+comboLine[1]+'</span>':'')+'<p>'+q.explanation+'</p>'+sourceLinks(q)+'</div>'+
       (r.choice===q.answer?'<div class="rating-label" id="rating-label">Review timing · optional</div>'+
         '<div class="button-row rating-row" role="group" aria-labelledby="rating-label">'+
         (['hard','good','easy'] as Rating[]).map(v=>'<button class="secondary rating-option" data-action="rate" data-rating="'+v+'" aria-pressed="'+(r.rating===v)+'">'+({hard:'Hard · sooner',good:'Good · default',easy:'Easy · later',again:''})[v]+'</button>').join('')+'</div>':
@@ -228,8 +268,8 @@ function flashcardPage() {
   const f=flash;
   if (f.index>=f.deck.length) {
     return heading('DECK COMPLETE','Flashcard recap','Your review ratings have been saved on this device.')+
-      '<section class="result-panel"><span class="result-icon">'+icon('trophy',34)+'</span>'+
-      '<h2>'+f.recognized+' / '+f.deck.length+' recalled</h2><p>'+f.missed+' marked Again for an earlier review.</p>'+
+      '<section class="result-panel celebrate"><span class="result-icon">'+icon('trophy',34)+'</span>'+starRow(f.recognized/f.deck.length*100)+
+      '<p class="result-cheer">'+resultHeadline(f.recognized/f.deck.length*100)+'</p><h2><span data-count="'+f.recognized+'">'+f.recognized+'</span> / '+f.deck.length+' recalled</h2><p>'+f.missed+' marked Again for an earlier review.</p>'+
       '<div class="button-row centered"><button class="primary" data-action="flash-home">Choose a deck</button>'+
       '<button class="secondary" data-action="flash-start" data-scope="missed">Review missed signs</button></div></section>';
   }
@@ -249,7 +289,7 @@ function flashcardPage() {
         '<button class="secondary" data-action="flash-grade" data-rating="'+rating+'"><strong>'+['Again','Hard','Good','Easy'][i]+'</strong><small>'+['Missed it','Took effort','Recalled it','Instant recall'][i]+'</small></button>').join('')+'</div></div>';
   return '<div class="quiz-top"><button class="text-button" data-action="flash-home">'+icon('back',18)+' Choose deck</button><span class="subtle">Sign flashcards</span></div>'+
     '<div class="quiz-progress"><div><strong>Card '+(f.index+1)+' of '+f.deck.length+'</strong><span>'+f.recognized+' recalled</span></div>'+
-    '<div class="track"><i style="width:'+f.index/f.deck.length*100+'%"></i></div></div>'+
+    roadProgress(f.index,f.deck.length)+'</div>'+
     '<section class="flash-session"><h1 tabindex="-1" class="flash-title">Identify the sign</h1>'+face+'</section>';
 }
 function startFlash(scope: FlashScope) {
@@ -267,8 +307,9 @@ function gradeFlash(rating: Rating) {
 }
 function resultsPage() {
   const r=run!;
+  const pct=Math.round(r.correct/r.questions.length*100);
   return heading('ROUND COMPLETE','Drive complete','Your answers have been added to your review schedule.')+
-    '<section class="result-panel"><span class="result-icon">'+icon('trophy',34)+'</span><h2>'+Math.round(r.correct/r.questions.length*100)+'% accuracy</h2>'+
+    '<section class="result-panel celebrate"><span class="result-icon">'+icon('trophy',34)+'</span>'+starRow(pct)+'<p class="result-cheer">'+resultHeadline(pct)+'</p><h2><span data-count="'+pct+'">'+pct+'</span>% accuracy</h2>'+
     '<p>'+r.correct+' of '+r.questions.length+' correct · +'+r.xp+' XP</p><div class="button-row centered"><button class="primary small" data-action="daily">Start another drive '+icon('arrow',18)+'</button><button class="secondary" data-page="dashboard">Dashboard</button></div></section>'+
     '<section class="panel"><h2>Answer review</h2>'+r.answers.map(({q,correct,chosen})=>'<div class="review-row"><span class="review-mark '+(correct?'ok':'miss')+'">'+icon(correct?'check':'refresh',17)+'</span><div class="review-content">'+
       (q.sign?'<img class="review-sign" src="./signs/'+q.sign+'.png" alt="'+(SIGN_DESCRIPTIONS[q.sign] || 'Traffic sign illustration')+'">':'')+
@@ -276,8 +317,15 @@ function resultsPage() {
 }
 function render(focus=false) {
   const content=page==='dashboard'?dashboard():page==='play'?playPage():page==='progress'?progressPage():page==='settings'?settingsPage():page==='quiz'?quizPage():page==='flashcards'?flashcardPage():resultsPage();
-  root.innerHTML=shell(content);
+  root.innerHTML=shell(content, focus);
   if(focus) { window.scrollTo({top:0}); root.querySelector<HTMLElement>('h1')?.focus({preventScroll:true}); }
+  const finish=root.querySelector<HTMLElement>('.result-panel.celebrate');
+  if(focus && finish) {
+    root.querySelectorAll<HTMLElement>('[data-count]').forEach(el=>countUp(el));
+    const lit=finish.querySelectorAll('.star.lit').length;
+    confettiFrom(finish.querySelector('.result-icon'),50+lit*30,10+lit);
+    if(lit>=2) setTimeout(()=>confetti({shower:true,count:lit*60}),350);
+  }
 }
 function go(next:Page) {
   if(page==='quiz' && run && !confirm(run.mode==='exam' ? 'Leave this exam? Its answers will be discarded.' : 'Leave this session? Completed answers are saved.')) return;
@@ -319,6 +367,7 @@ root.addEventListener('click', e=>{
   }
   if(action==='flash-grade') {
     const rating=el.dataset.rating;
+    if(rating==='good'||rating==='easy') confettiFrom(el,rating==='easy'?45:25,7);
     if(rating==='again'||rating==='hard'||rating==='good'||rating==='easy') gradeFlash(rating);
     return;
   }
@@ -330,6 +379,13 @@ root.addEventListener('click', e=>{
     run.choice=run.options[Number(el.dataset.index)];
     if(run.mode==='exam') run.examChoices.push(run.choice);
     render();
+    const q=run.questions[run.index];
+    if(run.mode!=='exam' && run.choice===q.answer) {
+      const picked=root.querySelector('.answer.correct');
+      const combo=run.chain+1;
+      confettiFrom(picked,combo>=3?70:40,combo>=3?10:8);
+      floatText(picked,'+'+(10+Math.min(4,Math.max(0,combo-1)*2))+' XP');
+    }
     root.querySelector<HTMLElement>(run.mode==='exam'?'[data-action="exam-next"]':'.feedback')?.focus();
     if(run.mode!=='exam') root.querySelector('.feedback')?.scrollIntoView({block:'nearest',behavior:'smooth'});
     return;
@@ -349,7 +405,7 @@ root.addEventListener('click', e=>{
   }
   if(action==='import') {root.querySelector<HTMLInputElement>('#import-file')?.click();return;}
   if(action==='reset' && confirm('Permanently reset all local study progress?')) {
-    profile=emptyProfile();save();notice='Local progress reset.';render();return;
+    profile=emptyProfile();save(false);notice='Local progress reset.';render();return;
   }
 });
 document.addEventListener('keydown',e=>{
@@ -365,8 +421,9 @@ root.addEventListener('change', async e=>{
     if(file.size>10000000) throw Error();
     const data:unknown=JSON.parse(await file.text());
     if(!validProfile(data,ids)) throw Error();
-    if(confirm('Replace current progress with this backup?')) {profile=data;save();notice='Progress imported.';}
+    if(confirm('Replace current progress with this backup?')) {profile=data;save(false);notice='Progress imported.';}
   } catch {notice='That file is not a valid Y&#39;all Pass backup.';}
   render();
 });
+lastMilestones = milestones();
 render();

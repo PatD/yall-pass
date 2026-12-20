@@ -6,7 +6,7 @@ For a new session or a project handoff, start with the [project handoff](docs/HA
 
 A mobile-first, independent North Carolina learner permit study game. The entire application runs in the browser and stores progress on the learner’s device. No accounts, database, backend, analytics, or external runtime dependencies are required.
 
-The dashboard photo is [Woman in a black leather jacket driving a car](https://www.pexels.com/photo/woman-in-a-black-leather-jacket-driving-a-car-6954249/) by cottonbro studio, used under the [Pexels license](https://www.pexels.com/license/). A local copy is included in `public/hero-driver.jpg`.
+The dashboard hero is an animated road scene drawn in CSS and inline SVG, so it needs no image files.
 
 ## Run locally
 

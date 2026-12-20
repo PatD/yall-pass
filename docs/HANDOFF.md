@@ -23,12 +23,12 @@ Read this file and the [README](../README.md) when resuming. The current source 
 - Review scheduling in src/core.ts uses a one minute retry after a miss, a ten minute first Good step, then day based intervals. Correct early practice preserves the due date. A seven day interval counts as mastered.
 - The app is an installable PWA. public/manifest.webmanifest and public/icons/ handle install. public/sw.js is a template that scripts/build.mjs fills with every dist file and a content hash, so everything, including sign images, works offline and each deploy refreshes the cache. netlify.toml sets no-cache on sw.js and the manifest.
 - Local progress uses localStorage key carolina-drive-lab-v1. Settings supports JSON export, import and confirmed reset. Existing IDs and this key preserve learners' schedules. Storage is specific to browser and site origin.
-- The dashboard photo, public/hero-driver.jpg, is a local copy of [cottonbro studio's Pexels photo](https://www.pexels.com/photo/woman-in-a-black-leather-jacket-driving-a-car-6954249/) under the [Pexels license](https://www.pexels.com/license/). A credit link appears on the photo. CSS places it alongside the hero on desktop and below the text on mobile.
+- The dashboard hero is an animated road scene built from CSS and inline SVG (no photo). src/fx.ts provides decorative celebration effects: confetti on a canvas, floating XP, milestone toasts for badges, level ups and the daily goal, and count-ups on results. Every effect respects prefers-reduced-motion. Page entrance animations only run on navigation (render(true) adds the enter class to main), never on in-page updates.
 
 ## Where to change things
 
 - src/app.ts renders the pages, handles clicks and manages browser storage and sessions. It uses plain TypeScript and HTML strings.
-- public/styles.css contains responsive styles. index.html loads the app and holds the first visit welcome dialog. public/welcome.js shows that dialog until the learner acknowledges it, saved under localStorage key yallpass_welcome_acknowledged. public/signs contains the handbook sign images.
+- public/styles.css contains responsive styles. The playful theme, animations and keyframes are in the section at the end of the file. index.html loads the app and holds the first visit welcome dialog. public/welcome.js shows that dialog until the learner acknowledges it, saved under localStorage key yallpass_welcome_acknowledged. public/signs contains the handbook sign images.
 - src/core.ts contains types, scheduling, question selection, profile validation and streaks.
 - src/flashcards.ts contains sign deck selection and flashcard grading. Flashcards reuse sign name question IDs.
 - src/bank.ts contains base questions, sign names, meanings, visual descriptions and categories. src/variants.ts contains alternate wording for base questions. src/scenarios.ts contains scenario questions and related card IDs. src/coverage.ts adds targeted topics.
